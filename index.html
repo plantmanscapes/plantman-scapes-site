@@ -1,0 +1,2311 @@
+```html
+<!DOCTYPE html>
+<html lang="en-ZM">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plantman Scapes | Lusaka Botanical, Landscaping &amp; Biophilic Design Flagship</title>
+  <meta name="description" content="Lusaka landscaping, biophilic living &amp; moss walls, digital nursery plant sales, event &amp; office plant hire, and recurring garden maintenance." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HomeAndConstructionBusiness",
+    "name": "Plantman Scapes",
+    "areaServed": [
+      "Lusaka",
+      "New Kasama",
+      "Kabulonga",
+      "Woodlands",
+      "Roma",
+      "Rhodes Park",
+      "Mass Media",
+      "Chamba Valley"
+    ],
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Lusaka",
+      "addressRegion": "Lusaka Province",
+      "addressCountry": "ZM"
+    },
+    "telephone": "+260957704466",
+    "email": "georgembofwana3@gmail.com",
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+        "opens": "08:00",
+        "closes": "17:00"
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg-cream: #f6f3ec;
+      --bg-surface: #ffffff;
+      --bg-sage-tint: #eef3ed;
+      --bg-forest: #162b21;
+      --bg-forest-deep: #0f1f18;
+      --ink-forest: #162b21;
+      --ink-body: #27362f;
+      --ink-muted: #4b5d54;
+      --ink-on-dark: #f6f3ec;
+      --ink-on-dark-muted: #c7d4cd;
+      --accent-moss: #2d5a43;
+      --accent-moss-hover: #214533;
+      --accent-ochre: #8c5a2b;
+      --border-soft: #d7dfd8;
+      --border-strong: #b6c4b9;
+      --whatsapp-green: #186a3b;
+      --whatsapp-hover: #12522d;
+      --font-display: "Cormorant Garamond", Georgia, serif;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 20px;
+      --shadow-card: 0 8px 24px rgba(22, 43, 33, 0.06);
+      --shadow-float: 0 12px 28px rgba(15, 31, 24, 0.22);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg-cream);
+      color: var(--ink-body);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-display);
+      color: var(--ink-forest);
+      line-height: 1.18;
+      margin-top: 0;
+      font-weight: 600;
+    }
+
+    h1 { font-size: clamp(2.2rem, 4.5vw, 3.5rem); }
+    h2 { font-size: clamp(1.75rem, 3.2vw, 2.5rem); }
+    h3 { font-size: clamp(1.3rem, 2vw, 1.65rem); }
+
+    p {
+      margin-top: 0;
+      margin-bottom: 1rem;
+    }
+
+    a {
+      color: var(--accent-moss);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    section {
+      padding: 4.5rem 0;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .section-alt {
+      background-color: var(--bg-sage-tint);
+    }
+
+    .section-dark {
+      background-color: var(--bg-forest);
+      color: var(--ink-on-dark);
+      border-bottom-color: #244033;
+    }
+
+    .section-dark h2,
+    .section-dark h3,
+    .section-dark h4 {
+      color: var(--ink-on-dark);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-ochre);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-dark .eyebrow {
+      color: #d6b289;
+    }
+
+    .section-header {
+      max-width: 760px;
+      margin-bottom: 2.5rem;
+    }
+
+    .section-lead {
+      font-size: 1.05rem;
+      color: var(--ink-muted);
+      margin-bottom: 0;
+    }
+
+    .section-dark .section-lead {
+      color: var(--ink-on-dark-muted);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      padding: 0.75rem 1.35rem;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+      min-height: 44px;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background-color: var(--accent-moss);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover,
+    .btn-primary:focus-visible {
+      background-color: var(--accent-moss-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-surface);
+      color: var(--ink-forest);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover,
+    .btn-secondary:focus-visible {
+      border-color: var(--ink-forest);
+      background-color: var(--bg-sage-tint);
+    }
+
+    .btn-ghost-light {
+      background-color: transparent;
+      color: var(--ink-on-dark);
+      border-color: rgba(246, 243, 236, 0.35);
+    }
+
+    .btn-ghost-light:hover,
+    .btn-ghost-light:focus-visible {
+      border-color: #ffffff;
+      background-color: rgba(255, 255, 255, 0.08);
+    }
+
+    .btn-whatsapp {
+      background-color: var(--whatsapp-green);
+      color: #ffffff;
+    }
+
+    .btn-whatsapp:hover,
+    .btn-whatsapp:focus-visible {
+      background-color: var(--whatsapp-hover);
+    }
+
+    .btn-sm {
+      padding: 0.5rem 0.9rem;
+      font-size: 0.85rem;
+      min-height: 38px;
+    }
+
+    /* Header & 7-Item Navigation */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(246, 243, 236, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 72px;
+      padding: 0.5rem 0;
+    }
+
+    .brand-logo {
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: var(--ink-forest);
+      line-height: 1.1;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+    }
+
+    .nav-list {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 1.15rem;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-list a {
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--ink-body);
+      padding: 0.35rem 0.15rem;
+      border-bottom: 2px solid transparent;
+      white-space: nowrap;
+    }
+
+    .nav-list a:hover,
+    .nav-list a:focus-visible {
+      color: var(--ink-forest);
+      border-bottom-color: var(--accent-moss);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 0.5rem 0.75rem;
+      font-family: var(--font-sans);
+      font-weight: 600;
+      color: var(--ink-forest);
+      cursor: pointer;
+      min-height: 40px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 3.5rem 0 4rem;
+      background: linear-gradient(180deg, #eef3ed 0%, var(--bg-cream) 100%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin: 1.5rem 0 2rem;
+    }
+
+    .climate-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.85rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border-strong);
+    }
+
+    .metric-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 0.9rem;
+    }
+
+    .metric-val {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--ink-forest);
+      line-height: 1.1;
+    }
+
+    .metric-label {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      margin-top: 0.2rem;
+    }
+
+    .hero-visual-stack {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .photo-frame {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--bg-forest);
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-card);
+    }
+
+    .photo-frame svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .photo-caption {
+      background: var(--bg-surface);
+      padding: 0.65rem 0.95rem;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .photo-caption strong {
+      color: var(--ink-forest);
+    }
+
+    .hero-sub-thumbs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+
+    /* Cards & Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .section-dark .card {
+      background: #1d382b;
+      border-color: #2f5442;
+      color: var(--ink-on-dark);
+    }
+
+    .section-dark .card p {
+      color: var(--ink-on-dark-muted);
+    }
+
+    /* Workflow Steps */
+    .workflow-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .workflow-step {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 1.15rem;
+    }
+
+    .step-num {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent-moss);
+      background: var(--bg-sage-tint);
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      margin-bottom: 0.5rem;
+    }
+
+    /* Biophilic Toggle */
+    .toggle-bar {
+      display: inline-flex;
+      background: #102119;
+      padding: 0.3rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid #355d49;
+      margin-bottom: 1.75rem;
+      gap: 0.3rem;
+    }
+
+    .toggle-btn {
+      background: transparent;
+      color: var(--ink-on-dark-muted);
+      border: none;
+      padding: 0.55rem 1.1rem;
+      border-radius: 4px;
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 40px;
+    }
+
+    .toggle-btn.active {
+      background: #ffffff;
+      color: var(--ink-forest);
+    }
+
+    .spec-panel {
+      background: #1d382b;
+      border: 1px solid #355d49;
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .spec-list {
+      margin: 0.75rem 0 0;
+      padding-left: 1.2rem;
+      color: var(--ink-on-dark-muted);
+    }
+
+    .spec-list li {
+      margin-bottom: 0.45rem;
+    }
+
+    .attribution-note {
+      font-size: 0.8rem;
+      color: #a9bdb2;
+      margin-top: 1rem;
+    }
+
+    /* Maintenance */
+    .price-tag {
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--accent-moss);
+      margin-bottom: 0.75rem;
+    }
+
+    .feature-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 1.25rem;
+      flex-grow: 1;
+    }
+
+    .feature-list li {
+      padding: 0.35rem 0;
+      border-bottom: 1px dashed var(--border-soft);
+      font-size: 0.92rem;
+    }
+
+    .feature-list li:last-child {
+      border-bottom: none;
+    }
+
+    .addendum-box {
+      margin-top: 1.5rem;
+      background: var(--bg-surface);
+      border-left: 4px solid var(--accent-ochre);
+      padding: 1rem 1.25rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      color: var(--ink-body);
+    }
+
+    /* Digital Nursery & Plant Hire Controls */
+    .hub-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .filter-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+      align-items: center;
+    }
+
+    .search-input,
+    .filter-select,
+    .form-control {
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      padding: 0.65rem 0.85rem;
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-surface);
+      color: var(--ink-body);
+      min-height: 44px;
+    }
+
+    .search-input {
+      flex: 1 1 240px;
+    }
+
+    .search-input:focus,
+    .filter-select:focus,
+    .form-control:focus {
+      outline: 2px solid var(--accent-moss);
+      outline-offset: 1px;
+      border-color: var(--accent-moss);
+    }
+
+    .plant-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-card);
+    }
+
+    .plant-top-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .badge-cat {
+      background: var(--bg-sage-tint);
+      color: var(--ink-forest);
+    }
+
+    .badge-stock-in {
+      background: #dcfce7;
+      color: #14532d;
+    }
+
+    .badge-stock-low {
+      background: #fef3c7;
+      color: #78350f;
+    }
+
+    .badge-stock-seasonal {
+      background: #e0e7ff;
+      color: #1e1b4b;
+    }
+
+    .botanical-name {
+      font-style: italic;
+      color: var(--ink-muted);
+      font-size: 0.9rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .data-card {
+      background: var(--bg-cream);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem;
+      font-size: 0.84rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .data-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.2rem 0;
+      border-bottom: 1px solid rgba(22, 43, 33, 0.07);
+    }
+
+    .data-row:last-child {
+      border-bottom: none;
+    }
+
+    .data-label {
+      font-weight: 600;
+      color: var(--ink-forest);
+    }
+
+    .care-details {
+      margin-bottom: 1rem;
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+    }
+
+    .care-details summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--accent-moss);
+      padding: 0.25rem 0;
+    }
+
+    .plant-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: auto;
+    }
+
+    /* Plant Hire Booking Box */
+    .hire-booking-box {
+      margin-top: 2.25rem;
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 1rem;
+    }
+
+    .form-group.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink-forest);
+      margin-bottom: 0.35rem;
+    }
+
+    .hint-text {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      margin-top: 0.25rem;
+    }
+
+    .notice-box {
+      background: var(--bg-sage-tint);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem 1rem;
+      font-size: 0.88rem;
+      color: var(--ink-forest);
+      margin-bottom: 1.25rem;
+    }
+
+    /* Guided Booking Wizard */
+    .wizard-shell {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      box-shadow: var(--shadow-card);
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .progress-wrap {
+      margin-bottom: 1.75rem;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--ink-forest);
+      margin-bottom: 0.45rem;
+    }
+
+    .progress-track {
+      height: 8px;
+      background: var(--bg-sage-tint);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--accent-moss);
+      width: 25%;
+      transition: width 0.25s ease;
+    }
+
+    .triage-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.9rem;
+      margin-top: 1rem;
+    }
+
+    .triage-card {
+      text-align: left;
+      background: var(--bg-cream);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+      min-height: 92px;
+    }
+
+    .triage-card:hover,
+    .triage-card:focus-visible {
+      border-color: var(--accent-moss);
+      background: var(--bg-sage-tint);
+    }
+
+    .triage-card.selected {
+      border-color: var(--accent-moss);
+      background: var(--bg-sage-tint);
+      box-shadow: inset 0 0 0 1px var(--accent-moss);
+    }
+
+    .triage-title {
+      display: block;
+      font-weight: 700;
+      color: var(--ink-forest);
+      font-size: 0.95rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .triage-desc {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+
+    .wizard-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .summary-card {
+      background: var(--bg-cream);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+
+    /* Lite YouTube Facade */
+    .lite-yt {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background-color: #102119;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border-strong);
+    }
+
+    .lite-yt-poster {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .lite-yt-poster svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .lite-yt-play {
+      position: relative;
+      z-index: 2;
+      background: var(--accent-moss);
+      color: #ffffff;
+      border: 2px solid #ffffff;
+      border-radius: 999px;
+      padding: 0.7rem 1.35rem;
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      box-shadow: var(--shadow-float);
+    }
+
+    .lite-yt iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .social-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      margin-top: 1.75rem;
+    }
+
+    .social-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 1.15rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    /* Roadmap & Technical Table */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      margin-bottom: 1.75rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      text-align: left;
+    }
+
+    th, td {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border-soft);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--bg-sage-tint);
+      color: var(--ink-forest);
+      font-weight: 700;
+    }
+
+    .code-snippet {
+      background: var(--bg-forest-deep);
+      color: #e2ede7;
+      padding: 1.1rem;
+      border-radius: var(--radius-md);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.8rem;
+      overflow-x: auto;
+      line-height: 1.5;
+    }
+
+    /* Footer & Floating WhatsApp */
+    .site-footer {
+      background: var(--bg-forest-deep);
+      color: var(--ink-on-dark-muted);
+      padding: 3rem 0 5rem;
+      font-size: 0.9rem;
+    }
+
+    .site-footer h3,
+    .site-footer h4 {
+      color: var(--ink-on-dark);
+    }
+
+    .site-footer a {
+      color: #cde0d6;
+    }
+
+    .floating-wa {
+      position: fixed;
+      right: 1.25rem;
+      bottom: 1.25rem;
+      z-index: 95;
+      background-color: var(--whatsapp-green);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 0.75rem 1.15rem;
+      border-radius: 999px;
+      box-shadow: var(--shadow-float);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      min-height: 46px;
+    }
+
+    .floating-wa:hover,
+    .floating-wa:focus-visible {
+      background-color: var(--whatsapp-hover);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 980px) {
+      .nav-list {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--bg-surface);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        border-bottom: 1px solid var(--border-strong);
+        box-shadow: var(--shadow-card);
+      }
+
+      .nav-list.open {
+        display: flex;
+      }
+
+      .nav-list a {
+        padding: 0.85rem 1.25rem;
+        border-bottom: 1px solid var(--border-soft);
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+      }
+
+      .hero-grid,
+      .grid-3,
+      .workflow-strip,
+      .triage-grid,
+      .social-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .climate-metrics {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .grid-2,
+      .form-grid,
+      .hero-sub-thumbs {
+        grid-template-columns: 1fr;
+      }
+
+      .header-actions .btn-secondary {
+        display: none;
+      }
+
+      .wizard-shell {
+        padding: 1.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation (7 Links + Booking & WhatsApp) -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-logo" aria-label="Plantman Scapes Home">
+        <span class="brand-name">Plantman Scapes</span>
+        <span class="brand-sub">Lusaka Botanical &amp; Landscape Studio</span>
+      </a>
+
+      <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="primaryNav">
+        Menu
+      </button>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-list" id="primaryNav">
+          <li><a href="#services">Services</a></li>
+          <li><a href="#biophilic-design">Biophilic Design</a></li>
+          <li><a href="#digital-nursery">Digital Nursery</a></li>
+          <li><a href="#plant-hire">Plant Hire</a></li>
+          <li><a href="#maintenance">Maintenance</a></li>
+          <li><a href="#transformations">Transformations</a></li>
+          <li><a href="#book-wizard">Contact / Book</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#book-wizard" class="btn btn-secondary btn-sm">Book Consultation</a>
+        <a href="https://wa.me/260957704466?text=Hello%20Plantman%20Scapes%2C%20I%20would%20like%20to%20enquire%20about%20your%20Lusaka%20services." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">WhatsApp</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero & Lusaka Climate / Digital Context -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Design &bull; Build &bull; Maintain &bull; Digital Nursery</span>
+          <h1>Subtropical Landscapes &amp; Biophilic Spaces Built for Lusaka</h1>
+          <p class="section-lead">
+            Full-service outdoor architecture, living and preserved moss walls, a dedicated Digital Nursery for plant purchases, separate Plant Hire for events and offices, and recurring garden care across Lusaka.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#book-wizard" class="btn btn-primary">What Service Do You Need? (Start Wizard)</a>
+            <a href="#digital-nursery" class="btn btn-secondary">Browse Digital Nursery</a>
+            <a href="#plant-hire" class="btn btn-secondary">Explore Plant Hire</a>
+          </div>
+
+          <div class="climate-metrics" aria-label="Lusaka Climate and Mobile Context">
+            <div class="metric-box">
+              <div class="metric-val">9&deg;C &ndash; 28&deg;C</div>
+              <div class="metric-label">Lusaka typical winter low to summer high (~840 mm rain/yr)</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-val">Mobile-First</div>
+              <div class="metric-label">Fast lightweight loads engineered for Zambian mobile networks</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-val">~85% WA Share</div>
+              <div class="metric-label">Est. Zambian internet users on WhatsApp; instant chat triggers</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual-stack">
+          <div class="photo-frame">
+            <svg viewBox="0 0 640 360" role="img" aria-label="Elevated view of a Lusaka residential garden with pathways, palms, and outdoor seating">
+              <defs>
+                <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#234334" />
+                  <stop offset="100%" stop-color="#3c6650" />
+                </linearGradient>
+              </defs>
+              <rect width="640" height="360" fill="url(#skyGrad)" />
+              <ellipse cx="320" cy="240" rx="280" ry="110" fill="#2b543f" />
+              <path d="M90 360 Q240 245 360 225 T610 175 L640 190 Q460 235 375 255 T170 360 Z" fill="#dfd5c3" />
+              <circle cx="155" cy="180" r="52" fill="#4f7c5e" />
+              <circle cx="485" cy="150" r="64" fill="#446e53" />
+              <rect x="370" y="215" width="120" height="62" rx="8" fill="#8c5a2b" />
+              <text x="24" y="34" fill="#f6f3ec" font-family="sans-serif" font-size="13" font-weight="700">AERIAL &amp; WALKWAY COMPOSITION &bull; NEW KASAMA / KABULONGA</text>
+            </svg>
+            <div class="photo-caption">
+              <strong>Real Lusaka Transformations:</strong> Elevated layout clarity, paved garden walkways, and drought-adapted subtropical planting.
+            </div>
+          </div>
+
+          <div class="hero-sub-thumbs">
+            <div class="photo-frame">
+              <svg viewBox="0 0 310 180" role="img" aria-label="Dusk garden lighting along a planted walkway">
+                <rect width="310" height="180" fill="#122119" />
+                <path d="M40 180 L135 95 L175 95 L270 180 Z" fill="#3a352f" />
+                <circle cx="122" cy="125" r="7" fill="#f4be63" />
+                <circle cx="188" cy="125" r="7" fill="#f4be63" />
+                <circle cx="65" cy="110" r="36" fill="#1e3c2d" />
+                <circle cx="245" cy="110" r="36" fill="#1e3c2d" />
+              </svg>
+              <div class="photo-caption"><strong>Dusk &amp; Evening:</strong> Warm path lighting &amp; outdoor living.</div>
+            </div>
+            <div class="photo-frame">
+              <svg viewBox="0 0 310 180" role="img" aria-label="Lived-in family garden with lush borders">
+                <rect width="310" height="180" fill="#d9e4d7" />
+                <rect y="110" width="310" height="70" fill="#547e5c" />
+                <circle cx="80" cy="95" r="28" fill="#2d5a43" />
+                <circle cx="220" cy="92" r="32" fill="#3b6e52" />
+                <rect x="125" y="72" width="60" height="42" rx="6" fill="#8c5a2b" />
+              </svg>
+              <div class="photo-caption"><strong>Lived-In Spaces:</strong> Built for families, pets, and daily use.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- A & B: Project Overview, Branding & Positioning -->
+    <section id="positioning">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Branding &amp; Positioning</span>
+          <h2>One Integrated Studio for Outdoor &amp; Indoor Botanical Spaces</h2>
+          <p class="section-lead">
+            Serving homeowners, corporate offices, lodges, restaurants, and event planners across Lusaka—including New Kasama, Kabulonga, Woodlands, Roma, Rhodes Park, Mass Media, and Chamba Valley.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <h3>Design &bull; Build &bull; Maintain</h3>
+            <p>We coordinate site master planning, soil preparation, drainage, irrigation, hardscaping, plant supply, and ongoing care under one accountable team rather than fragmenting your project across disconnected contractors.</p>
+          </div>
+          <div class="card">
+            <h3>Clear Separation of Services</h3>
+            <p>Buying plants for your yard is separate from renting greenery for a wedding or corporate launch, and both sit cleanly apart from recurring monthly maintenance packages so every visitor gets the right workflow fast.</p>
+          </div>
+          <div class="card">
+            <h3>Calm, Nature-Led Craft</h3>
+            <p>Grounded in warm cream, deep forest moss, and natural timber-and-stone tones with legible typography, real project visuals, and direct WhatsApp access on every screen.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- C1: Landscaping & Outdoor Design Services -->
+    <section id="services" class="section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Landscaping &amp; Outdoor Design</span>
+          <h2>End-to-End Residential &amp; Commercial Outdoor Transformation</h2>
+          <p class="section-lead">
+            Every landscape commission follows a structured four-stage workflow tailored to Lusaka's wet and dry seasons.
+          </p>
+        </div>
+
+        <div class="workflow-strip">
+          <div class="workflow-step">
+            <span class="step-num">Stage 01</span>
+            <h3>Discovery &amp; Survey</h3>
+            <p>Site walk-through, sun/shade mapping, soil condition check, drainage review, and budget alignment.</p>
+          </div>
+          <div class="workflow-step">
+            <span class="step-num">Stage 02</span>
+            <h3>Concept &amp; Planting Plan</h3>
+            <p>Zoned layout, paved circulation, structural trees and hedges, water-wise borders, and lighting concepts.</p>
+          </div>
+          <div class="workflow-step">
+            <span class="step-num">Stage 03</span>
+            <h3>Build &amp; Installation</h3>
+            <p>Earthworks, edging, paving, irrigation lines, compost enrichment, and specimen plant installation.</p>
+          </div>
+          <div class="workflow-step">
+            <span class="step-num">Stage 04</span>
+            <h3>Handover &amp; Care</h3>
+            <p>Establishment walk-through, seasonal watering guidance, and optional transition to monthly maintenance.</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Residential Gardens &amp; Outdoor Living</h3>
+            <p>Complete garden makeovers, lawn and border restoration, stepping-stone pathways, patio edges, drip/zone irrigation, and warm evening lighting for private homes and estates.</p>
+            <div style="margin-top:auto; padding-top:0.75rem;">
+              <a href="#book-wizard" data-wizard-select="Landscape Design & Build" class="btn btn-primary btn-sm">Request Residential Quote</a>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Commercial Grounds, Lodges &amp; Hospitality</h3>
+            <p>Durable entrance avenues, perimeter screening hedges, shaded courtyards, stormwater and runoff management, and high-impact guest spaces for offices, restaurants, and lodges.</p>
+            <div style="margin-top:auto; padding-top:0.75rem;">
+              <a href="#book-wizard" data-wizard-select="Landscape Design & Build" class="btn btn-secondary btn-sm">Request Commercial Site Visit</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- C2: Biophilic Design Standalone Section -->
+    <section id="biophilic-design" class="section-dark">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Biophilic Architecture &amp; Interiors</span>
+          <h2>Biophilic Design for Workplaces, Hospitality &amp; Residences</h2>
+          <p class="section-lead">
+            Bringing <strong>direct nature</strong> (living foliage, water, daylight), <strong>natural materials</strong> (timber, stone, clay), and <strong>organic patterns</strong> into offices, lobbies, restaurants, clinics, and modern homes.
+          </p>
+        </div>
+
+        <div class="toggle-bar" role="tablist" aria-label="Compare Biophilic Wall Systems">
+          <button type="button" class="toggle-btn active" id="tabLivingWall" role="tab" aria-selected="true" aria-controls="panelLivingWall">
+            Irrigated Living Green Walls
+          </button>
+          <button type="button" class="toggle-btn" id="tabPreservedMoss" role="tab" aria-selected="false" aria-controls="panelPreservedMoss">
+            Preserved Moss &amp; Brand Walls
+          </button>
+        </div>
+
+        <div id="panelLivingWall" class="spec-panel" role="tabpanel" aria-labelledby="tabLivingWall">
+          <h3>Irrigated Living Green Walls &amp; Exterior Facades</h3>
+          <p>Active botanical installations featuring layered tropical and subtropical foliage, integrated irrigation/drainage, and routine horticultural servicing.</p>
+          <ul class="spec-list">
+            <li><strong>Performance &amp; Comfort:</strong> Supplier literature (Oasis Plants) cites claims of up to 40% ambient sound absorption, 15 dB noise reduction, and &gt;30% heat-loss reduction on living walls (unverified by primary peer-reviewed studies in source).</li>
+            <li><strong>Ongoing Care:</strong> Requires consistent light, scheduled irrigation checks, pruning, nutrient feeding, and periodic plant replacement.</li>
+            <li><strong>Best Fit:</strong> Reception atriums, restaurant courtyards, commercial facades, and sunlit interior feature walls.</li>
+          </ul>
+        </div>
+
+        <div id="panelPreservedMoss" class="spec-panel" role="tabpanel" aria-labelledby="tabPreservedMoss" hidden>
+          <h3>Preserved Moss Art &amp; Custom Moss Logo Signage</h3>
+          <p>Sculpted indoor moss panels and brand logos crafted from glycerin-preserved foliage for low-light or zero-irrigation interiors.</p>
+          <ul class="spec-list">
+            <li><strong>Zero Watering &amp; Maintenance OpEx:</strong> Per Green Habitat technical specs, glycerin-preserved moss requires no watering, natural light, or recurring maintenance servicing.</li>
+            <li><strong>Placement &amp; Safety Specs:</strong> Rated UNI EN 13501-1 B-s2,d0 for fire behavior per Green Habitat specs; keep indoors away from direct window sunlight, high humidity, and intense heat sources.</li>
+            <li><strong>Best Fit:</strong> Boardrooms, executive suites, boutique retail logos, and interior accent walls without plumbing or high light.</li>
+          </ul>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <h4>Living Green Walls &amp; Facades</h4>
+            <p>Lush vertical plant walls and exterior green screens tailored to building exposure and maintenance access.</p>
+          </div>
+          <div class="card">
+            <h4>Custom Moss Logos &amp; Art</h4>
+            <p>Precision-cut botanical brand emblems and organic relief panels for offices, hotels, and clinics.</p>
+          </div>
+          <div class="card">
+            <h4>Indoor Planter Architecture</h4>
+            <p>Coordinated statement floor planters and natural-material pairings across reception and lounge zones.</p>
+          </div>
+        </div>
+
+        <p class="attribution-note">
+          <strong>Research Attributions:</strong> Workplace creativity (+15%) and productivity (+6%) figures are cited via secondary design literature referencing the <em>Human Spaces</em> report. Hospitality willingness-to-pay (+32% for verified sustainability credentials) and non-return rates (56% where biophilic design is absent) are cited from vendor commentary (Nordblooms) without a named primary study. Acoustic and thermal figures for living walls come from supplier literature (Oasis Plants); preserved moss fire-rating and placement rules come from Green Habitat specifications.
+        </p>
+      </div>
+    </section>
+
+    <!-- C3: Monthly Maintenance Packages -->
+    <section id="maintenance">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Recurring Grounds Care</span>
+          <h2>Monthly Maintenance Packages Built for Lasting Health</h2>
+          <p class="section-lead">
+            Predictable recurring care schedules that adapt between Lusaka's vigorous rainy growing season and drier cooler months.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <h3>Essential Garden Care</h3>
+            <div class="price-tag">Biweekly (2x / Month)</div>
+            <p>Ideal for townhouses, compact residential yards, and neat courtyard borders.</p>
+            <ul class="feature-list">
+              <li>Lawn mowing, line trimming &amp; crisp edge definition</li>
+              <li>Bed weeding &amp; light shrub shaping</li>
+              <li>Green-waste bagging &amp; tidy site sweep</li>
+              <li>Scheduled visit log &amp; 48-hour routine response</li>
+            </ul>
+            <a href="#book-wizard" data-wizard-select="Monthly Maintenance Package" class="btn btn-secondary">Enquire: Essential Plan</a>
+          </div>
+
+          <div class="card">
+            <h3>Estate &amp; Villa Care</h3>
+            <div class="price-tag">Weekly (4x / Month)</div>
+            <p>Designed for larger Lusaka residences, landscaped plots, and active outdoor entertaining spaces.</p>
+            <ul class="feature-list">
+              <li>Weekly turf, hedge, border &amp; creeper care</li>
+              <li>Organic fertilization &amp; targeted pest monitoring</li>
+              <li>Irrigation line &amp; emitter inspection</li>
+              <li>Monthly photo progress summary &amp; plant warranty</li>
+            </ul>
+            <a href="#book-wizard" data-wizard-select="Monthly Maintenance Package" class="btn btn-primary">Enquire: Estate &amp; Villa</a>
+          </div>
+
+          <div class="card">
+            <h3>Commercial &amp; Office SLA</h3>
+            <div class="price-tag">12-Month Contract</div>
+            <p>Structured service-level agreements for corporate campuses, lodges, embassies, and retail centres.</p>
+            <ul class="feature-list">
+              <li>Weekly or multi-visit grounds &amp; planter upkeep</li>
+              <li>Itemized Scope Exhibit &amp; monthly site walk-through</li>
+              <li>24-hour routine SLA &amp; same-day hazard response</li>
+              <li>Active plant-health replacement guarantee</li>
+            </ul>
+            <a href="#book-wizard" data-wizard-select="Monthly Maintenance Package" class="btn btn-secondary">Request Commercial SLA</a>
+          </div>
+        </div>
+
+        <div class="addendum-box">
+          <strong>Scope &amp; Addendum Policy:</strong> Monthly maintenance covers ongoing care of established landscapes and seasonal cadence adjustments. New major plantings, structural hardscaping, major tree felling, or capital renovations are quoted separately as project addenda.
+        </div>
+      </div>
+    </section>
+
+    <!-- D: Digital Nursery (Plant Sales Catalogue) -->
+    <section id="digital-nursery" class="section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Outright Plant Sales &bull; Buy for Your Space</span>
+          <h2>Digital Nursery Catalogue</h2>
+          <p class="section-lead">
+            Browse nursery-grown palms, creepers, ground cover, shrubs, hedges, and indoor/fruit specimens suited to Lusaka conditions.
+          </p>
+        </div>
+
+        <div class="hub-banner">
+          <div>
+            <strong>Hybrid Nursery Fulfilment:</strong> Collect from our Lusaka nursery hub or schedule local Lusaka delivery. Scan plant tags in-nursery to open care specs directly.
+          </div>
+          <a href="https://wa.me/260957704466?text=Hello%20Plantman%20Scapes%2C%20I%20want%20to%20check%20Digital%20Nursery%20availability%20and%20delivery%20in%20Lusaka." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">Ask Nursery on WhatsApp</a>
+        </div>
+
+        <div class="filter-controls" role="region" aria-label="Filter Digital Nursery Plants">
+          <input type="search" id="nurserySearch" class="search-input" placeholder="Search by common or botanical name (e.g., Duranta, Palm, Bougainvillea)..." aria-label="Search plants" />
+
+          <select id="nurseryCategory" class="filter-select" aria-label="Filter by plant category">
+            <option value="All">All Categories</option>
+            <option value="Palm Trees">Palm Trees</option>
+            <option value="Creepers & Climbers">Creepers &amp; Climbers</option>
+            <option value="Ground Cover">Ground Cover</option>
+            <option value="Shrubs">Shrubs</option>
+            <option value="Hedges & Screening">Hedges &amp; Screening</option>
+            <option value="Indoor, Fruit & Indigenous">Indoor, Fruit &amp; Indigenous</option>
+          </select>
+
+          <select id="nurseryPlacement" class="filter-select" aria-label="Filter by placement">
+            <option value="All">Indoor &amp; Outdoor</option>
+            <option value="Outdoor">Outdoor</option>
+            <option value="Indoor">Indoor</option>
+            <option value="Indoor / Outdoor">Indoor / Outdoor</option>
+          </select>
+
+          <select id="nurseryLight" class="filter-select" aria-label="Filter by light requirement">
+            <option value="All">Any Light</option>
+            <option value="Full Sun">Full Sun</option>
+            <option value="Full Sun to Semi-Shade">Full Sun to Semi-Shade</option>
+            <option value="Bright Indirect / Low Light">Bright Indirect / Low Light</option>
+          </select>
+        </div>
+
+        <div class="grid-3" id="nurseryGrid"></div>
+      </div>
+    </section>
+
+    <!-- E: Plant Hire (Separate Rental Catalogue & Booking Form) -->
+    <section id="plant-hire">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Rental &amp; Leasing &bull; Separate from Plant Sales</span>
+          <h2>Plant Hire for Events, Weddings &amp; Offices</h2>
+          <p class="section-lead">
+            Zero-hassle, circular botanical rentals: we deliver, style, maintain (for office leases), and collect healthy plants after your event or term without single-use waste.
+          </p>
+        </div>
+
+        <div class="grid-2" id="hireCatalogueGrid"></div>
+
+        <div class="hire-booking-box" id="hireBookingFormWrap">
+          <h3>Plant Hire Availability &amp; Rental Quote Form</h3>
+          <div class="notice-box">
+            <strong>Availability &amp; Quote Notice:</strong> Submitting this form checks date and stock availability and prepares an itemized quote separating rental fees, delivery, styling, and collection. It does not lock an automatic reservation until confirmed. Weekend or after-hours logistics may carry a surcharge.
+          </div>
+
+          <form id="plantHireForm" novalidate>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="hireType">Rental / Lease Type *</label>
+                <select id="hireType" class="form-control" required>
+                  <option value="">Select type...</option>
+                  <option value="Wedding">Wedding</option>
+                  <option value="Corporate Event / Activation">Corporate Event / Activation</option>
+                  <option value="Exhibition">Exhibition</option>
+                  <option value="Private Celebration">Private Celebration</option>
+                  <option value="Office / Hospitality Lease">Office / Hospitality Lease</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="hirePackage">Preferred Collection / Package</label>
+                <select id="hirePackage" class="form-control">
+                  <option value="Wedding & Ceremony Botanical Suite">Wedding &amp; Ceremony Botanical Suite</option>
+                  <option value="Corporate Event, Expo & VIP Screening">Corporate Event, Expo &amp; VIP Screening</option>
+                  <option value="Executive Office & Lobby Monthly Lease">Executive Office &amp; Lobby Monthly Lease</option>
+                  <option value="Hospitality & Lounge Greenery Lease">Hospitality &amp; Lounge Greenery Lease</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="hireDate">Preferred Date / Lease Start *</label>
+                <input type="date" id="hireDate" class="form-control" required />
+              </div>
+
+              <div class="form-group">
+                <label for="hireAltDate">Alternate Date / Lease Term</label>
+                <input type="text" id="hireAltDate" class="form-control" placeholder="e.g., Following Saturday or 6-month lease" />
+              </div>
+
+              <div class="form-group">
+                <label for="hireDeliveryWindow">Delivery &amp; Collection Window *</label>
+                <input type="text" id="hireDeliveryWindow" class="form-control" placeholder="e.g., Friday 14:00 setup; Sunday 10:00 strike" required />
+              </div>
+
+              <div class="form-group">
+                <label for="hireGuestsArea">Estimated Guest Count or Floor Area</label>
+                <input type="text" id="hireGuestsArea" class="form-control" placeholder="e.g., 180 guests or 240 sqm office" />
+              </div>
+
+              <div class="form-group full-width">
+                <label for="hireVenue">Venue / Office Address &amp; Access Constraints *</label>
+                <input type="text" id="hireVenue" class="form-control" placeholder="Suburb, venue name, stairs/lift dimensions, loading bay rules, fire-exit clearances" required />
+              </div>
+
+              <div class="form-group">
+                <label for="hireContainer">Container Finish Preference</label>
+                <select id="hireContainer" class="form-control">
+                  <option value="Matte Charcoal / Stone">Matte Charcoal / Stone</option>
+                  <option value="Natural Woven / Terracotta">Natural Woven / Terracotta</option>
+                  <option value="Brushed Metallic / Statement">Brushed Metallic / Statement</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="hireContact">Your Name &amp; WhatsApp / Phone *</label>
+                <input type="text" id="hireContact" class="form-control" placeholder="Name and +260..." required />
+              </div>
+
+              <div class="form-group full-width">
+                <label for="hireShortlist">Shortlisted Rental Items or Styling Notes</label>
+                <textarea id="hireShortlist" rows="2" class="form-control" placeholder="e.g., 6 tall palms for entrance, bamboo screen for VIP lounge, olive/ficus aisle markers"></textarea>
+              </div>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:0.75rem; align-items:center;">
+              <button type="submit" class="btn btn-primary">Check Availability &amp; Build Rental Brief</button>
+              <a id="hireWhatsAppLink" href="https://wa.me/260957704466?text=Hello%20Plantman%20Scapes%2C%20I%20would%20like%20a%20Plant%20Hire%20quote." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">Send Hire Brief via WhatsApp</a>
+            </div>
+            <div id="hireFormStatus" class="notice-box" style="margin-top:1rem; display:none;" role="status"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- F: Guided 4-Step Booking Wizard -->
+    <section id="book-wizard" class="section-alt">
+      <div class="container">
+        <div class="section-header" style="margin-left:auto; margin-right:auto; text-align:center;">
+          <span class="eyebrow">Step-by-Step Guided Enquiry</span>
+          <h2>Start Your Project or Plant Request</h2>
+          <p class="section-lead">
+            Focused questions one step at a time—no overwhelming form walls.
+          </p>
+        </div>
+
+        <div class="wizard-shell">
+          <div class="progress-wrap">
+            <div class="progress-meta">
+              <span id="wizardStepLabel">Step 1 of 4: Service Triage</span>
+              <span id="wizardPercent">25%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="wizardProgressFill"></div>
+            </div>
+          </div>
+
+          <!-- Step 1 -->
+          <div id="wizardStep1" class="wizard-step">
+            <h3>What service do you need?</h3>
+            <p class="hint-text">Select one option below to tailor the next few questions.</p>
+            <div class="triage-grid" id="triageGrid">
+              <button type="button" class="triage-card selected" data-service="Landscape Design & Build">
+                <span class="triage-title">Landscape Design &amp; Build</span>
+                <span class="triage-desc">Garden transformation, paving, irrigation &amp; outdoor living</span>
+              </button>
+              <button type="button" class="triage-card" data-service="Digital Nursery Plant Purchase">
+                <span class="triage-title">Digital Nursery Plant Purchase</span>
+                <span class="triage-desc">Buy palms, creepers, ground cover, shrubs, hedges or indoor plants</span>
+              </button>
+              <button type="button" class="triage-card" data-service="Event or Wedding Plant Hire">
+                <span class="triage-title">Event or Wedding Plant Hire</span>
+                <span class="triage-desc">Short-term styled greenery for weddings, launches &amp; functions</span>
+              </button>
+              <button type="button" class="triage-card" data-service="Office Plant Hire">
+                <span class="triage-title">Office Plant Hire</span>
+                <span class="triage-desc">Leased indoor plants with scheduled care &amp; replacement guarantee</span>
+              </button>
+              <button type="button" class="triage-card" data-service="Biophilic Living or Moss Wall">
+                <span class="triage-title">Biophilic Living or Moss Wall</span>
+                <span class="triage-desc">Irrigated living walls, preserved moss panels &amp; moss logos</span>
+              </button>
+              <button type="button" class="triage-card" data-service="Monthly Maintenance Package">
+                <span class="triage-title">Monthly Maintenance Package</span>
+                <span class="triage-desc">Recurring residential or commercial garden &amp; grounds care</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 2: Conditional Branching -->
+          <div id="wizardStep2" class="wizard-step" hidden>
+            <h3 id="step2Title">Project &amp; Site Details</h3>
+            <div class="form-grid" id="step2Fields"></div>
+          </div>
+
+          <!-- Step 3: Contact Details -->
+          <div id="wizardStep3" class="wizard-step" hidden>
+            <h3>Your Contact Details</h3>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="wizName">Full Name *</label>
+                <input type="text" id="wizName" class="form-control" placeholder="e.g., Thandiwe Banda" required />
+              </div>
+              <div class="form-group">
+                <label for="wizPhone">WhatsApp / Phone Number *</label>
+                <input type="tel" id="wizPhone" class="form-control" placeholder="e.g., +260 97X XXX XXX" required />
+              </div>
+              <div class="form-group">
+                <label for="wizEmail">Email Address</label>
+                <input type="email" id="wizEmail" class="form-control" placeholder="name@example.com" />
+              </div>
+              <div class="form-group">
+                <label for="wizChannel">Preferred Reply Channel</label>
+                <select id="wizChannel" class="form-control">
+                  <option value="WhatsApp">WhatsApp (Fastest)</option>
+                  <option value="Phone Call">Phone Call</option>
+                  <option value="Email">Email</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 4: Summary & Submission -->
+          <div id="wizardStep4" class="wizard-step" hidden>
+            <h3>Review Your Request</h3>
+            <div class="summary-card" id="wizardSummaryBox"></div>
+            <div style="display:flex; flex-wrap:wrap; gap:0.75rem;">
+              <button type="button" class="btn btn-primary" id="wizSubmitBtn">Get My Tailored Quote</button>
+              <a id="wizWhatsAppBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">Send This Brief via WhatsApp</a>
+            </div>
+            <div id="wizardConfirmMsg" class="notice-box" style="margin-top:1rem; display:none;" role="status"></div>
+          </div>
+
+          <div class="wizard-nav">
+            <button type="button" class="btn btn-secondary" id="wizBackBtn" disabled>Back</button>
+            <button type="button" class="btn btn-primary" id="wizNextBtn">Continue</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- G: YouTube & Social Media Transformations -->
+    <section id="transformations">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Real Transformations &bull; Lightweight Media</span>
+          <h2>Before-and-After Walkthroughs &amp; Field Reels</h2>
+          <p class="section-lead">
+            Built with a <code>lite-youtube-embed</code> facade so poster previews load fast without heavy third-party scripts until you press play.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <div class="lite-yt" data-yt-id="9plfjR8dGKo" role="button" tabindex="0" aria-label="Play Lusaka Garden & Nursery Transformation Walkthrough">
+              <div class="lite-yt-poster">
+                <svg viewBox="0 0 640 360" aria-hidden="true">
+                  <rect width="640" height="360" fill="#183226" />
+                  <circle cx="170" cy="180" r="95" fill="#29523e" />
+                  <circle cx="470" cy="180" r="110" fill="#34634c" />
+                  <text x="28" y="42" fill="#f6f3ec" font-family="sans-serif" font-size="15" font-weight="700">LUSAKA GARDEN &amp; NURSERY WALKTHROUGH (LITE FACADE)</text>
+                </svg>
+              </div>
+              <button type="button" class="lite-yt-play">Play Walkthrough Video</button>
+            </div>
+            <p class="hint-text">Loads poster first; switches to <code>youtube-nocookie.com</code> iframe only on click.</p>
+          </div>
+
+          <div>
+            <div class="lite-yt" data-yt-id="WXobR3sKPqQ" role="button" tabindex="0" aria-label="Play Biophilic & Outdoor Design Showcase">
+              <div class="lite-yt-poster">
+                <svg viewBox="0 0 640 360" aria-hidden="true">
+                  <rect width="640" height="360" fill="#1f3a2d" />
+                  <rect x="60" y="75" width="520" height="210" rx="14" fill="#2c5340" />
+                  <text x="84" y="120" fill="#f6f3ec" font-family="sans-serif" font-size="15" font-weight="700">BIOPHILIC WALLS &amp; OUTDOOR SPACES SHOWCASE</text>
+                  <text x="84" y="148" fill="#c7d4cd" font-family="sans-serif" font-size="13">Zero heavy embed scripts until clicked</text>
+                </svg>
+              </div>
+              <button type="button" class="lite-yt-play">Play Biophilic Showcase</button>
+            </div>
+            <p class="hint-text">Keeps initial page weight lean and protects Core Web Vitals on mobile data.</p>
+          </div>
+        </div>
+
+        <div class="social-grid">
+          <div class="social-card">
+            <span class="badge badge-cat">Transformation Reel</span>
+            <h4 style="margin-top:0.5rem;">Overgrown Yard to Paved Courtyard</h4>
+            <p style="font-size:0.88rem; color:var(--ink-muted);">Cleared compacted soil, laid garden edging and stepping stones, and planted palms, crotons, and ground cover.</p>
+            <a href="https://wa.me/260957704466?text=Hello%20Plantman%20Scapes%2C%20I%20saw%20the%20Overgrown%20Yard%20to%20Paved%20Courtyard%20transformation." target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Ask About Similar Build</a>
+          </div>
+          <div class="social-card">
+            <span class="badge badge-cat">Biophilic Install</span>
+            <h4 style="margin-top:0.5rem;">Reception Moss Feature &amp; Planters</h4>
+            <p style="font-size:0.88rem; color:var(--ink-muted);">Paired preserved moss accent panels with low-maintenance indoor specimens for a calm guest arrival zone.</p>
+            <a href="#biophilic-design" class="btn btn-secondary btn-sm">Compare Wall Options</a>
+          </div>
+          <div class="social-card">
+            <span class="badge badge-cat">Event Hire</span>
+            <h4 style="margin-top:0.5rem;">Weekend Celebration Botanical Setup</h4>
+            <p style="font-size:0.88rem; color:var(--ink-muted);">Delivered potted palms, bamboo screens, and aisle greenery on schedule and collected cleanly after the event.</p>
+            <a href="#plant-hire" class="btn btn-secondary btn-sm">Plan Event Plant Hire</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- H: Phased Roadmap & Technical Blueprint -->
+    <section id="roadmap" class="section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Phased Rollout &amp; Architecture</span>
+          <h2>Phase 1 Core Flagship &rarr; Phase 2 Digital Nursery &rarr; Phase 3 E-Commerce</h2>
+          <p class="section-lead">
+            Launch a fast, conversion-focused core website first, then layer live inventory tools and Zambian mobile-money checkout in later phases.
+          </p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Phase</th>
+                <th>Primary Goal</th>
+                <th>Key Deliverables</th>
+                <th>Out of Scope in This Phase</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Phase 1: Core Flagship</strong></td>
+                <td>Establish trust &amp; maximize enquiries</td>
+                <td>Services, Biophilic Design, Maintenance tiers, curated Plant Sales &amp; Plant Hire, 4-step Wizard, WhatsApp triggers, <code>lite-youtube-embed</code>, JSON-LD</td>
+                <td>Live stock counts, cart checkout, payment gateways, customer login accounts</td>
+              </tr>
+              <tr>
+                <td><strong>Phase 2: Digital Nursery &amp; Ops</strong></td>
+                <td>Deepen plant discovery &amp; nursery workflows</td>
+                <td>Full Sanity CMS catalogues, stock status badges, QR nursery plant labels, richer event hire intake, cached social feed, care guides</td>
+                <td>Online card/mobile-money checkout, automated recurring subscription billing</td>
+              </tr>
+              <tr>
+                <td><strong>Phase 3: E-Commerce &amp; Billing</strong></td>
+                <td>Direct plant sales, hire deposits &amp; retainers</td>
+                <td>Medusa.js/PostgreSQL or headless Shopify Storefront cart, Zambian mobile-money &amp; card checkout, recurring maintenance billing, delivery zones</td>
+                <td>Multi-vendor third-party marketplace onboarding</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Zambian Payment Gateways (Phase 3 Planning)</h3>
+            <p>Support <strong>MTN MoMo, Airtel Money, Zamtel Kwacha</strong>, and cards alongside PACRA, ZRA TPIN, corporate bank details, and published refund/delivery policies:</p>
+            <ul class="feature-list">
+              <li><strong>Flutterwave:</strong> Publishes 3% local mobile-money collection (MTN, Airtel, Zamtel) and 4.8% international rates (excl. VAT/local taxes) with APIs &amp; payment links.</li>
+              <li><strong>Pesapal:</strong> Supports Zambia card &amp; mobile money with hosted checkout, APIs, and recurring billing tools (fees quoted on application).</li>
+              <li><strong>Lenco:</strong> Offers same-day mobile-money settlement for MTN &amp; Zamtel (confirm Airtel coverage before signing).</li>
+              <li><strong>DPO Pay by Network:</strong> Lusaka presence for ZMW/USD cards &amp; MTN/Airtel Money; obtain written confirmation of live networks, fees, and settlement terms.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>WhatsApp Click-to-Chat URL Pattern</h3>
+            <p>Every WhatsApp button uses clean <code>https://wa.me/260XXXXXXXXX?text=...</code> links (no leading zero, plus sign, brackets, or dashes):</p>
+            <pre class="code-snippet">https://wa.me/260957704466?text=Hello%20Plantman%20Scapes%2C%20I%20need%20help%20with%20a%20Lusaka%20project.</pre>
+            <p style="margin-top:0.85rem; margin-bottom:0;"><strong>Stack Recommendation:</strong> Next.js + Sanity CMS for Phases 1–2, adding Medusa.js/PostgreSQL or Shopify Storefront API in Phase 3 (or WordPress + WooCommerce if a single dashboard is preferred).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container grid-3">
+      <div>
+        <h3>Plantman Scapes</h3>
+        <p>Lusaka landscaping, biophilic design, digital nursery plant sales, plant hire for events &amp; offices, and recurring garden maintenance.</p>
+      </div>
+      <div>
+        <h4>Direct Contact (Lusaka)</h4>
+        <p>Phone / WhatsApp: <a href="https://wa.me/260957704466" target="_blank" rel="noopener noreferrer">+260 957 704 466</a></p>
+        <p>Email: <a href="mailto:georgembofwana3@gmail.com">georgembofwana3@gmail.com</a></p>
+        <p>Service Area: Lusaka &amp; surrounding suburbs</p>
+      </div>
+      <div>
+        <h4>Quick Shortcuts</h4>
+        <p><a href="#digital-nursery">Digital Nursery (Plant Sales)</a> &bull; <a href="#plant-hire">Plant Hire</a></p>
+        <p><a href="#biophilic-design">Biophilic Design</a> &bull; <a href="#maintenance">Maintenance Packages</a></p>
+        <p><a href="#book-wizard">Guided Booking Wizard</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <a id="floatingWhatsApp" href="https://wa.me/260957704466?text=Hello%20Plantman%20Scapes%2C%20I%20would%20like%20assistance%20in%20Lusaka." target="_blank" rel="noopener noreferrer" class="floating-wa" aria-label="Chat with Plantman Scapes on WhatsApp">
+    WhatsApp Us
+  </a>
+
+  <script>
+    (function () {
+      const WA_NUMBER = "260957704466";
+
+      function buildWaUrl(message) {
+        return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(message)}`;
+      }
+
+      // Mobile Navigation Toggle
+      const menuToggle = document.getElementById("menuToggle");
+      const primaryNav = document.getElementById("primaryNav");
+      if (menuToggle && primaryNav) {
+        menuToggle.addEventListener("click", () => {
+          const isOpen = primaryNav.classList.toggle("open");
+          menuToggle.setAttribute("aria-expanded", String(isOpen));
+        });
+        primaryNav.querySelectorAll("a").forEach((link) => {
+          link.addEventListener("click", () => {
+            primaryNav.classList.remove("open");
+            menuToggle.setAttribute("aria-expanded", "false");
+          });
+        });
+      }
+
+      // Biophilic Design Tabs
+      const tabLiving = document.getElementById("tabLivingWall");
+      const tabMoss = document.getElementById("tabPreservedMoss");
+      const panelLiving = document.getElementById("panelLivingWall");
+      const panelMoss = document.getElementById("panelPreservedMoss");
+
+      if (tabLiving && tabMoss && panelLiving && panelMoss) {
+        tabLiving.addEventListener("click", () => {
+          tabLiving.classList.add("active");
+          tabLiving.setAttribute("aria-selected", "true");
+          tabMoss.classList.remove("active");
+          tabMoss.setAttribute("aria-selected", "false");
+          panelLiving.hidden = false;
+          panelMoss.hidden = true;
+        });
+
+        tabMoss.addEventListener("click", () => {
+          tabMoss.classList.add("active");
+          tabMoss.setAttribute("aria-selected", "true");
+          tabLiving.classList.remove("active");
+          tabLiving.setAttribute("aria-selected", "false");
+          panelMoss.hidden = false;
+          panelLiving.hidden = true;
+        });
+      }
+
+      // Digital Nursery Catalogue Data & Filtering
+      const nurseryPlants = [
+        {
+          id: "king-palm",
+          name: "King Alexander Palm",
+          botanical: "Archontophoenix alexandrae",
+          category: "Palm Trees",
+          placement: "Outdoor",
+          light: "Full Sun to Semi-Shade",
+          watering: "Moderate; keep moist during establishment",
+          matureSize: "6m – 12m height",
+          spacing: "2.5m – 3.5m specimen spacing",
+          lusakaNote: "Thrives in warm Lusaka summers; protect young seedlings in peak dry spells.",
+          stock: "In Stock",
+          careGuide: "Plant in well-draining loam enriched with compost; mulch root zone before dry months."
+        },
+        {
+          id: "bougainvillea",
+          name: "Bougainvillea Climber",
+          botanical: "Bougainvillea spectabilis",
+          category: "Creepers & Climbers",
+          placement: "Outdoor",
+          light: "Full Sun",
+          watering: "Low once established; drought tolerant",
+          matureSize: "3m – 6m spread on trellis/wall",
+          spacing: "1.5m – 2.0m along walls/fences",
+          lusakaNote: "Well suited to sunny Lusaka walls and bright dry-season color.",
+          stock: "In Stock",
+          careGuide: "Avoid waterlogged roots; prune after flowering flushes to encourage compact branching."
+        },
+        {
+          id: "ornamental-sedge",
+          name: "Ornamental Sedge Ground Cover",
+          botanical: "Carex spp.",
+          category: "Ground Cover",
+          placement: "Outdoor",
+          light: "Full Sun to Semi-Shade",
+          watering: "Low to moderate; steady moisture early on",
+          matureSize: "0.3m – 0.5m height",
+          spacing: "0.35m – 0.45m staggered grid",
+          lusakaNote: "Useful for softening borders and stabilizing gentle slopes.",
+          stock: "Low Stock",
+          careGuide: "Trim back stray dry blades seasonally and top-dress with organic compost."
+        },
+        {
+          id: "garden-croton",
+          name: "Garden Croton",
+          botanical: "Codiaeum variegatum",
+          category: "Shrubs",
+          placement: "Indoor / Outdoor",
+          light: "Full Sun to Semi-Shade",
+          watering: "Moderate; consistent moisture without soggy soil",
+          matureSize: "1.2m – 2.4m shrub",
+          spacing: "0.8m – 1.2m border spacing",
+          lusakaNote: "Leaf tones deepen with bright light; shelter exposed foliage during cold winter nights.",
+          stock: "In Stock",
+          careGuide: "Keep soil evenly damp and wipe dust from leaves for healthy photosynthesis."
+        },
+        {
+          id: "duranta-gold",
+          name: "Duranta 'Sheena's Gold' Hedge",
+          botanical: "Duranta erecta 'Sheena's Gold'",
+          category: "Hedges & Screening",
+          placement: "Outdoor",
+          light: "Full Sun",
+          watering: "Moderate during establishment; resilient thereafter",
+          matureSize: "1.5m – 2.5m trimmed hedge",
+          spacing: "60 cm recommended hedge spacing",
+          lusakaNote: "Bright golden-lime foliage that handles Lusaka heat and regular hedge trimming.",
+          stock: "In Stock",
+          careGuide: "Space plants ~60 cm apart for dense screening; tip-prune regularly for fullness."
+        },
+        {
+          id: "snake-plant",
+          name: "Snake Plant & Air-Purifying Indoor Set",
+          botanical: "Dracaena trifasciata",
+          category: "Indoor, Fruit & Indigenous",
+          placement: "Indoor",
+          light: "Bright Indirect / Low Light",
+          watering: "Low; allow soil to dry between waterings",
+          matureSize: "0.5m – 0.9m upright leaves",
+          spacing: "0.4m – 0.6m planter grouping",
+          lusakaNote: "Hardy indoor choice for offices, bedrooms, and low-light interiors.",
+          stock: "Seasonal",
+          careGuide: "Use free-draining potting mix and never leave pots standing in excess water."
+        }
+      ];
+
+      const nurseryGrid = document.getElementById("nurseryGrid");
+      const nurserySearch = document.getElementById("nurserySearch");
+      const nurseryCategory = document.getElementById("nurseryCategory");
+      const nurseryPlacement = document.getElementById("nurseryPlacement");
+      const nurseryLight = document.getElementById("nurseryLight");
+
+      function stockBadgeClass(status) {
+        if (status === "In Stock") return "badge-stock-in";
+        if (status === "Low Stock") return "badge-stock-low";
+        return "badge-stock-seasonal";
+      }
+
+      function renderNursery() {
+        if (!nurseryGrid) return;
+        const q = (nurserySearch?.value || "").trim().toLowerCase();
+        const cat = nurseryCategory?.value || "All";
+        const place = nurseryPlacement?.value || "All";
+        const light = nurseryLight?.value || "All";
+
+        const filtered = nurseryPlants.filter((p) => {
+          const matchesQ =
+            !q ||
+            p.name.toLowerCase().includes(q) ||
+            p.botanical.toLowerCase().includes(q) ||
+            p.category.toLowerCase().includes(q);
+          const matchesCat = cat === "All" || p.category === cat;
+          const matchesPlace = place === "All" || p.placement === place;
+          const matchesLight = light === "All" || p.light === light;
+          return matchesQ && matchesCat && matchesPlace && matchesLight;
+        });
+
+        if (filtered.length === 0) {
+          nurseryGrid.innerHTML = `<div class="card" style="grid-column:1/-1;"><p style="margin:0;">No nursery plants match those filters. Reset a filter or message us on WhatsApp for custom sourcing.</p></div>`;
+          return;
+        }
+
+        nurseryGrid.innerHTML = filtered
+          .map((plant) => {
+            const waText = `Hello Plantman Scapes, I want to enquire about this Digital Nursery plant: ${plant.name} (${plant.botanical}) [${plant.stock}].`;
+            return `
+              <article class="plant-card">
+                <div>
+                  <div class="plant-top-meta">
+                    <span class="badge badge-cat">${plant.category}</span>
+                    <span class="badge ${stockBadgeClass(plant.stock)}">${plant.stock}</span>
+                  </div>
+                  <h3>${plant.name}</h3>
+                  <div class="botanical-name">${plant.botanical} &bull; ${plant.placement}</div>
+
+                  <div class="data-card">
+                    <div class="data-row"><span class="data-label">Light:</span><span>${plant.light}</span></div>
+                    <div class="data-row"><span class="data-label">Watering:</span><span>${plant.watering}</span></div>
+                    <div class="data-row"><span class="data-label">Mature Size:</span><span>${plant.matureSize}</span></div>
+                    <div class="data-row"><span class="data-label">Spacing:</span><span>${plant.spacing}</span></div>
+                    <div class="data-row"><span class="data-label">Lusaka Fit:</span><span>${plant.lusakaNote}</span></div>
+                  </div>
+
+                  <details class="care-details">
+                    <summary>Care Guide &amp; Planting Notes</summary>
+                    <p style="margin-top:0.4rem; margin-bottom:0;">${plant.careGuide}</p>
+                  </details>
+                </div>
+
+                <div class="plant-actions">
+                  <a href="${buildWaUrl(waText)}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">Enquire About This Plant</a>
+                  <a href="#book-wizard" data-wizard-select="Digital Nursery Plant Purchase" class="btn btn-secondary btn-sm">Add to Quote Wizard</a>
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+      }
+
+      [nurserySearch, nurseryCategory, nurseryPlacement, nurseryLight].forEach((el) => {
+        el?.addEventListener("input", renderNursery);
+        el?.addEventListener("change", renderNursery);
+      });
+      renderNursery();
+
+      // Plant Hire Catalogue
+      const hireItems = [
+        {
+          title: "Wedding & Ceremony Botanical Suite",
+          tag: "Events & Weddings",
+          summary: "Framing palms, ceremony aisle trees/greenery, trailing botanical accents, and coordinated containers with timed setup and collection.",
+          waMsg: "Hello Plantman Scapes, I would like availability and a rental quote for the Wedding & Ceremony Botanical Suite."
+        },
+        {
+          title: "Corporate Event, Expo & VIP Screening",
+          tag: "Brand Activations",
+          summary: "Bamboo privacy screens, focal palms, foliage backdrops, and stage-edge greenery built for fast installation and clean post-event strike.",
+          waMsg: "Hello Plantman Scapes, I would like a rental quote for Corporate Event / Expo Plant Hire."
+        },
+        {
+          title: "Executive Office & Lobby Monthly Lease",
+          tag: "Office Leasing",
+          summary: "Leased indoor greenery with scheduled technician watering, pruning, leaf cleaning, and a year-round plant replacement guarantee.",
+          waMsg: "Hello Plantman Scapes, I would like information on Office Plant Hire leasing and maintenance."
+        },
+        {
+          title: "Hospitality & Lounge Greenery Lease",
+          tag: "Hotels & Lounges",
+          summary: "Statement floor planters and lobby/lounge foliage under flexible lease terms—or outright purchase with staff care training.",
+          waMsg: "Hello Plantman Scapes, I would like details on Hospitality / Lounge Plant Hire."
+        }
+      ];
+
+      const hireGrid = document.getElementById("hireCatalogueGrid");
+      if (hireGrid) {
+        hireGrid.innerHTML = hireItems
+          .map(
+            (item) => `
+            <div class="card">
+              <div style="margin-bottom:0.5rem;"><span class="badge badge-cat">${item.tag}</span></div>
+              <h3>${item.title}</h3>
+              <p>${item.summary}</p>
+              <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:auto;">
+                <a href="#hireBookingFormWrap" data-hire-pkg="${item.title}" class="btn btn-primary btn-sm">Select in Rental Form</a>
+                <a href="${buildWaUrl(item.waMsg)}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">WhatsApp Hire Desk</a>
+              </div>
+            </div>
+          `
+          )
+          .join("");
+
+        hireGrid.querySelectorAll("[data-hire-pkg]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const selectEl = document.getElementById("hirePackage");
+            if (selectEl) selectEl.value = btn.getAttribute("data-hire-pkg");
+          });
+        });
+      }
+
+      // Plant Hire Booking Form
+      const hireForm = document.getElementById("plantHireForm");
+      const hireStatus = document.getElementById("hireFormStatus");
+      const hireWaLink = document.getElementById("hireWhatsAppLink");
+
+      if (hireForm) {
+        hireForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const type = document.getElementById("hireType")?.value || "";
+          const pkg = document.getElementById("hirePackage")?.value || "";
+          const date = document.getElementById("hireDate")?.value || "";
+          const altDate = document.getElementById("hireAltDate")?.value || "None specified";
+          const windowVal = document.getElementById("hireDeliveryWindow")?.value || "";
+          const guestsArea = document.getElementById("hireGuestsArea")?.value || "Not specified";
+          const venue = document.getElementById("hireVenue")?.value || "";
+          const container = document.getElementById("hireContainer")?.value || "";
+          const contact = document.getElementById("hireContact")?.value || "";
+          const shortlist = document.getElementById("hireShortlist")?.value || "None listed";
+
+          if (!type || !date || !windowVal || !venue || !contact) {
+            hireStatus.style.display = "block";
+            hireStatus.innerHTML = "Please fill in all required (*) rental fields before checking availability.";
+            return;
+          }
+
+          const briefText = `Plant Hire Availability Request:\n- Type: ${type}\n- Package: ${pkg}\n- Date/Start: ${date} (Alt: ${altDate})\n- Window: ${windowVal}\n- Scale: ${guestsArea}\n- Venue/Access: ${venue}\n- Container: ${container}\n- Items/Notes: ${shortlist}\n- Contact: ${contact}`;
+
+          if (hireWaLink) {
+            hireWaLink.href = buildWaUrl(briefText);
+          }
+
+          hireStatus.style.display = "block";
+          hireStatus.innerHTML = `<strong>Availability Check Prepared:</strong> We have compiled your itemized quote request for <strong>${type}</strong> (${date}). Click <strong>Send Hire Brief via WhatsApp</strong> to send it directly to our team.`;
+        });
+      }
+
+      // 4-Step Guided Booking Wizard
+      let currentStep = 1;
+      let selectedService = "Landscape Design & Build";
+      const step2Answers = {};
+
+      const triageCards = document.querySelectorAll(".triage-card");
+      const stepEls = [
+        null,
+        document.getElementById("wizardStep1"),
+        document.getElementById("wizardStep2"),
+        document.getElementById("wizardStep3"),
+        document.getElementById("wizardStep4")
+      ];
+      const step2Title = document.getElementById("step2Title");
+      const step2Fields = document.getElementById("step2Fields");
+      const wizBackBtn = document.getElementById("wizBackBtn");
+      const wizNextBtn = document.getElementById("wizNextBtn");
+      const wizStepLabel = document.getElementById("wizardStepLabel");
+      const wizPercent = document.getElementById("wizardPercent");
+      const wizProgressFill = document.getElementById("wizardProgressFill");
+      const wizSummaryBox = document.getElementById("wizardSummaryBox");
+      const wizSubmitBtn = document.getElementById("wizSubmitBtn");
+      const wizWhatsAppBtn = document.getElementById("wizWhatsAppBtn");
+      const wizConfirmMsg = document.getElementById("wizardConfirmMsg");
+
+      function setService(serviceName) {
+        selectedService = serviceName;
+        triageCards.forEach((card) => {
+          card.classList.toggle("selected", card.getAttribute("data-service") === serviceName);
+        });
+      }
+
+      triageCards.forEach((card) => {
+        card.addEventListener("click", () => {
+          setService(card.getAttribute("data-service"));
+        });
+      });
+
+      // Allow external buttons to jump into wizard with a pre-selected service
+      document.querySelectorAll("[data-wizard-select]").forEach((el) => {
+        el.addEventListener("click", () => {
+          const svc = el.getAttribute("data-wizard-select");
+          if (svc) setService(svc);
+        });
+      });
+
+      function renderStep2Fields() {
+        if (!step2Fields || !step2Title) return;
+
+        if (selectedService === "Landscape Design & Build" || selectedService === "Monthly Maintenance Package") {
+          step2Title.textContent = `${selectedService} — Site & Scope`;
+          step2Fields.innerHTML = `
+            <div class="form-group">
+              <label for="ansSuburb">Lusaka Suburb / Area *</label>
+              <input type="text" id="ansSuburb" class="form-control" placeholder="e.g., New Kasama, Kabulonga, Roma" value="${step2Answers.suburb || ""}" />
+            </div>
+            <div class="form-group">
+              <label for="ansSize">Rough Yard / Plot Size</label>
+              <input type="text" id="ansSize" class="form-control" placeholder="e.g., Compact townhouse, 600 sqm, 1 acre" value="${step2Answers.size || ""}" />
+            </div>
+            <div class="form-group full-width">
+              <label for="ansNotes">Key Priorities &amp; Photo Notes</label>
+              <input type="text" id="ansNotes" class="form-control" placeholder="e.g., Lawn restoration, paving, hedging, or monthly upkeep" value="${step2Answers.notes || ""}" />
+              <span class="hint-text">Tip: You can attach site photos directly inside WhatsApp on the final step.</span>
+            </div>
+          `;
+        } else if (selectedService === "Event or Wedding Plant Hire" || selectedService === "Office Plant Hire") {
+          step2Title.textContent = `${selectedService} — Date, Venue & Scale`;
+          step2Fields.innerHTML = `
+            <div class="form-group">
+              <label for="ansDate">Target Date or Lease Start *</label>
+              <input type="text" id="ansDate" class="form-control" placeholder="e.g., 18 April or May office move-in" value="${step2Answers.date || ""}" />
+            </div>
+            <div class="form-group">
+              <label for="ansVenue">Venue / Office Location *</label>
+              <input type="text" id="ansVenue" class="form-control" placeholder="e.g., Lusaka CBD office or venue name" value="${step2Answers.venue || ""}" />
+            </div>
+            <div class="form-group full-width">
+              <label for="ansScale">Estimated Guests / Space Size &amp; Access</label>
+              <input type="text" id="ansScale" class="form-control" placeholder="e.g., 150 guests or 180 sqm floor; ground floor / lift access" value="${step2Answers.scale || ""}" />
+            </div>
+          `;
+        } else {
+          step2Title.textContent = `${selectedService} — Space & Light Details`;
+          step2Fields.innerHTML = `
+            <div class="form-group">
+              <label for="ansDims">Approximate Dimensions or Plant Count *</label>
+              <input type="text" id="ansDims" class="form-control" placeholder="e.g., 3m x 2m feature wall or 15 nursery plants" value="${step2Answers.dims || ""}" />
+            </div>
+            <div class="form-group">
+              <label for="ansLight">Light &amp; Location Context</label>
+              <input type="text" id="ansLight" class="form-control" placeholder="e.g., Indoor reception, indirect light, or full sun yard" value="${step2Answers.light || ""}" />
+            </div>
+          `;
+        }
+      }
+
+      function saveStep2Fields() {
+        ["ansSuburb", "ansSize", "ansNotes", "ansDate", "ansVenue", "ansScale", "ansDims", "ansLight"].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) step2Answers[id] = el.value.trim();
+        });
+      }
+
+      function buildWizardSummaryText() {
+        const name = document.getElementById("wizName")?.value.trim() || "Not provided";
+        const phone = document.getElementById("wizPhone")?.value.trim() || "Not provided";
+        const email = document.getElementById("wizEmail")?.value.trim() || "Not provided";
+        const channel = document.getElementById("wizChannel")?.value || "WhatsApp";
+
+        const detailLines = Object.entries(step2Answers)
+          .filter(([, v]) => Boolean(v))
+          .map(([k, v]) => `${k.replace(/^ans/, "")}: ${v}`);
+
+        return `Plantman Scapes Enquiry:\n- Service: ${selectedService}\n- Details: ${detailLines.length ? detailLines.join(" | ") : "Standard consultation"}\n- Name: ${name}\n- Phone/WA: ${phone}\n- Email: ${email}\n- Preferred Reply: ${channel}`;
+      }
+
+      function updateWizardUI() {
+        for (let i = 1; i <= 4; i++) {
+          if (stepEls[i]) stepEls[i].hidden = i !== currentStep;
+        }
+        const pct = currentStep * 25;
+        const titles = [
+          "",
+          "Step 1 of 4: Service Triage",
+          "Step 2 of 4: Tailored Details",
+          "Step 3 of 4: Contact Details",
+          "Step 4 of 4: Summary & Quote"
+        ];
+        if (wizStepLabel) wizStepLabel.textContent = titles[currentStep];
+        if (wizPercent) wizPercent.textContent = `${pct}%`;
+        if (wizProgressFill) wizProgressFill.style.width = `${pct}%`;
+        if (wizBackBtn) wizBackBtn.disabled = currentStep === 1;
+        if (wizNextBtn) {
+          wizNextBtn.hidden = currentStep === 4;
+          wizNextBtn.textContent = currentStep === 3 ? "Review Summary" : "Continue";
+        }
+
+        if (currentStep === 2) {
+          renderStep2Fields();
+        } else if (currentStep === 4) {
+          const summaryStr = buildWizardSummaryText();
+          if (wizSummaryBox) {
+            wizSummaryBox.innerHTML = `<pre style="white-space:pre-wrap; margin:0; font-family:var(--font-sans); font-size:0.92rem;">${summaryStr}</pre>`;
+          }
+          if (wizWhatsAppBtn) {
+            wizWhatsAppBtn.href = buildWaUrl(summaryStr);
+          }
+        }
+      }
+
+      wizNextBtn?.addEventListener("click", () => {
+        if (currentStep === 2) saveStep2Fields();
+        if (currentStep < 4) {
+          currentStep += 1;
+          updateWizardUI();
+        }
+      });
+
+      wizBackBtn?.addEventListener("click", () => {
+        if (currentStep === 2) saveStep2Fields();
+        if (currentStep > 1) {
+          currentStep -= 1;
+          updateWizardUI();
+        }
+      });
+
+      wizSubmitBtn?.addEventListener("click", () => {
+        const name = document.getElementById("wizName")?.value.trim();
+        const phone = document.getElementById("wizPhone")?.value.trim();
+        if (!name || !phone) {
+          currentStep = 3;
+          updateWizardUI();
+          wizConfirmMsg.style.display = "block";
+          wizConfirmMsg.innerHTML = "Please enter your <strong>Full Name</strong> and <strong>WhatsApp / Phone Number</strong> in Step 3 so we can prepare your quote.";
+          return;
+        }
+        const summaryStr = buildWizardSummaryText();
+        if (wizWhatsAppBtn) wizWhatsAppBtn.href = buildWaUrl(summaryStr);
+        wizConfirmMsg.style.display = "block";
+        wizConfirmMsg.innerHTML = `<strong>Quote Brief Ready for ${name}:</strong> Your request for <strong>${selectedService}</strong> is formatted above. Click <strong>Send This Brief via WhatsApp</strong> for fastest response or email <a href="mailto:georgembofwana3@gmail.com">georgembofwana3@gmail.com</a>.`;
+      });
+
+      updateWizardUI();
+
+      // Lite YouTube Facade Click-to-Load
+      document.querySelectorAll(".lite-yt").forEach((facade) => {
+        function activateVideo() {
+          if (facade.dataset.loaded === "true") return;
+          const videoId = facade.getAttribute("data-yt-id");
+          if (!videoId) return;
+          facade.dataset.loaded = "true";
+          facade.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+        }
+
+        facade.addEventListener("click", activateVideo);
+        facade.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            activateVideo();
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
+
+```
