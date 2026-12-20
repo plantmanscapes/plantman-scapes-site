@@ -1,10 +1,24 @@
 {
-  "name": "Plantman Scapes — Lusaka Botanical & Landscape Studio",
+  "name": "Plantman Scapes — Lusaka Landscaping & Biophilic Design",
   "short_name": "Plantman Scapes",
-  "description": "Landscaping, biophilic living & moss walls, digital nursery plant sales, event & office plant hire, and monthly maintenance in Lusaka.",
+  "description": "Landscaping, biophilic living and moss walls, digital nursery plant sales, event and office plant hire, and monthly maintenance in Lusaka.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f6f3ec",
-  "theme_color": "#162b21",
-  "lang": "en-ZM"
+  "background_color": "#f7f8f6",
+  "theme_color": "#1d2d18",
+  "lang": "en-ZM",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
 }

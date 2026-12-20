@@ -3,12 +3,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Plantman Scapes | Lusaka Botanical, Landscaping &amp; Biophilic Design Flagship</title>
-  <meta name="description" content="Lusaka landscaping, biophilic living &amp; moss walls, digital nursery plant sales, event &amp; office plant hire, and recurring garden maintenance." />
+  <title>Plantman Scapes | Lusaka Landscaping &amp; Biophilic Design</title>
+  <meta name="description" content="Lusaka landscaping, biophilic living and moss walls, digital nursery plant sales, event and office plant hire, and recurring garden maintenance." />
+  <link rel="canonical" href="https://plantman-scapes-site.vercel.app/" />
+  <meta name="theme-color" content="#1d2d18" />
+  <meta name="robots" content="index,follow" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/manifest.json" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://plantman-scapes-site.vercel.app/" />
+  <meta property="og:title" content="Plantman Scapes | Lusaka Landscaping &amp; Biophilic Design" />
+  <meta property="og:description" content="Living landscapes, considered for Lusaka. Gardens, interiors, nursery plants, plant hire, and lasting care." />
+  <meta property="og:image" content="https://plantman-scapes-site.vercel.app/images/hero-garden.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Plantman Scapes | Lusaka Landscaping &amp; Biophilic Design" />
+  <meta name="twitter:description" content="Living landscapes, considered for Lusaka. Gardens, interiors, nursery plants, plant hire, and lasting care." />
+  <meta name="twitter:image" content="https://plantman-scapes-site.vercel.app/images/hero-garden.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Exo+2:wght@500;600;700&family=Michroma&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <script type="application/ld+json">
   {
@@ -46,30 +61,35 @@
 
   <style>
     :root {
-      --bg-cream: #f6f3ec;
+      --bg-cream: #f7f8f6;
       --bg-surface: #ffffff;
-      --bg-sage-tint: #eef3ed;
-      --bg-forest: #162b21;
-      --bg-forest-deep: #0f1f18;
-      --ink-forest: #162b21;
-      --ink-body: #27362f;
-      --ink-muted: #4b5d54;
-      --ink-on-dark: #f6f3ec;
-      --ink-on-dark-muted: #c7d4cd;
-      --accent-moss: #2d5a43;
-      --accent-moss-hover: #214533;
-      --accent-ochre: #8c5a2b;
-      --border-soft: #d7dfd8;
-      --border-strong: #b6c4b9;
+      --bg-sage-tint: #e8ebe6;
+      --bg-forest: #1d2d18;
+      --bg-forest-mid: #24381e;
+      --bg-forest-deep: #111510;
+      --ink-forest: #111510;
+      --ink-body: #1c2418;
+      --ink-muted: #3d4a38;
+      --ink-on-dark: #f7f8f6;
+      --ink-on-dark-muted: #d5ddd0;
+      --accent-moss: #5c7c2c;
+      --accent-moss-hover: #4a6824;
+      --accent-olive: #6f8f34;
+      --accent-link: #3f5a1c;
+      --border-soft: #d5dbd2;
+      --border-strong: #b7c0b3;
       --whatsapp-green: #186a3b;
       --whatsapp-hover: #12522d;
-      --font-display: "Cormorant Garamond", Georgia, serif;
+      --font-brand: "Michroma", "Exo 2", sans-serif;
+      --font-display: "Exo 2", "Michroma", sans-serif;
+      --font-mono: "Courier Prime", "Courier New", monospace;
       --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       --radius-sm: 6px;
       --radius-md: 12px;
       --radius-lg: 20px;
-      --shadow-card: 0 8px 24px rgba(22, 43, 33, 0.06);
-      --shadow-float: 0 12px 28px rgba(15, 31, 24, 0.22);
+      --shadow-card: 0 8px 24px rgba(17, 21, 16, 0.08);
+      --shadow-float: 0 12px 28px rgba(17, 21, 16, 0.24);
+      --header-offset: 96px;
     }
 
     *, *::before, *::after {
@@ -78,11 +98,15 @@
 
     html {
       scroll-behavior: smooth;
+      scroll-padding-top: var(--header-offset);
       font-size: 16px;
+      overflow-x: clip;
     }
 
     body {
       margin: 0;
+      max-width: 100%;
+      overflow-x: clip;
       font-family: var(--font-sans);
       background-color: var(--bg-cream);
       color: var(--ink-body);
@@ -90,17 +114,23 @@
       -webkit-font-smoothing: antialiased;
     }
 
+    img, svg, video, iframe {
+      max-width: 100%;
+    }
+
     h1, h2, h3, h4 {
       font-family: var(--font-display);
       color: var(--ink-forest);
       line-height: 1.18;
       margin-top: 0;
-      font-weight: 600;
+      font-weight: 650;
+      overflow-wrap: anywhere;
+      letter-spacing: 0.01em;
     }
 
-    h1 { font-size: clamp(2.2rem, 4.5vw, 3.5rem); }
-    h2 { font-size: clamp(1.75rem, 3.2vw, 2.5rem); }
-    h3 { font-size: clamp(1.3rem, 2vw, 1.65rem); }
+    h1 { font-size: clamp(1.85rem, 4.2vw, 3.15rem); }
+    h2 { font-size: clamp(1.55rem, 3vw, 2.35rem); }
+    h3 { font-size: clamp(1.15rem, 1.8vw, 1.45rem); }
 
     p {
       margin-top: 0;
@@ -108,7 +138,7 @@
     }
 
     a {
-      color: var(--accent-moss);
+      color: var(--accent-link);
     }
 
     .container {
@@ -119,8 +149,12 @@
     }
 
     section {
-      padding: 4.5rem 0;
-      border-bottom: 1px solid var(--border-soft);
+      padding: clamp(4.5rem, 8vw, 7.5rem) 0;
+      scroll-margin-top: var(--header-offset);
+    }
+
+    #top {
+      scroll-margin-top: var(--header-offset);
     }
 
     .section-alt {
@@ -130,7 +164,6 @@
     .section-dark {
       background-color: var(--bg-forest);
       color: var(--ink-on-dark);
-      border-bottom-color: #244033;
     }
 
     .section-dark h2,
@@ -141,21 +174,23 @@
 
     .eyebrow {
       display: inline-block;
+      font-family: var(--font-mono);
       font-size: 0.78rem;
       font-weight: 700;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--accent-ochre);
+      color: var(--accent-link);
       margin-bottom: 0.5rem;
     }
 
-    .section-dark .eyebrow {
-      color: #d6b289;
+    .section-dark .eyebrow,
+    .hero .eyebrow {
+      color: #c5d7a4;
     }
 
     .section-header {
-      max-width: 760px;
-      margin-bottom: 2.5rem;
+      max-width: 820px;
+      margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
     }
 
     .section-lead {
@@ -168,7 +203,6 @@
       color: var(--ink-on-dark-muted);
     }
 
-    /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -215,13 +249,7 @@
     .btn-ghost-light {
       background-color: transparent;
       color: var(--ink-on-dark);
-      border-color: rgba(246, 243, 236, 0.35);
-    }
-
-    .btn-ghost-light:hover,
-    .btn-ghost-light:focus-visible {
-      border-color: #ffffff;
-      background-color: rgba(255, 255, 255, 0.08);
+      border-color: rgba(247, 248, 246, 0.4);
     }
 
     .btn-whatsapp {
@@ -240,205 +268,268 @@
       min-height: 38px;
     }
 
-    /* Header & 7-Item Navigation */
     .site-header {
       position: sticky;
       top: 0;
       z-index: 100;
-      background-color: rgba(246, 243, 236, 0.96);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border-soft);
+      background-color: var(--bg-forest);
+      border-bottom: 1px solid rgba(247, 248, 246, 0.12);
     }
 
     .header-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 1rem;
-      min-height: 72px;
-      padding: 0.5rem 0;
+      gap: 0.85rem;
+      min-height: 84px;
+      padding: 0.45rem 0;
+      min-width: 0;
     }
 
     .brand-logo {
       display: flex;
-      flex-direction: column;
+      align-items: center;
+      gap: 0.7rem;
       text-decoration: none;
-      color: var(--ink-forest);
-      line-height: 1.1;
+      color: var(--ink-on-dark);
+      min-width: 0;
+      flex: 0 1 auto;
+    }
+
+    .brand-mark {
+      width: 52px;
+      height: 48px;
+      object-fit: contain;
+      flex: 0 0 auto;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      line-height: 1.15;
     }
 
     .brand-name {
-      font-family: var(--font-display);
-      font-size: 1.55rem;
-      font-weight: 700;
-      letter-spacing: 0.01em;
+      font-family: var(--font-brand);
+      font-size: clamp(0.72rem, 1.5vw, 0.92rem);
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-on-dark);
+      white-space: nowrap;
     }
 
     .brand-sub {
-      font-size: 0.72rem;
-      font-weight: 600;
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--ink-muted);
+      color: var(--ink-on-dark-muted);
+      margin-top: 0.18rem;
     }
 
     .nav-list {
       list-style: none;
       display: flex;
       align-items: center;
-      gap: 1.15rem;
+      gap: 1.05rem;
       margin: 0;
       padding: 0;
     }
 
     .nav-list a {
       text-decoration: none;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 600;
-      color: var(--ink-body);
-      padding: 0.35rem 0.15rem;
-      border-bottom: 2px solid transparent;
+      color: var(--ink-on-dark);
+      padding: 0.5rem 0;
+      border-bottom: 1px solid transparent;
       white-space: nowrap;
     }
 
     .nav-list a:hover,
     .nav-list a:focus-visible {
-      color: var(--ink-forest);
-      border-bottom-color: var(--accent-moss);
+      color: var(--ink-on-dark);
+      border-bottom-color: rgba(247, 248, 246, 0.75);
     }
 
     .header-actions {
       display: flex;
       align-items: center;
       gap: 0.6rem;
+      flex: 0 0 auto;
     }
 
     .menu-toggle {
       display: none;
-      background: var(--bg-surface);
-      border: 1.5px solid var(--border-strong);
+      background: transparent;
+      border: 1.5px solid rgba(247, 248, 246, 0.5);
       border-radius: var(--radius-sm);
-      padding: 0.5rem 0.75rem;
+      padding: 0.5rem 0.85rem;
       font-family: var(--font-sans);
-      font-weight: 600;
-      color: var(--ink-forest);
+      font-weight: 700;
+      color: var(--ink-on-dark);
       cursor: pointer;
-      min-height: 40px;
+      min-height: 42px;
     }
 
-    /* Hero */
     .hero {
-      padding: 3.5rem 0 4rem;
-      background: linear-gradient(180deg, #eef3ed 0%, var(--bg-cream) 100%);
+      min-height: 72vh;
+      display: flex;
+      align-items: center;
+      padding: clamp(3.5rem, 7vw, 6.5rem) 0;
+      background:
+        linear-gradient(90deg, rgba(17, 21, 16, 0.92) 0%, rgba(29, 45, 24, 0.78) 48%, rgba(29, 45, 24, 0.42) 100%),
+        url("/images/hero-garden.jpg") center / cover no-repeat;
+      color: var(--ink-on-dark);
     }
 
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 2.5rem;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      gap: 2.25rem;
       align-items: center;
+    }
+
+    .hero h1,
+    .hero .section-lead {
+      color: var(--ink-on-dark);
+    }
+
+    .hero h1 {
+      max-width: 18ch;
+      font-size: clamp(2rem, 4.6vw, 3.6rem);
+      line-height: 1.08;
+      letter-spacing: 0.01em;
+    }
+
+    .hero .section-lead {
+      max-width: 38rem;
+      color: var(--ink-on-dark-muted);
+      font-size: clamp(1rem, 1.4vw, 1.15rem);
     }
 
     .hero-cta-row {
       display: flex;
       flex-wrap: wrap;
       gap: 0.85rem;
-      margin: 1.5rem 0 2rem;
+      margin: 1.5rem 0 0;
     }
 
-    .climate-metrics {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0.85rem;
-      padding-top: 1.25rem;
-      border-top: 1px solid var(--border-strong);
-    }
-
-    .metric-box {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-soft);
-      border-radius: var(--radius-sm);
-      padding: 0.75rem 0.9rem;
-    }
-
-    .metric-val {
-      font-family: var(--font-display);
-      font-size: 1.45rem;
-      font-weight: 700;
+    .hero .btn-primary {
+      background: var(--ink-on-dark);
       color: var(--ink-forest);
-      line-height: 1.1;
     }
 
-    .metric-label {
-      font-size: 0.78rem;
-      color: var(--ink-muted);
-      margin-top: 0.2rem;
+    .hero .btn-secondary {
+      background: transparent;
+      color: var(--ink-on-dark);
+      border-color: rgba(247, 248, 246, 0.5);
     }
 
     .hero-visual-stack {
       display: grid;
-      gap: 1rem;
+      gap: 0.9rem;
+      min-width: 0;
     }
 
     .photo-frame {
       position: relative;
       border-radius: var(--radius-md);
       overflow: hidden;
-      background: var(--bg-forest);
-      border: 1px solid var(--border-soft);
+      background: var(--bg-forest-mid);
+      border: 1px solid rgba(247, 248, 246, 0.12);
       box-shadow: var(--shadow-card);
     }
 
-    .photo-frame svg {
+    .photo-frame img,
+    .card-media img,
+    .plant-photo,
+    .hire-photo,
+    .transform-photo {
       display: block;
       width: 100%;
-      height: auto;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero .photo-frame {
+      aspect-ratio: 16 / 9;
     }
 
     .photo-caption {
-      background: var(--bg-surface);
+      background: rgba(17, 21, 16, 0.72);
       padding: 0.65rem 0.95rem;
       font-size: 0.82rem;
-      color: var(--ink-muted);
-      border-top: 1px solid var(--border-soft);
+      color: var(--ink-on-dark-muted);
     }
 
     .photo-caption strong {
-      color: var(--ink-forest);
+      color: var(--ink-on-dark);
     }
 
     .hero-sub-thumbs {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1rem;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.9rem;
     }
 
-    /* Cards & Grids */
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1.5rem;
+    .hero-sub-thumbs .photo-frame {
+      aspect-ratio: 16 / 9;
     }
 
+    .grid-2,
     .grid-3 {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
       gap: 1.5rem;
     }
 
-    .card {
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+    .card,
+    .plant-card,
+    .social-card {
       background: var(--bg-surface);
       border: 1px solid var(--border-soft);
       border-radius: var(--radius-md);
-      padding: 1.5rem;
       box-shadow: var(--shadow-card);
       display: flex;
       flex-direction: column;
+      min-width: 0;
+    }
+
+    .card,
+    .social-card {
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .card-body,
+    .social-card-body {
+      padding: 1.25rem 1.35rem 1.4rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-media,
+    .hire-photo-wrap,
+    .transform-photo-wrap {
+      aspect-ratio: 3 / 2;
+      overflow: hidden;
+      background: var(--bg-sage-tint);
+    }
+
+    .card-media.ratio-4-3,
+    .transform-photo-wrap {
+      aspect-ratio: 4 / 3;
     }
 
     .section-dark .card {
-      background: #1d382b;
-      border-color: #2f5442;
+      background: var(--bg-forest-mid);
+      border-color: #3a5230;
       color: var(--ink-on-dark);
     }
 
@@ -446,40 +537,45 @@
       color: var(--ink-on-dark-muted);
     }
 
-    /* Workflow Steps */
     .workflow-strip {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 1rem;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
       margin-bottom: 2.25rem;
+      border-top: 1px solid var(--border-strong);
+      border-bottom: 1px solid var(--border-strong);
     }
 
     .workflow-step {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-soft);
-      border-radius: var(--radius-md);
-      padding: 1.15rem;
+      background: transparent;
+      padding: 1.15rem 1rem;
+      border-right: 1px solid var(--border-strong);
+    }
+
+    .workflow-step:last-child {
+      border-right: 0;
     }
 
     .step-num {
       display: inline-block;
+      font-family: var(--font-mono);
       font-size: 0.75rem;
       font-weight: 700;
-      color: var(--accent-moss);
-      background: var(--bg-sage-tint);
+      color: var(--accent-link);
+      background: #e4edd4;
       padding: 0.2rem 0.55rem;
       border-radius: 999px;
       margin-bottom: 0.5rem;
     }
 
-    /* Biophilic Toggle */
     .toggle-bar {
       display: inline-flex;
-      background: #102119;
+      flex-wrap: wrap;
+      background: #142012;
       padding: 0.3rem;
       border-radius: var(--radius-sm);
-      border: 1px solid #355d49;
-      margin-bottom: 1.75rem;
+      border: 1px solid #3a5230;
+      margin: 0 auto 1.75rem;
       gap: 0.3rem;
     }
 
@@ -502,8 +598,8 @@
     }
 
     .spec-panel {
-      background: #1d382b;
-      border: 1px solid #355d49;
+      background: var(--bg-forest-mid);
+      border: 1px solid #3a5230;
       border-radius: var(--radius-md);
       padding: 1.5rem;
       margin-bottom: 1.5rem;
@@ -519,18 +615,11 @@
       margin-bottom: 0.45rem;
     }
 
-    .attribution-note {
-      font-size: 0.8rem;
-      color: #a9bdb2;
-      margin-top: 1rem;
-    }
-
-    /* Maintenance */
     .price-tag {
       font-family: var(--font-display);
-      font-size: 1.65rem;
+      font-size: 1.35rem;
       font-weight: 700;
-      color: var(--accent-moss);
+      color: var(--accent-link);
       margin-bottom: 0.75rem;
     }
 
@@ -554,14 +643,13 @@
     .addendum-box {
       margin-top: 1.5rem;
       background: var(--bg-surface);
-      border-left: 4px solid var(--accent-ochre);
+      border-left: 4px solid var(--accent-moss);
       padding: 1rem 1.25rem;
       border-radius: var(--radius-sm);
       font-size: 0.9rem;
       color: var(--ink-body);
     }
 
-    /* Digital Nursery & Plant Hire Controls */
     .hub-banner {
       display: flex;
       flex-wrap: wrap;
@@ -594,10 +682,17 @@
       background-color: var(--bg-surface);
       color: var(--ink-body);
       min-height: 44px;
+      max-width: 100%;
     }
 
     .search-input {
       flex: 1 1 240px;
+      min-width: 0;
+    }
+
+    .filter-select {
+      flex: 1 1 160px;
+      min-width: 0;
     }
 
     .search-input:focus,
@@ -609,14 +704,21 @@
     }
 
     .plant-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-soft);
-      border-radius: var(--radius-md);
-      padding: 1.25rem;
+      padding: 0;
+      overflow: hidden;
+      justify-content: space-between;
+    }
+
+    .plant-photo {
+      aspect-ratio: 4 / 3;
+      height: auto;
+    }
+
+    .plant-card-body {
+      padding: 1.15rem 1.2rem 1.25rem;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      box-shadow: var(--shadow-card);
+      flex: 1;
     }
 
     .plant-top-meta {
@@ -625,11 +727,13 @@
       justify-content: space-between;
       gap: 0.5rem;
       margin-bottom: 0.5rem;
+      flex-wrap: wrap;
     }
 
     .badge {
       display: inline-block;
-      font-size: 0.74rem;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
       font-weight: 700;
       padding: 0.2rem 0.55rem;
       border-radius: 999px;
@@ -638,7 +742,7 @@
     }
 
     .badge-cat {
-      background: var(--bg-sage-tint);
+      background: #e4edd4;
       color: var(--ink-forest);
     }
 
@@ -678,7 +782,11 @@
       justify-content: space-between;
       gap: 0.5rem;
       padding: 0.2rem 0;
-      border-bottom: 1px solid rgba(22, 43, 33, 0.07);
+      border-bottom: 1px solid rgba(17, 21, 16, 0.07);
+    }
+
+    .data-row span:last-child {
+      text-align: right;
     }
 
     .data-row:last-child {
@@ -688,6 +796,7 @@
     .data-label {
       font-weight: 600;
       color: var(--ink-forest);
+      flex: 0 0 auto;
     }
 
     .care-details {
@@ -699,7 +808,7 @@
     .care-details summary {
       cursor: pointer;
       font-weight: 600;
-      color: var(--accent-moss);
+      color: var(--accent-link);
       padding: 0.25rem 0;
     }
 
@@ -710,7 +819,6 @@
       margin-top: auto;
     }
 
-    /* Plant Hire Booking Box */
     .hire-booking-box {
       margin-top: 2.25rem;
       background: var(--bg-surface);
@@ -722,7 +830,7 @@
 
     .form-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 1rem;
     }
 
@@ -730,6 +838,7 @@
       display: flex;
       flex-direction: column;
       margin-bottom: 1rem;
+      min-width: 0;
     }
 
     .form-group.full-width {
@@ -759,7 +868,6 @@
       margin-bottom: 1.25rem;
     }
 
-    /* Guided Booking Wizard */
     .wizard-shell {
       background: var(--bg-surface);
       border: 1.5px solid var(--border-strong);
@@ -777,6 +885,7 @@
     .progress-meta {
       display: flex;
       justify-content: space-between;
+      gap: 0.75rem;
       font-size: 0.85rem;
       font-weight: 600;
       color: var(--ink-forest);
@@ -799,7 +908,7 @@
 
     .triage-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 0.9rem;
       margin-top: 1rem;
     }
@@ -817,14 +926,13 @@
     }
 
     .triage-card:hover,
-    .triage-card:focus-visible {
+    .triage-card:focus-visible,
+    .triage-card.selected {
       border-color: var(--accent-moss);
-      background: var(--bg-sage-tint);
+      background: #eef3e4;
     }
 
     .triage-card.selected {
-      border-color: var(--accent-moss);
-      background: var(--bg-sage-tint);
       box-shadow: inset 0 0 0 1px var(--accent-moss);
     }
 
@@ -860,116 +968,25 @@
       margin-bottom: 1.25rem;
     }
 
-    /* Lite YouTube Facade */
-    .lite-yt {
-      position: relative;
-      aspect-ratio: 16 / 9;
-      background-color: #102119;
-      border-radius: var(--radius-md);
-      overflow: hidden;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border: 1px solid var(--border-strong);
-    }
-
-    .lite-yt-poster {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-    }
-
-    .lite-yt-poster svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
-    .lite-yt-play {
-      position: relative;
-      z-index: 2;
-      background: var(--accent-moss);
-      color: #ffffff;
-      border: 2px solid #ffffff;
-      border-radius: 999px;
-      padding: 0.7rem 1.35rem;
-      font-family: var(--font-sans);
-      font-weight: 700;
-      font-size: 0.92rem;
-      cursor: pointer;
-      box-shadow: var(--shadow-float);
-    }
-
-    .lite-yt iframe {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      border: 0;
-    }
-
     .social-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 1.25rem;
-      margin-top: 1.75rem;
     }
 
-    .social-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-soft);
-      border-radius: var(--radius-md);
-      padding: 1.15rem;
-      box-shadow: var(--shadow-card);
-    }
-
-    /* Roadmap & Technical Table */
-    .table-wrap {
-      overflow-x: auto;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-soft);
-      border-radius: var(--radius-md);
-      margin-bottom: 1.75rem;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.9rem;
-      text-align: left;
-    }
-
-    th, td {
-      padding: 0.85rem 1rem;
-      border-bottom: 1px solid var(--border-soft);
-      vertical-align: top;
-    }
-
-    th {
-      background: var(--bg-sage-tint);
-      color: var(--ink-forest);
-      font-weight: 700;
-    }
-
-    .code-snippet {
-      background: var(--bg-forest-deep);
-      color: #e2ede7;
-      padding: 1.1rem;
-      border-radius: var(--radius-md);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.8rem;
-      overflow-x: auto;
-      line-height: 1.5;
-    }
-
-    /* Footer & Floating WhatsApp */
     .site-footer {
       background: var(--bg-forest-deep);
       color: var(--ink-on-dark-muted);
       padding: 3rem 0 5rem;
       font-size: 0.9rem;
+      border-top: 1px solid rgba(247, 248, 246, 0.12);
+    }
+
+    .footer-logo {
+      width: min(220px, 100%);
+      height: auto;
+      display: block;
+      margin-bottom: 1rem;
     }
 
     .site-footer h3,
@@ -977,8 +994,23 @@
       color: var(--ink-on-dark);
     }
 
+    .site-footer p,
     .site-footer a {
-      color: #cde0d6;
+      color: var(--ink-on-dark-muted);
+    }
+
+    .site-footer a:hover,
+    .site-footer a:focus-visible {
+      color: var(--ink-on-dark);
+    }
+
+    .preview-note {
+      margin-top: 1.75rem;
+      padding-top: 1.15rem;
+      border-top: 1px solid rgba(247, 248, 246, 0.12);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: #c5d0bc;
     }
 
     .floating-wa {
@@ -986,297 +1018,15 @@
       right: 1.25rem;
       bottom: 1.25rem;
       z-index: 95;
-      background-color: var(--whatsapp-green);
-      color: #ffffff;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 0.9rem;
-      padding: 0.75rem 1.15rem;
-      border-radius: 999px;
-      box-shadow: var(--shadow-float);
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      min-height: 46px;
-    }
-
-    .floating-wa:hover,
-    .floating-wa:focus-visible {
-      background-color: var(--whatsapp-hover);
-    }
-
-    /* Responsive Breakpoints */
-    @media (max-width: 980px) {
-      .nav-list {
-        display: none;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        right: 0;
-        background: var(--bg-surface);
-        flex-direction: column;
-        align-items: stretch;
-        gap: 0;
-        border-bottom: 1px solid var(--border-strong);
-        box-shadow: var(--shadow-card);
-      }
-
-      .nav-list.open {
-        display: flex;
-      }
-
-      .nav-list a {
-        padding: 0.85rem 1.25rem;
-        border-bottom: 1px solid var(--border-soft);
-      }
-
-      .menu-toggle {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.35rem;
-      }
-
-      .hero-grid,
-      .grid-3,
-      .workflow-strip,
-      .triage-grid,
-      .social-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .climate-metrics {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 680px) {
-      .grid-2,
-      .form-grid,
-      .hero-sub-thumbs {
-        grid-template-columns: 1fr;
-      }
-
-      .header-actions .btn-secondary {
-        display: none;
-      }
-
-      .wizard-shell {
-        padding: 1.25rem;
-      }
-    }
-
-    /* Plantman editorial homepage rhythm */
-    .site-header {
-      background-color: var(--bg-forest);
-      border-bottom-color: rgba(246, 243, 236, 0.12);
-    }
-
-    .header-inner {
-      min-height: 84px;
-    }
-
-    .brand-logo,
-    .brand-name,
-    .brand-sub,
-    .nav-list a {
-      color: var(--ink-on-dark);
-    }
-
-    .brand-sub {
-      color: var(--ink-on-dark-muted);
-    }
-
-    .nav-list a {
-      padding: 0.5rem 0;
-      border-bottom: 1px solid transparent;
-    }
-
-    .nav-list a:hover,
-    .nav-list a:focus-visible {
-      border-bottom-color: rgba(246, 243, 236, 0.75);
-      color: var(--ink-on-dark);
-    }
-
-    .menu-toggle {
-      color: var(--ink-on-dark);
-      border-color: rgba(246, 243, 236, 0.32);
-    }
-
-    .hero {
-      min-height: 72vh;
-      display: flex;
-      align-items: center;
-      padding: clamp(4.5rem, 8vw, 8rem) 0;
-      background:
-        linear-gradient(90deg, rgba(15, 31, 24, 0.94) 0%, rgba(15, 31, 24, 0.7) 52%, rgba(15, 31, 24, 0.18) 100%),
-        linear-gradient(135deg, #31483a 0%, #668067 48%, #1d3227 100%);
-      border-bottom: 0;
-    }
-
-    .hero-grid {
-      grid-template-columns: minmax(0, 0.82fr) minmax(320px, 1.18fr);
-    }
-
-    .hero h1,
-    .hero .eyebrow,
-    .hero .section-lead {
-      color: var(--ink-on-dark);
-    }
-
-    .hero h1 {
-      max-width: 760px;
-      font-size: clamp(3rem, 6vw, 5.8rem);
-      line-height: 0.96;
-      letter-spacing: -0.035em;
-    }
-
-    .hero .section-lead {
-      max-width: 650px;
-      color: var(--ink-on-dark-muted);
-      font-size: clamp(1rem, 1.4vw, 1.18rem);
-    }
-
-    .hero .btn-primary {
-      background: var(--ink-on-dark);
-      color: var(--ink-forest);
-    }
-
-    .hero .btn-secondary {
-      background: transparent;
-      color: var(--ink-on-dark);
-      border-color: rgba(246, 243, 236, 0.48);
-    }
-
-    .hero .photo-frame {
-      border: 0;
-      border-radius: 0;
-      box-shadow: none;
-      background: transparent;
-    }
-
-    .hero .photo-frame svg {
-      max-height: 580px;
-      object-fit: cover;
-    }
-
-    .hero .photo-caption {
-      background: transparent;
-      color: rgba(246, 243, 236, 0.78);
-      border-top: 0;
-    }
-
-    .hero .photo-caption strong {
-      color: var(--ink-on-dark);
-    }
-
-    .hero-sub-thumbs,
-    .climate-metrics {
-      display: none;
-    }
-
-    section {
-      padding: clamp(4.5rem, 8vw, 7.5rem) 0;
-      border-bottom: 0;
-    }
-
-    .section-header {
-      max-width: 820px;
-      margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
-    }
-
-    #positioning,
-    #maintenance,
-    #plant-hire,
-    #transformations,
-    #book-wizard {
-      text-align: center;
-    }
-
-    #positioning .section-header,
-    #maintenance .section-header,
-    #plant-hire .section-header,
-    #transformations .section-header,
-    #book-wizard .section-header {
-      margin-left: auto;
-      margin-right: auto;
-    }
-
-    #positioning h2,
-    #maintenance h2,
-    #plant-hire h2,
-    #transformations h2,
-    #book-wizard h2 {
-      font-size: clamp(2.25rem, 4.6vw, 4.4rem);
-      line-height: 1;
-      letter-spacing: -0.025em;
-    }
-
-    .card {
-      background: rgba(255, 255, 255, 0.72);
-      border-radius: 0;
-    }
-
-    #services,
-    #digital-nursery {
-      background: var(--bg-sage-tint);
-    }
-
-    #biophilic-design,
-    .site-footer {
-      background: var(--bg-forest);
-    }
-
-    #biophilic-design .section-header {
-      max-width: 880px;
-      margin-left: auto;
-      margin-right: auto;
-      text-align: center;
-    }
-
-    #biophilic-design h2,
-    #book-wizard h2 {
-      line-height: 1;
-    }
-
-    .workflow-strip {
-      border-top: 1px solid var(--border-strong);
-      border-bottom: 1px solid var(--border-strong);
-    }
-
-    .workflow-step {
-      background: transparent;
-      border: 0;
-      border-right: 1px solid var(--border-strong);
-    }
-
-    .workflow-step:last-child {
-      border-right: 0;
-    }
-
-    .site-footer {
-      border-top: 1px solid rgba(246, 243, 236, 0.12);
-    }
-
-    .site-footer h3,
-    .site-footer h4,
-    .site-footer p,
-    .site-footer a {
-      color: var(--ink-on-dark);
-    }
-
-    .site-footer p,
-    .site-footer a {
-      color: var(--ink-on-dark-muted);
-    }
-
-    .floating-wa {
       width: 58px;
       height: 58px;
-      padding: 0;
-      border-radius: 50%;
-      overflow: hidden;
+      background-color: var(--whatsapp-green);
       color: transparent;
+      text-decoration: none;
       font-size: 0;
+      border-radius: 50%;
+      box-shadow: var(--shadow-float);
+      overflow: hidden;
     }
 
     .floating-wa::before {
@@ -1287,20 +1037,134 @@
       height: 100%;
       color: #fff;
       font-size: 0.78rem;
+      font-weight: 700;
       letter-spacing: 0.08em;
     }
 
+    .floating-wa:hover,
+    .floating-wa:focus-visible {
+      background-color: var(--whatsapp-hover);
+    }
+
+    #positioning,
+    #maintenance,
+    #plant-hire,
+    #transformations,
+    #book-wizard,
+    #biophilic-design {
+      text-align: center;
+    }
+
+    #positioning .section-header,
+    #maintenance .section-header,
+    #plant-hire .section-header,
+    #transformations .section-header,
+    #book-wizard .section-header,
+    #biophilic-design .section-header {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    #positioning .card,
+    #maintenance .card,
+    #plant-hire .card,
+    #transformations .social-card,
+    #services .card,
+    #digital-nursery .plant-card,
+    #book-wizard .wizard-shell {
+      text-align: left;
+    }
+
+    #services,
+    #digital-nursery {
+      background: var(--bg-sage-tint);
+    }
+
+    #biophilic-design {
+      background: var(--bg-forest);
+    }
+
+    #biophilic-design .section-header {
+      max-width: 880px;
+    }
+
+    @media (max-width: 1280px) {
+      .header-actions .btn-secondary {
+        display: none;
+      }
+    }
+
+    @media (max-width: 1100px) {
+      .nav-list {
+        gap: 0.7rem;
+      }
+
+      .nav-list a {
+        font-size: 0.8rem;
+      }
+
+      .header-actions .btn-sm {
+        padding: 0.45rem 0.7rem;
+      }
+    }
+
     @media (max-width: 980px) {
+      :root {
+        --header-offset: 88px;
+      }
+
+      .nav-list {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: #1d2d18;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        border-top: 1px solid rgba(247, 248, 246, 0.12);
+        border-bottom: 1px solid rgba(247, 248, 246, 0.16);
+        box-shadow: 0 16px 28px rgba(17, 21, 16, 0.35);
+        padding: 0.35rem 0 0.6rem;
+      }
+
+      .nav-list.open {
+        display: flex;
+      }
+
+      .nav-list a {
+        padding: 0.9rem 1.25rem;
+        border-bottom: 1px solid rgba(247, 248, 246, 0.1);
+        color: #f7f8f6;
+        white-space: normal;
+      }
+
+      .nav-list a:hover,
+      .nav-list a:focus-visible {
+        background: rgba(247, 248, 246, 0.08);
+        border-bottom-color: rgba(247, 248, 246, 0.1);
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: #f7f8f6;
+        background: transparent;
+        border-color: rgba(247, 248, 246, 0.55);
+      }
+
       .hero {
         min-height: auto;
       }
 
-      .hero-grid {
+      .hero-grid,
+      .grid-3,
+      .workflow-strip,
+      .triage-grid,
+      .social-grid {
         grid-template-columns: 1fr;
-      }
-
-      .hero h1 {
-        max-width: 620px;
       }
 
       .workflow-step {
@@ -1311,6 +1175,10 @@
       .workflow-step:last-child {
         border-bottom: 0;
       }
+
+      .hero h1 {
+        max-width: 16ch;
+      }
     }
 
     @media (max-width: 680px) {
@@ -1318,13 +1186,18 @@
         min-height: 72px;
       }
 
+      .brand-mark {
+        width: 44px;
+        height: 40px;
+      }
+
       .brand-name {
-        font-size: 1.35rem;
+        font-size: 0.68rem;
+        letter-spacing: 0.05em;
       }
 
       .brand-sub {
-        max-width: 210px;
-        font-size: 0.62rem;
+        display: none;
       }
 
       .header-actions {
@@ -1333,24 +1206,30 @@
 
       .menu-toggle {
         margin-left: auto;
-        color: var(--ink-on-dark);
-        background: transparent;
-        border: 1px solid rgba(246, 243, 236, 0.32);
+      }
+
+      .grid-2,
+      .form-grid,
+      .hero-sub-thumbs {
+        grid-template-columns: 1fr;
+      }
+
+      .wizard-shell,
+      .hire-booking-box {
+        padding: 1.2rem;
       }
 
       .hero {
-        padding-top: 3.25rem;
-        padding-bottom: 3.25rem;
-      }
-
-      .hero {
+        padding-top: 2.6rem;
+        padding-bottom: 2.8rem;
         background:
-          linear-gradient(180deg, rgba(15, 31, 24, 0.94) 0%, rgba(15, 31, 24, 0.78) 100%),
-          linear-gradient(135deg, #31483a 0%, #668067 48%, #1d3227 100%);
+          linear-gradient(180deg, rgba(17, 21, 16, 0.9) 0%, rgba(29, 45, 24, 0.78) 100%),
+          url("/images/hero-garden.jpg") center / cover no-repeat;
       }
 
       .hero h1 {
-        font-size: clamp(2.7rem, 14vw, 4.2rem);
+        font-size: clamp(1.85rem, 9vw, 2.45rem);
+        max-width: none;
       }
 
       .hero-cta-row {
@@ -1359,14 +1238,6 @@
 
       .hero-cta-row .btn {
         width: 100%;
-      }
-
-      #positioning h2,
-      #maintenance h2,
-      #plant-hire h2,
-      #transformations h2,
-      #book-wizard h2 {
-        font-size: 2.35rem;
       }
     }
   </style>
@@ -1377,8 +1248,11 @@
   <header class="site-header">
     <div class="container header-inner">
       <a href="#top" class="brand-logo" aria-label="Plantman Scapes Home">
-        <span class="brand-name">Plantman Scapes</span>
-        <span class="brand-sub">Lusaka Botanical &amp; Landscape Studio</span>
+        <img class="brand-mark" src="/images/plantman-mark.png" alt="" width="298" height="281" />
+        <span class="brand-text">
+          <span class="brand-name">Plantman Scapes</span>
+          <span class="brand-sub">Landscaping &amp; Biophilic Design</span>
+        </span>
       </a>
 
       <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="primaryNav">
@@ -1423,47 +1297,15 @@
 
         <div class="hero-visual-stack">
           <div class="photo-frame">
-            <svg viewBox="0 0 640 360" role="img" aria-label="Elevated view of a Lusaka residential garden with pathways, palms, and outdoor seating">
-              <defs>
-                <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#234334" />
-                  <stop offset="100%" stop-color="#3c6650" />
-                </linearGradient>
-              </defs>
-              <rect width="640" height="360" fill="url(#skyGrad)" />
-              <ellipse cx="320" cy="240" rx="280" ry="110" fill="#2b543f" />
-              <path d="M90 360 Q240 245 360 225 T610 175 L640 190 Q460 235 375 255 T170 360 Z" fill="#dfd5c3" />
-              <circle cx="155" cy="180" r="52" fill="#4f7c5e" />
-              <circle cx="485" cy="150" r="64" fill="#446e53" />
-              <rect x="370" y="215" width="120" height="62" rx="8" fill="#8c5a2b" />
-              <text x="24" y="34" fill="#f6f3ec" font-family="sans-serif" font-size="13" font-weight="700">AERIAL &amp; WALKWAY COMPOSITION &bull; NEW KASAMA / KABULONGA</text>
-            </svg>
-            <div class="photo-caption">
-              <strong>Real Lusaka Transformations:</strong> Elevated layout clarity, paved garden walkways, and drought-adapted subtropical planting.
-            </div>
+            <img src="/images/hero-garden.jpg" alt="Sunlit Lusaka garden with a stone path, palms, lawn, and a planted veranda" width="1600" height="900" fetchpriority="high" />
           </div>
 
           <div class="hero-sub-thumbs">
             <div class="photo-frame">
-              <svg viewBox="0 0 310 180" role="img" aria-label="Dusk garden lighting along a planted walkway">
-                <rect width="310" height="180" fill="#122119" />
-                <path d="M40 180 L135 95 L175 95 L270 180 Z" fill="#3a352f" />
-                <circle cx="122" cy="125" r="7" fill="#f4be63" />
-                <circle cx="188" cy="125" r="7" fill="#f4be63" />
-                <circle cx="65" cy="110" r="36" fill="#1e3c2d" />
-                <circle cx="245" cy="110" r="36" fill="#1e3c2d" />
-              </svg>
-              <div class="photo-caption"><strong>Dusk &amp; Evening:</strong> Warm path lighting &amp; outdoor living.</div>
+              <img src="/images/hero-dusk.jpg" alt="Dusk garden path with warm lighting, palms, and a timber pavilion" width="800" height="450" loading="lazy" />
             </div>
             <div class="photo-frame">
-              <svg viewBox="0 0 310 180" role="img" aria-label="Lived-in family garden with lush borders">
-                <rect width="310" height="180" fill="#d9e4d7" />
-                <rect y="110" width="310" height="70" fill="#547e5c" />
-                <circle cx="80" cy="95" r="28" fill="#2d5a43" />
-                <circle cx="220" cy="92" r="32" fill="#3b6e52" />
-                <rect x="125" y="72" width="60" height="42" rx="6" fill="#8c5a2b" />
-              </svg>
-              <div class="photo-caption"><strong>Lived-In Spaces:</strong> Built for families, pets, and daily use.</div>
+              <img src="/images/hero-lived-in.jpg" alt="Lived-in family garden with a shaded patio, lawn, and lush planting" width="800" height="450" loading="lazy" />
             </div>
           </div>
         </div>
@@ -1483,16 +1325,22 @@
 
         <div class="grid-3">
           <div class="card">
-            <h3>Design &bull; Build &bull; Maintain</h3>
-            <p>We coordinate site master planning, soil preparation, drainage, irrigation, hardscaping, plant supply, and ongoing care under one accountable team rather than fragmenting your project across disconnected contractors.</p>
+            <div class="card-body">
+              <h3>Design, build, and maintain</h3>
+              <p>One accountable team coordinates site planning, soil and drainage, irrigation, hardscaping, plant supply, and ongoing care from first survey through handover.</p>
+            </div>
           </div>
           <div class="card">
-            <h3>Clear Separation of Services</h3>
-            <p>Buying plants for your yard is separate from renting greenery for a wedding or corporate launch, and both sit cleanly apart from recurring monthly maintenance packages so every visitor gets the right workflow fast.</p>
+            <div class="card-body">
+              <h3>Gardens, plants, and hire</h3>
+              <p>Buy nursery plants for your own space, hire greenery for a wedding or office, or book recurring garden care. Each service has a clear path from first enquiry to delivery.</p>
+            </div>
           </div>
           <div class="card">
-            <h3>Calm, Nature-Led Craft</h3>
-            <p>Grounded in warm cream, deep forest moss, and natural timber-and-stone tones with legible typography, real project visuals, and direct WhatsApp access on every screen.</p>
+            <div class="card-body">
+              <h3>Calm, nature-led craft</h3>
+              <p>We shape outdoor rooms and living interiors with subtropical planting, timber, stone, and considered light so the finished space feels settled, useful, and easy to live with.</p>
+            </div>
           </div>
         </div>
       </div>
@@ -1534,17 +1382,27 @@
 
         <div class="grid-2">
           <div class="card">
-            <h3>Residential Gardens &amp; Outdoor Living</h3>
-            <p>Complete garden makeovers, lawn and border restoration, stepping-stone pathways, patio edges, drip/zone irrigation, and warm evening lighting for private homes and estates.</p>
-            <div style="margin-top:auto; padding-top:0.75rem;">
-              <a href="#book-wizard" data-wizard-select="Landscape Design & Build" class="btn btn-primary btn-sm">Request Residential Quote</a>
+            <div class="card-media">
+              <img src="/images/service-residential.jpg" alt="Residential garden with a stone patio, lawn, palms, and mountain backdrop" width="900" height="600" loading="lazy" />
+            </div>
+            <div class="card-body">
+              <h3>Residential Gardens &amp; Outdoor Living</h3>
+              <p>Complete garden makeovers, lawn and border restoration, stepping-stone pathways, patio edges, drip or zone irrigation, and warm evening lighting for private homes and estates.</p>
+              <div style="margin-top:auto; padding-top:0.75rem;">
+                <a href="#book-wizard" data-wizard-select="Landscape Design & Build" class="btn btn-primary btn-sm">Request Residential Quote</a>
+              </div>
             </div>
           </div>
           <div class="card">
-            <h3>Commercial Grounds, Lodges &amp; Hospitality</h3>
-            <p>Durable entrance avenues, perimeter screening hedges, shaded courtyards, stormwater and runoff management, and high-impact guest spaces for offices, restaurants, and lodges.</p>
-            <div style="margin-top:auto; padding-top:0.75rem;">
-              <a href="#book-wizard" data-wizard-select="Landscape Design & Build" class="btn btn-secondary btn-sm">Request Commercial Site Visit</a>
+            <div class="card-media">
+              <img src="/images/service-commercial.jpg" alt="Commercial lodge grounds with a palm avenue, clipped hedges, and a stone walkway" width="900" height="600" loading="lazy" />
+            </div>
+            <div class="card-body">
+              <h3>Commercial Grounds, Lodges &amp; Hospitality</h3>
+              <p>Durable entrance avenues, perimeter screening hedges, shaded courtyards, stormwater and runoff management, and high-impact guest spaces for offices, restaurants, and lodges.</p>
+              <div style="margin-top:auto; padding-top:0.75rem;">
+                <a href="#book-wizard" data-wizard-select="Landscape Design & Build" class="btn btn-secondary btn-sm">Request Commercial Site Visit</a>
+              </div>
             </div>
           </div>
         </div>
@@ -1593,16 +1451,31 @@
 
         <div class="grid-3">
           <div class="card">
-            <h4>Living Green Walls &amp; Facades</h4>
-            <p>Lush vertical plant walls and exterior green screens tailored to building exposure and maintenance access.</p>
+            <div class="card-media ratio-4-3">
+              <img src="/images/bio-green-wall.jpg" alt="Irrigated living green wall with ferns and tropical foliage on a stone interior" width="800" height="600" loading="lazy" />
+            </div>
+            <div class="card-body">
+              <h4>Living Green Walls &amp; Facades</h4>
+              <p>Lush vertical plant walls and exterior green screens tailored to building exposure and maintenance access.</p>
+            </div>
           </div>
           <div class="card">
-            <h4>Custom Moss Logos &amp; Art</h4>
-            <p>Precision-cut botanical brand emblems and organic relief panels for offices, hotels, and clinics.</p>
+            <div class="card-media ratio-4-3">
+              <img src="/images/bio-moss-art.jpg" alt="Sculpted preserved moss art panel on a stone wall in a timber-lined interior" width="800" height="600" loading="lazy" />
+            </div>
+            <div class="card-body">
+              <h4>Custom Moss Logos &amp; Art</h4>
+              <p>Precision-cut botanical brand emblems and organic relief panels for offices, hotels, and clinics.</p>
+            </div>
           </div>
           <div class="card">
-            <h4>Indoor Planter Architecture</h4>
-            <p>Coordinated statement floor planters and natural-material pairings across reception and lounge zones.</p>
+            <div class="card-media ratio-4-3">
+              <img src="/images/bio-planters.jpg" alt="Statement indoor planters with a tree fern and tropical foliage beside concrete stairs" width="800" height="600" loading="lazy" />
+            </div>
+            <div class="card-body">
+              <h4>Indoor Planter Architecture</h4>
+              <p>Coordinated statement floor planters and natural-material pairings across reception and lounge zones.</p>
+            </div>
           </div>
         </div>
 
@@ -1622,42 +1495,48 @@
 
         <div class="grid-3">
           <div class="card">
-            <h3>Essential Garden Care</h3>
-            <div class="price-tag">Biweekly (2x / Month)</div>
-            <p>Ideal for townhouses, compact residential yards, and neat courtyard borders.</p>
-            <ul class="feature-list">
-              <li>Lawn mowing, line trimming &amp; crisp edge definition</li>
-              <li>Bed weeding &amp; light shrub shaping</li>
-              <li>Green-waste bagging &amp; tidy site sweep</li>
-              <li>Scheduled visit log &amp; 48-hour routine response</li>
-            </ul>
-            <a href="#book-wizard" data-wizard-select="Monthly Maintenance Package" class="btn btn-secondary">Enquire: Essential Plan</a>
+            <div class="card-body">
+              <h3>Essential Garden Care</h3>
+              <div class="price-tag">Biweekly (2x / Month)</div>
+              <p>Ideal for townhouses, compact residential yards, and neat courtyard borders.</p>
+              <ul class="feature-list">
+                <li>Lawn mowing, line trimming &amp; crisp edge definition</li>
+                <li>Bed weeding &amp; light shrub shaping</li>
+                <li>Green-waste bagging &amp; tidy site sweep</li>
+                <li>Scheduled visit log &amp; 48-hour routine response</li>
+              </ul>
+              <a href="#book-wizard" data-wizard-select="Monthly Maintenance Package" class="btn btn-secondary">Enquire: Essential Plan</a>
+            </div>
           </div>
 
           <div class="card">
-            <h3>Estate &amp; Villa Care</h3>
-            <div class="price-tag">Weekly (4x / Month)</div>
-            <p>Designed for larger Lusaka residences, landscaped plots, and active outdoor entertaining spaces.</p>
-            <ul class="feature-list">
-              <li>Weekly turf, hedge, border &amp; creeper care</li>
-              <li>Organic fertilization &amp; targeted pest monitoring</li>
-              <li>Irrigation line &amp; emitter inspection</li>
-              <li>Monthly photo progress summary &amp; plant warranty</li>
-            </ul>
-            <a href="#book-wizard" data-wizard-select="Monthly Maintenance Package" class="btn btn-primary">Enquire: Estate &amp; Villa</a>
+            <div class="card-body">
+              <h3>Estate &amp; Villa Care</h3>
+              <div class="price-tag">Weekly (4x / Month)</div>
+              <p>Designed for larger Lusaka residences, landscaped plots, and active outdoor entertaining spaces.</p>
+              <ul class="feature-list">
+                <li>Weekly turf, hedge, border &amp; creeper care</li>
+                <li>Organic fertilization &amp; targeted pest monitoring</li>
+                <li>Irrigation line &amp; emitter inspection</li>
+                <li>Monthly photo progress summary &amp; plant warranty</li>
+              </ul>
+              <a href="#book-wizard" data-wizard-select="Monthly Maintenance Package" class="btn btn-primary">Enquire: Estate &amp; Villa</a>
+            </div>
           </div>
 
           <div class="card">
-            <h3>Commercial &amp; Office SLA</h3>
-            <div class="price-tag">12-Month Contract</div>
-            <p>Structured service-level agreements for corporate campuses, lodges, embassies, and retail centres.</p>
-            <ul class="feature-list">
-              <li>Weekly or multi-visit grounds &amp; planter upkeep</li>
-              <li>Itemized Scope Exhibit &amp; monthly site walk-through</li>
-              <li>24-hour routine SLA &amp; same-day hazard response</li>
-              <li>Active plant-health replacement guarantee</li>
-            </ul>
-            <a href="#book-wizard" data-wizard-select="Monthly Maintenance Package" class="btn btn-secondary">Request Commercial SLA</a>
+            <div class="card-body">
+              <h3>Commercial &amp; Office SLA</h3>
+              <div class="price-tag">12-Month Contract</div>
+              <p>Structured service-level agreements for corporate campuses, lodges, embassies, and retail centres.</p>
+              <ul class="feature-list">
+                <li>Weekly or multi-visit grounds &amp; planter upkeep</li>
+                <li>Itemized Scope Exhibit &amp; monthly site walk-through</li>
+                <li>24-hour routine SLA &amp; same-day hazard response</li>
+                <li>Active plant-health replacement guarantee</li>
+              </ul>
+              <a href="#book-wizard" data-wizard-select="Monthly Maintenance Package" class="btn btn-secondary">Request Commercial SLA</a>
+            </div>
           </div>
         </div>
 
@@ -1680,7 +1559,7 @@
 
         <div class="hub-banner">
           <div>
-            <strong>Hybrid Nursery Fulfilment:</strong> Collect from our Lusaka nursery hub or schedule local Lusaka delivery. Scan plant tags in-nursery to open care specs directly.
+            <strong>Nursery collection or Lusaka delivery:</strong> Collect from our Lusaka nursery hub or schedule local delivery. Scan a plant tag in the nursery to open care notes for that specimen.
           </div>
           <a href="https://wa.me/260957704466?text=Hello%20Plantman%20Scapes%2C%20I%20want%20to%20check%20Digital%20Nursery%20availability%20and%20delivery%20in%20Lusaka." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">Ask Nursery on WhatsApp</a>
         </div>
@@ -1921,133 +1800,50 @@
       </div>
     </section>
 
-    <!-- G: YouTube & Social Media Transformations -->
+    <!-- G: Transformation Showcase -->
     <section id="transformations">
       <div class="container">
         <div class="section-header">
-          <span class="eyebrow">Real Transformations &bull; Lightweight Media</span>
-          <h2>Before-and-After Walkthroughs &amp; Field Reels</h2>
+          <span class="eyebrow">Transformation Showcase</span>
+          <h2>Courtyards, receptions, and celebrations, finished with living planting.</h2>
           <p class="section-lead">
-            Built with a <code>lite-youtube-embed</code> facade so poster previews load fast without heavy third-party scripts until you press play.
+            A look at the kinds of outdoor rooms, guest arrivals, and event settings Plantman shapes across Lusaka.
           </p>
-        </div>
-
-        <div class="grid-2">
-          <div>
-            <div class="lite-yt" data-yt-id="9plfjR8dGKo" role="button" tabindex="0" aria-label="Play Lusaka Garden & Nursery Transformation Walkthrough">
-              <div class="lite-yt-poster">
-                <svg viewBox="0 0 640 360" aria-hidden="true">
-                  <rect width="640" height="360" fill="#183226" />
-                  <circle cx="170" cy="180" r="95" fill="#29523e" />
-                  <circle cx="470" cy="180" r="110" fill="#34634c" />
-                  <text x="28" y="42" fill="#f6f3ec" font-family="sans-serif" font-size="15" font-weight="700">LUSAKA GARDEN &amp; NURSERY WALKTHROUGH (LITE FACADE)</text>
-                </svg>
-              </div>
-              <button type="button" class="lite-yt-play">Play Walkthrough Video</button>
-            </div>
-            <p class="hint-text">Loads poster first; switches to <code>youtube-nocookie.com</code> iframe only on click.</p>
-          </div>
-
-          <div>
-            <div class="lite-yt" data-yt-id="WXobR3sKPqQ" role="button" tabindex="0" aria-label="Play Biophilic & Outdoor Design Showcase">
-              <div class="lite-yt-poster">
-                <svg viewBox="0 0 640 360" aria-hidden="true">
-                  <rect width="640" height="360" fill="#1f3a2d" />
-                  <rect x="60" y="75" width="520" height="210" rx="14" fill="#2c5340" />
-                  <text x="84" y="120" fill="#f6f3ec" font-family="sans-serif" font-size="15" font-weight="700">BIOPHILIC WALLS &amp; OUTDOOR SPACES SHOWCASE</text>
-                  <text x="84" y="148" fill="#c7d4cd" font-family="sans-serif" font-size="13">Zero heavy embed scripts until clicked</text>
-                </svg>
-              </div>
-              <button type="button" class="lite-yt-play">Play Biophilic Showcase</button>
-            </div>
-            <p class="hint-text">Keeps initial page weight lean and protects Core Web Vitals on mobile data.</p>
-          </div>
         </div>
 
         <div class="social-grid">
           <div class="social-card">
-            <span class="badge badge-cat">Transformation Reel</span>
-            <h4 style="margin-top:0.5rem;">Overgrown Yard to Paved Courtyard</h4>
-            <p style="font-size:0.88rem; color:var(--ink-muted);">Cleared compacted soil, laid garden edging and stepping stones, and planted palms, crotons, and ground cover.</p>
-            <a href="https://wa.me/260957704466?text=Hello%20Plantman%20Scapes%2C%20I%20saw%20the%20Overgrown%20Yard%20to%20Paved%20Courtyard%20transformation." target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Ask About Similar Build</a>
+            <div class="transform-photo-wrap">
+              <img class="transform-photo" src="/images/transform-courtyard.jpg" alt="Paved courtyard with palms, raised planters, and a timber entrance" width="800" height="600" loading="lazy" />
+            </div>
+            <div class="social-card-body">
+              <span class="badge badge-cat">Courtyard Build</span>
+              <h4 style="margin-top:0.5rem;">Overgrown Yard to Paved Courtyard</h4>
+              <p style="font-size:0.88rem; color:var(--ink-muted);">Cleared compacted soil, laid garden edging and paving, and planted palms, cycads, and layered ground cover.</p>
+              <a href="https://wa.me/260957704466?text=Hello%20Plantman%20Scapes%2C%20I%20saw%20the%20Overgrown%20Yard%20to%20Paved%20Courtyard%20transformation." target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Ask About Similar Build</a>
+            </div>
           </div>
           <div class="social-card">
-            <span class="badge badge-cat">Biophilic Install</span>
-            <h4 style="margin-top:0.5rem;">Reception Moss Feature &amp; Planters</h4>
-            <p style="font-size:0.88rem; color:var(--ink-muted);">Paired preserved moss accent panels with low-maintenance indoor specimens for a calm guest arrival zone.</p>
-            <a href="#biophilic-design" class="btn btn-secondary btn-sm">Compare Wall Options</a>
+            <div class="transform-photo-wrap">
+              <img class="transform-photo" src="/images/transform-reception.jpg" alt="Reception moss feature wall with indoor planters in a timber and stone lobby" width="800" height="600" loading="lazy" />
+            </div>
+            <div class="social-card-body">
+              <span class="badge badge-cat">Biophilic Install</span>
+              <h4 style="margin-top:0.5rem;">Reception Moss Feature &amp; Planters</h4>
+              <p style="font-size:0.88rem; color:var(--ink-muted);">Paired a preserved moss accent wall with low-maintenance indoor specimens for a calm guest arrival zone.</p>
+              <a href="#biophilic-design" class="btn btn-secondary btn-sm">Compare Wall Options</a>
+            </div>
           </div>
           <div class="social-card">
-            <span class="badge badge-cat">Event Hire</span>
-            <h4 style="margin-top:0.5rem;">Weekend Celebration Botanical Setup</h4>
-            <p style="font-size:0.88rem; color:var(--ink-muted);">Delivered potted palms, bamboo screens, and aisle greenery on schedule and collected cleanly after the event.</p>
-            <a href="#plant-hire" class="btn btn-secondary btn-sm">Plan Event Plant Hire</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- H: Phased Roadmap & Technical Blueprint -->
-    <section id="roadmap" class="section-alt">
-      <div class="container">
-        <div class="section-header">
-          <span class="eyebrow">Phased Rollout &amp; Architecture</span>
-          <h2>Phase 1 Core Flagship &rarr; Phase 2 Digital Nursery &rarr; Phase 3 E-Commerce</h2>
-          <p class="section-lead">
-            Launch a fast, conversion-focused core website first, then layer live inventory tools and Zambian mobile-money checkout in later phases.
-          </p>
-        </div>
-
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Phase</th>
-                <th>Primary Goal</th>
-                <th>Key Deliverables</th>
-                <th>Out of Scope in This Phase</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Phase 1: Core Flagship</strong></td>
-                <td>Establish trust &amp; maximize enquiries</td>
-                <td>Services, Biophilic Design, Maintenance tiers, curated Plant Sales &amp; Plant Hire, 4-step Wizard, WhatsApp triggers, <code>lite-youtube-embed</code>, JSON-LD</td>
-                <td>Live stock counts, cart checkout, payment gateways, customer login accounts</td>
-              </tr>
-              <tr>
-                <td><strong>Phase 2: Digital Nursery &amp; Ops</strong></td>
-                <td>Deepen plant discovery &amp; nursery workflows</td>
-                <td>Full Sanity CMS catalogues, stock status badges, QR nursery plant labels, richer event hire intake, cached social feed, care guides</td>
-                <td>Online card/mobile-money checkout, automated recurring subscription billing</td>
-              </tr>
-              <tr>
-                <td><strong>Phase 3: E-Commerce &amp; Billing</strong></td>
-                <td>Direct plant sales, hire deposits &amp; retainers</td>
-                <td>Medusa.js/PostgreSQL or headless Shopify Storefront cart, Zambian mobile-money &amp; card checkout, recurring maintenance billing, delivery zones</td>
-                <td>Multi-vendor third-party marketplace onboarding</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="grid-2">
-          <div class="card">
-            <h3>Zambian Payment Gateways (Phase 3 Planning)</h3>
-            <p>Support <strong>MTN MoMo, Airtel Money, Zamtel Kwacha</strong>, and cards alongside PACRA, ZRA TPIN, corporate bank details, and published refund/delivery policies:</p>
-            <ul class="feature-list">
-              <li><strong>Flutterwave:</strong> Publishes 3% local mobile-money collection (MTN, Airtel, Zamtel) and 4.8% international rates (excl. VAT/local taxes) with APIs &amp; payment links.</li>
-              <li><strong>Pesapal:</strong> Supports Zambia card &amp; mobile money with hosted checkout, APIs, and recurring billing tools (fees quoted on application).</li>
-              <li><strong>Lenco:</strong> Offers same-day mobile-money settlement for MTN &amp; Zamtel (confirm Airtel coverage before signing).</li>
-              <li><strong>DPO Pay by Network:</strong> Lusaka presence for ZMW/USD cards &amp; MTN/Airtel Money; obtain written confirmation of live networks, fees, and settlement terms.</li>
-            </ul>
-          </div>
-
-          <div class="card">
-            <h3>WhatsApp Click-to-Chat URL Pattern</h3>
-            <p>Every WhatsApp button uses clean <code>https://wa.me/260XXXXXXXXX?text=...</code> links (no leading zero, plus sign, brackets, or dashes):</p>
-            <pre class="code-snippet">https://wa.me/260957704466?text=Hello%20Plantman%20Scapes%2C%20I%20need%20help%20with%20a%20Lusaka%20project.</pre>
-            <p style="margin-top:0.85rem; margin-bottom:0;"><strong>Stack Recommendation:</strong> Next.js + Sanity CMS for Phases 1–2, adding Medusa.js/PostgreSQL or Shopify Storefront API in Phase 3 (or WordPress + WooCommerce if a single dashboard is preferred).</p>
+            <div class="transform-photo-wrap">
+              <img class="transform-photo" src="/images/transform-celebration.jpg" alt="Evening celebration garden with potted palms, terracotta urns, and string lights" width="800" height="600" loading="lazy" />
+            </div>
+            <div class="social-card-body">
+              <span class="badge badge-cat">Event Hire</span>
+              <h4 style="margin-top:0.5rem;">Weekend Celebration Botanical Setup</h4>
+              <p style="font-size:0.88rem; color:var(--ink-muted);">Delivered potted palms, urns, and aisle greenery on schedule and collected cleanly after the event.</p>
+              <a href="#plant-hire" class="btn btn-secondary btn-sm">Plan Event Plant Hire</a>
+            </div>
           </div>
         </div>
       </div>
@@ -2057,21 +1853,24 @@
   <footer class="site-footer">
     <div class="container grid-3">
       <div>
-        <h3>Plantman Scapes</h3>
-        <p>Lusaka landscaping, biophilic design, digital nursery plant sales, plant hire for events &amp; offices, and recurring garden maintenance.</p>
+        <img class="footer-logo" src="/images/plantman-logo-on-dark.png" alt="Plantman Scapes — Landscaping and Biophilic Design Specialists" width="329" height="394" />
+        <p>Lusaka landscaping, biophilic design, digital nursery plant sales, plant hire for events and offices, and recurring garden maintenance.</p>
       </div>
       <div>
         <h4>Direct Contact (Lusaka)</h4>
         <p>Phone / WhatsApp: <a href="https://wa.me/260957704466" target="_blank" rel="noopener noreferrer">+260 957 704 466</a></p>
         <p>Email: <a href="mailto:georgembofwana3@gmail.com">georgembofwana3@gmail.com</a></p>
-        <p>Service Area: Lusaka &amp; surrounding suburbs</p>
+        <p>Service Area: Lusaka and surrounding suburbs</p>
       </div>
       <div>
         <h4>Quick Shortcuts</h4>
         <p><a href="#digital-nursery">Digital Nursery (Plant Sales)</a> &bull; <a href="#plant-hire">Plant Hire</a></p>
         <p><a href="#biophilic-design">Biophilic Design</a> &bull; <a href="#maintenance">Maintenance Packages</a></p>
-        <p><a href="#book-wizard">Guided Booking Wizard</a></p>
+        <p><a href="#book-wizard">Start an enquiry</a></p>
       </div>
+    </div>
+    <div class="container">
+      <p class="preview-note">Preview imagery includes AI-generated prototype visuals while site photography is underway.</p>
     </div>
   </footer>
 
@@ -2133,6 +1932,8 @@
       const nurseryPlants = [
         {
           id: "king-palm",
+          image: "/images/plant-king-palm.jpg",
+          imageAlt: "King Alexander palm with a ringed trunk in a planted Lusaka garden",
           name: "King Alexander Palm",
           botanical: "Archontophoenix alexandrae",
           category: "Palm Trees",
@@ -2147,6 +1948,8 @@
         },
         {
           id: "bougainvillea",
+          image: "/images/plant-bougainvillea.jpg",
+          imageAlt: "Magenta bougainvillea climbing a sunlit garden wall",
           name: "Bougainvillea Climber",
           botanical: "Bougainvillea spectabilis",
           category: "Creepers & Climbers",
@@ -2161,6 +1964,8 @@
         },
         {
           id: "ornamental-sedge",
+          image: "/images/plant-ornamental-sedge.jpg",
+          imageAlt: "Ornamental sedge ground cover edging a stone garden path",
           name: "Ornamental Sedge Ground Cover",
           botanical: "Carex spp.",
           category: "Ground Cover",
@@ -2175,6 +1980,8 @@
         },
         {
           id: "garden-croton",
+          image: "/images/plant-garden-croton.jpg",
+          imageAlt: "Garden croton with red, orange, and yellow variegated leaves",
           name: "Garden Croton",
           botanical: "Codiaeum variegatum",
           category: "Shrubs",
@@ -2189,6 +1996,8 @@
         },
         {
           id: "duranta-gold",
+          image: "/images/plant-duranta-gold.jpg",
+          imageAlt: "Golden Duranta hedge lining a stone garden path",
           name: "Duranta 'Sheena's Gold' Hedge",
           botanical: "Duranta erecta 'Sheena's Gold'",
           category: "Hedges & Screening",
@@ -2203,6 +2012,8 @@
         },
         {
           id: "snake-plant",
+          image: "/images/plant-snake-plant.jpg",
+          imageAlt: "Snake plant and leafy indoor plant in ceramic pots by a window",
           name: "Snake Plant & Air-Purifying Indoor Set",
           botanical: "Dracaena trifasciata",
           category: "Indoor, Fruit & Indigenous",
@@ -2249,7 +2060,7 @@
         });
 
         if (filtered.length === 0) {
-          nurseryGrid.innerHTML = `<div class="card" style="grid-column:1/-1;"><p style="margin:0;">No nursery plants match those filters. Reset a filter or message us on WhatsApp for custom sourcing.</p></div>`;
+          nurseryGrid.innerHTML = `<div class="card" style="grid-column:1/-1;"><div class="card-body"><p style="margin:0;">No nursery plants match those filters. Reset a filter or message us on WhatsApp for custom sourcing.</p></div></div>`;
           return;
         }
 
@@ -2258,31 +2069,34 @@
             const waText = `Hello Plantman Scapes, I want to enquire about this Digital Nursery plant: ${plant.name} (${plant.botanical}) [${plant.stock}].`;
             return `
               <article class="plant-card">
-                <div>
-                  <div class="plant-top-meta">
-                    <span class="badge badge-cat">${plant.category}</span>
-                    <span class="badge ${stockBadgeClass(plant.stock)}">${plant.stock}</span>
+                <img class="plant-photo" src="${plant.image}" alt="${plant.imageAlt}" width="800" height="600" loading="lazy" />
+                <div class="plant-card-body">
+                  <div>
+                    <div class="plant-top-meta">
+                      <span class="badge badge-cat">${plant.category}</span>
+                      <span class="badge ${stockBadgeClass(plant.stock)}">${plant.stock}</span>
+                    </div>
+                    <h3>${plant.name}</h3>
+                    <div class="botanical-name">${plant.botanical} &bull; ${plant.placement}</div>
+
+                    <div class="data-card">
+                      <div class="data-row"><span class="data-label">Light:</span><span>${plant.light}</span></div>
+                      <div class="data-row"><span class="data-label">Watering:</span><span>${plant.watering}</span></div>
+                      <div class="data-row"><span class="data-label">Mature Size:</span><span>${plant.matureSize}</span></div>
+                      <div class="data-row"><span class="data-label">Spacing:</span><span>${plant.spacing}</span></div>
+                      <div class="data-row"><span class="data-label">Lusaka Fit:</span><span>${plant.lusakaNote}</span></div>
+                    </div>
+
+                    <details class="care-details">
+                      <summary>Care Guide &amp; Planting Notes</summary>
+                      <p style="margin-top:0.4rem; margin-bottom:0;">${plant.careGuide}</p>
+                    </details>
                   </div>
-                  <h3>${plant.name}</h3>
-                  <div class="botanical-name">${plant.botanical} &bull; ${plant.placement}</div>
 
-                  <div class="data-card">
-                    <div class="data-row"><span class="data-label">Light:</span><span>${plant.light}</span></div>
-                    <div class="data-row"><span class="data-label">Watering:</span><span>${plant.watering}</span></div>
-                    <div class="data-row"><span class="data-label">Mature Size:</span><span>${plant.matureSize}</span></div>
-                    <div class="data-row"><span class="data-label">Spacing:</span><span>${plant.spacing}</span></div>
-                    <div class="data-row"><span class="data-label">Lusaka Fit:</span><span>${plant.lusakaNote}</span></div>
+                  <div class="plant-actions">
+                    <a href="${buildWaUrl(waText)}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">Enquire About This Plant</a>
+                    <a href="/nursery-qr?plant=${plant.id}" class="btn btn-secondary btn-sm">Open Plant Tag</a>
                   </div>
-
-                  <details class="care-details">
-                    <summary>Care Guide &amp; Planting Notes</summary>
-                    <p style="margin-top:0.4rem; margin-bottom:0;">${plant.careGuide}</p>
-                  </details>
-                </div>
-
-                <div class="plant-actions">
-                  <a href="${buildWaUrl(waText)}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">Enquire About This Plant</a>
-                  <a href="#book-wizard" data-wizard-select="Digital Nursery Plant Purchase" class="btn btn-secondary btn-sm">Add to Quote Wizard</a>
                 </div>
               </article>
             `;
@@ -2301,25 +2115,33 @@
         {
           title: "Wedding & Ceremony Botanical Suite",
           tag: "Events & Weddings",
-          summary: "Framing palms, ceremony aisle trees/greenery, trailing botanical accents, and coordinated containers with timed setup and collection.",
+          image: "/images/hire-wedding.jpg",
+          imageAlt: "Outdoor wedding ceremony with white chairs, palms, and a floral arch",
+          summary: "Framing palms, ceremony aisle trees and greenery, trailing botanical accents, and coordinated containers with timed setup and collection.",
           waMsg: "Hello Plantman Scapes, I would like availability and a rental quote for the Wedding & Ceremony Botanical Suite."
         },
         {
           title: "Corporate Event, Expo & VIP Screening",
           tag: "Brand Activations",
+          image: "/images/hire-corporate.jpg",
+          imageAlt: "Corporate lounge terrace framed by palms and tropical planting",
           summary: "Bamboo privacy screens, focal palms, foliage backdrops, and stage-edge greenery built for fast installation and clean post-event strike.",
           waMsg: "Hello Plantman Scapes, I would like a rental quote for Corporate Event / Expo Plant Hire."
         },
         {
           title: "Executive Office & Lobby Monthly Lease",
           tag: "Office Leasing",
+          image: "/images/hire-office.jpg",
+          imageAlt: "Executive lobby with statement planters and a planted window bed",
           summary: "Leased indoor greenery with scheduled technician watering, pruning, leaf cleaning, and a year-round plant replacement guarantee.",
           waMsg: "Hello Plantman Scapes, I would like information on Office Plant Hire leasing and maintenance."
         },
         {
           title: "Hospitality & Lounge Greenery Lease",
           tag: "Hotels & Lounges",
-          summary: "Statement floor planters and lobby/lounge foliage under flexible lease terms—or outright purchase with staff care training.",
+          image: "/images/hire-hospitality.jpg",
+          imageAlt: "Hospitality veranda lounge with timber furniture and potted tropical plants",
+          summary: "Statement floor planters and lobby or lounge foliage under flexible lease terms, or outright purchase with staff care training.",
           waMsg: "Hello Plantman Scapes, I would like details on Hospitality / Lounge Plant Hire."
         }
       ];
@@ -2330,12 +2152,17 @@
           .map(
             (item) => `
             <div class="card">
-              <div style="margin-bottom:0.5rem;"><span class="badge badge-cat">${item.tag}</span></div>
-              <h3>${item.title}</h3>
-              <p>${item.summary}</p>
-              <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:auto;">
-                <a href="#hireBookingFormWrap" data-hire-pkg="${item.title}" class="btn btn-primary btn-sm">Select in Rental Form</a>
-                <a href="${buildWaUrl(item.waMsg)}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">WhatsApp Hire Desk</a>
+              <div class="hire-photo-wrap">
+                <img class="hire-photo" src="${item.image}" alt="${item.imageAlt}" width="900" height="600" loading="lazy" />
+              </div>
+              <div class="card-body">
+                <div style="margin-bottom:0.5rem;"><span class="badge badge-cat">${item.tag}</span></div>
+                <h3>${item.title}</h3>
+                <p>${item.summary}</p>
+                <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:auto;">
+                  <a href="#hireBookingFormWrap" data-hire-pkg="${item.title}" class="btn btn-primary btn-sm">Select in Rental Form</a>
+                  <a href="${buildWaUrl(item.waMsg)}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">WhatsApp Hire Desk</a>
+                </div>
               </div>
             </div>
           `
@@ -2570,25 +2397,6 @@
       });
 
       updateWizardUI();
-
-      // Lite YouTube Facade Click-to-Load
-      document.querySelectorAll(".lite-yt").forEach((facade) => {
-        function activateVideo() {
-          if (facade.dataset.loaded === "true") return;
-          const videoId = facade.getAttribute("data-yt-id");
-          if (!videoId) return;
-          facade.dataset.loaded = "true";
-          facade.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
-        }
-
-        facade.addEventListener("click", activateVideo);
-        facade.addEventListener("keydown", (e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            activateVideo();
-          }
-        });
-      });
     })();
   </script>
 </body>
