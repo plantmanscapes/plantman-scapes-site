@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Plantman Scapes – Nature-Integrated Landscape Design (Lusaka)</title>
-  <meta name="description" content="Plantman Scapes (Lusaka, Zambia) – We design and maintain gardens and botanical environments that bring people closer to nature. Services: Landscaping, Biophilic Design, Events, Decor." />
+  <title>Plantman Scapes – Your Number One Landscaping and Biophilic Design Experts (Lusaka)</title>
+  <meta name="description" content="Plantman Scapes in New Kasama, Lusaka, Zambia. Landscaping and landscape management, Premium YardCare, biophilic design, events, botanical decor, greenhouse stock, and plants for hire." />
   <link rel="canonical" href="https://plantman-scapes-site.vercel.app/" />
   <meta name="theme-color" content="#00473c" />
   <meta name="robots" content="index,follow" />
@@ -14,38 +14,35 @@
   <link rel="manifest" href="./manifest.json" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://plantman-scapes-site.vercel.app/" />
-  <meta property="og:title" content="Plantman Scapes – Nature-Integrated Landscape Design (Lusaka)" />
-  <meta property="og:description" content="Plantman Scapes (Lusaka, Zambia) – We design and maintain gardens and botanical environments that bring people closer to nature. Services: Landscaping, Biophilic Design, Events, Decor." />
+  <meta property="og:title" content="Plantman Scapes – Your Number One Landscaping and Biophilic Design Experts" />
+  <meta property="og:description" content="Landscaping, biophilic design, greenhouse stock, and botanical care in New Kasama, Lusaka, Zambia." />
   <meta property="og:image" content="https://plantman-scapes-site.vercel.app/images/hero-garden.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Exo+2:wght@500;600;700&family=Michroma&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Montserrat:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
 
   <style>
     :root {
+      /* Brand slots: [LOGO_URL] */
+      --logo-url: url("./images/plantman-logo-transparent.png");
       --bg-cream: #f4f3e7;
       --bg-sand: #e8dcc6;
       --bg-sage: #d8e5d6;
       --ink: #00473c;
       --ink-soft: #0b5a4c;
       --lime: #e6ff55;
-      --lime-hover: #d8f23a;
       --white: #fffdf6;
       --line: rgba(0, 71, 60, 0.16);
-      --shadow: 0 16px 40px rgba(0, 71, 60, 0.12);
-      --font-brand: "Michroma", "Exo 2", sans-serif;
-      --font-display: "Exo 2", "Plus Jakarta Sans", sans-serif;
+      --font-display: "Syne", "Montserrat", sans-serif;
+      --font-sans: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
       --font-mono: "Courier Prime", "Courier New", ui-monospace, monospace;
-      --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
       --radius: 20px;
-      --header-h: 88px;
+      --header-h: 92px;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
 
     html {
-      scroll-behavior: smooth;
-      scroll-padding-top: calc(var(--header-h) + 12px);
       overflow-x: clip;
     }
 
@@ -70,9 +67,9 @@
       font-weight: 700;
     }
 
-    h1 { font-size: clamp(2rem, 5vw, 3.6rem); }
-    h2 { font-size: clamp(1.55rem, 3vw, 2.35rem); }
-    h3 { font-size: clamp(1.15rem, 2vw, 1.4rem); }
+    h1 { font-size: clamp(1.85rem, 4.6vw, 3.35rem); }
+    h2 { font-size: clamp(1.45rem, 3vw, 2.2rem); }
+    h3 { font-size: clamp(1.05rem, 2vw, 1.28rem); }
 
     p { margin: 0 0 1rem; }
 
@@ -102,8 +99,7 @@
       position: sticky;
       top: 0;
       z-index: 80;
-      background: rgba(244, 243, 231, 0.94);
-      backdrop-filter: blur(12px);
+      background: var(--bg-cream);
       border-bottom: 1px solid var(--line);
     }
 
@@ -112,8 +108,10 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.75rem;
+      gap: 0.65rem;
       min-width: 0;
+      flex-wrap: nowrap;
+      padding: 0.55rem 0;
     }
 
     .brand {
@@ -122,7 +120,7 @@
       gap: 0.7rem;
       text-decoration: none;
       min-width: 0;
-      flex: 1 1 auto;
+      flex: 0 1 auto;
     }
 
     .brand img {
@@ -138,21 +136,36 @@
     }
 
     .brand-name {
-      font-family: var(--font-brand);
-      font-size: clamp(0.68rem, 1.5vw, 0.86rem);
-      letter-spacing: 0.08em;
+      font-family: var(--font-display);
+      font-size: clamp(0.78rem, 1.6vw, 0.98rem);
+      letter-spacing: 0.04em;
       text-transform: uppercase;
     }
 
     .brand-tag {
-      font-size: 0.78rem;
-      color: var(--ink-soft);
+      display: none;
+    }
+
+    .guide-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0.55rem 1rem;
+      border-radius: 999px;
+      background: var(--lime);
+      color: var(--ink);
+      font-weight: 700;
+      text-decoration: none;
+      text-align: center;
+      white-space: nowrap;
+      flex: 0 0 auto;
     }
 
     .nav-list {
       display: flex;
       align-items: center;
-      gap: 1rem;
+      gap: 0.7rem;
       list-style: none;
       margin: 0;
       padding: 0;
@@ -162,24 +175,28 @@
     .nav-list button {
       background: none;
       border: 0;
-      padding: 0.45rem 0;
+      padding: 0.35rem 0;
       font: inherit;
+      font-size: 0.86rem;
       font-weight: 600;
       color: var(--ink);
       text-decoration: none;
       cursor: pointer;
       min-height: 44px;
+      white-space: nowrap;
     }
 
     .header-actions {
       display: flex;
       align-items: center;
       gap: 0.5rem;
+      flex: 0 0 auto;
     }
 
     .icon-btn,
     .btn,
-    .menu-toggle {
+    .menu-toggle,
+    .chip {
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -195,7 +212,6 @@
       font-weight: 700;
       text-decoration: none;
       cursor: pointer;
-      transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
     }
 
     .icon-btn { padding: 0; width: 44px; }
@@ -207,25 +223,15 @@
       color: var(--ink);
     }
 
-    .btn-primary:hover,
-    .btn-primary:focus-visible,
-    .icon-btn.is-primary:hover,
-    .icon-btn.is-primary:focus-visible {
-      background: var(--lime-hover);
-    }
-
-    .btn:hover,
-    .icon-btn:hover,
-    .menu-toggle:hover {
-      transform: translateY(-1px);
-    }
-
     .btn:focus-visible,
     .icon-btn:focus-visible,
     .menu-toggle:focus-visible,
-    .division-card:focus-visible,
+    .chip:focus-visible,
+    .service-card:focus-visible,
+    .guide-link:focus-visible,
     a:focus-visible,
-    button:focus-visible {
+    button:focus-visible,
+    input:focus-visible {
       outline: 3px solid var(--ink);
       outline-offset: 3px;
     }
@@ -233,7 +239,7 @@
     .menu-toggle { display: none; }
 
     .hero {
-      padding: clamp(2.5rem, 6vw, 5rem) 0 3.5rem;
+      padding: clamp(2.2rem, 6vw, 4.6rem) 0 3.2rem;
     }
 
     .hero-grid {
@@ -243,8 +249,7 @@
       align-items: center;
     }
 
-    .eyebrow,
-    .code-badge {
+    .eyebrow {
       display: inline-flex;
       align-items: center;
       font-family: var(--font-mono);
@@ -252,92 +257,90 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
+      margin-bottom: 0.85rem;
     }
 
-    .eyebrow { margin-bottom: 0.85rem; }
-
     .hero-lead {
-      font-size: 1.08rem;
+      font-size: 1.05rem;
       max-width: 38rem;
     }
 
-    .hero-cta {
+    .hero-cta,
+    .stock-cta {
       display: flex;
       flex-wrap: wrap;
       gap: 0.75rem;
       margin-top: 1.4rem;
     }
 
+    .photo-slot,
     .hero-photo {
       border-radius: var(--radius);
       overflow: hidden;
-      box-shadow: var(--shadow);
       background: var(--bg-sage);
+      border: 0;
     }
 
-    .hero-photo img {
+    .hero-photo img,
+    .photo-slot img {
       display: block;
       width: 100%;
       aspect-ratio: 16 / 11;
       object-fit: cover;
     }
 
-    section { padding: clamp(3rem, 7vw, 5.5rem) 0; }
+    section { padding: clamp(2.6rem, 6vw, 5rem) 0; }
 
     .band-sand { background: var(--bg-sand); }
     .band-sage { background: var(--bg-sage); }
 
     .section-head {
-      max-width: 42rem;
-      margin-bottom: 2rem;
+      max-width: 44rem;
+      margin-bottom: 1.6rem;
     }
 
-    .division-grid {
+    .service-grid,
+    .teaser-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1.1rem;
+      gap: 1rem;
     }
 
-    .division-card {
+    .service-card,
+    .teaser-card {
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      gap: 0.7rem;
+      gap: 0.65rem;
       width: 100%;
       text-align: left;
       background: var(--white);
       border: 1px solid var(--line);
       border-radius: var(--radius);
-      padding: 1.35rem 1.4rem 1.45rem;
-      box-shadow: var(--shadow);
+      padding: 1.25rem 1.3rem 1.35rem;
       color: var(--ink);
       cursor: pointer;
-      min-height: 168px;
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      min-height: 148px;
     }
 
-    .division-card:hover {
-      transform: translateY(-2px);
+    .teaser-card {
+      cursor: default;
+      background: var(--bg-cream);
     }
 
-    .division-card h3 { margin: 0; }
+    .service-card h3,
+    .teaser-card h3 { margin: 0; }
 
-    .division-card p {
+    .service-card p,
+    .teaser-card p {
       margin: 0;
       color: var(--ink-soft);
-    }
-
-    .code-badge {
-      background: var(--bg-sage);
-      border-radius: 999px;
-      padding: 0.28rem 0.7rem;
     }
 
     .process-track {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 0.85rem;
-      position: relative;
       list-style: none;
       margin: 0;
       padding: 0;
@@ -357,33 +360,21 @@
       border-radius: 50%;
       display: grid;
       place-items: center;
-      background: var(--lime);
+      background: var(--bg-sage);
       color: var(--ink);
       font-family: var(--font-mono);
       font-weight: 700;
       margin-bottom: 0.75rem;
     }
 
-    .process-step h3 { font-size: 1.05rem; }
+    .process-step h3 { font-size: 1.02rem; }
     .process-step p { margin: 0; font-size: 0.95rem; }
 
-    .portfolio-card {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      background: var(--white);
-      border-radius: var(--radius);
-      padding: 1.5rem;
-      border: 1px solid var(--line);
-      box-shadow: var(--shadow);
-    }
-
-    .ext-icon {
-      width: 1rem;
-      height: 1rem;
-      flex: 0 0 auto;
+    .proof-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.9rem;
+      margin: 1.1rem 0 1.2rem;
     }
 
     .site-footer {
@@ -416,7 +407,6 @@
       z-index: 90;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.2s ease;
     }
 
     .overlay-backdrop.is-open {
@@ -424,57 +414,26 @@
       pointer-events: auto;
     }
 
-    .drawer,
-    .faq-panel,
-    .contact-modal {
+    .panel {
       position: fixed;
       z-index: 100;
       background: var(--bg-cream);
       color: var(--ink);
-      box-shadow: var(--shadow);
-    }
-
-    .drawer,
-    .faq-panel {
       top: 0;
       right: 0;
-      width: min(520px, 100%);
+      width: min(560px, 100%);
       height: 100%;
       overflow: auto;
       transform: translateX(105%);
       visibility: hidden;
       pointer-events: none;
-      transition: transform 0.28s ease;
       padding: 1.25rem 1.25rem 2rem;
     }
 
-    .drawer.is-open,
-    .faq-panel.is-open {
+    .panel.is-open {
       transform: translateX(0);
       visibility: visible;
       pointer-events: auto;
-    }
-
-    .contact-modal {
-      left: 50%;
-      top: 50%;
-      width: min(520px, calc(100% - 1.5rem));
-      max-height: min(86vh, 720px);
-      overflow: auto;
-      border-radius: var(--radius);
-      padding: 1.25rem;
-      transform: translate(-50%, -46%) scale(0.98);
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-    }
-
-    .contact-modal.is-open {
-      opacity: 1;
-      visibility: visible;
-      pointer-events: auto;
-      transform: translate(-50%, -50%) scale(1);
     }
 
     .panel-head {
@@ -485,13 +444,9 @@
       margin-bottom: 1rem;
     }
 
-    .close-btn {
-      flex: 0 0 auto;
-    }
+    .close-btn { flex: 0 0 auto; }
 
-    .drawer h2,
-    .faq-panel h2,
-    .contact-modal h2 { font-size: 1.45rem; }
+    .panel h2 { font-size: 1.45rem; }
 
     .service-list {
       margin: 0 0 1.1rem;
@@ -500,32 +455,43 @@
 
     .service-list li { margin-bottom: 0.35rem; }
 
-    .placeholder-grid {
+    .placeholder-grid,
+    .plant-grid {
       display: grid;
       grid-template-columns: 1fr;
       gap: 0.9rem;
       margin: 1.1rem 0 0.4rem;
     }
 
-    .placeholder-card {
+    .placeholder-card,
+    .plant-card {
       margin: 0;
       background: var(--bg-sand);
-      border-radius: 16px;
+      border-radius: var(--radius);
       overflow: hidden;
-      border: 1px solid var(--line);
+      border: 0;
     }
 
-    .placeholder-card img {
+    .placeholder-card img,
+    .plant-card img {
       display: block;
       width: 100%;
       aspect-ratio: 16 / 10;
       object-fit: cover;
-      background: var(--bg-sand);
+      background: var(--bg-sage);
+      border-radius: var(--radius);
     }
 
-    .placeholder-card figcaption {
-      padding: 0.7rem 0.85rem 0.85rem;
-      font-size: 0.86rem;
+    .placeholder-card figcaption,
+    .plant-copy {
+      padding: 0.75rem 0.9rem 0.95rem;
+    }
+
+    .plant-copy h3 { margin: 0 0 0.25rem; font-size: 1.02rem; }
+    .plant-price,
+    .hire-note {
+      margin: 0;
+      font-weight: 700;
     }
 
     .note {
@@ -555,11 +521,59 @@
 
     .contact-option strong { display: block; margin-bottom: 0.25rem; }
 
+    .contact-line {
+      padding: 0.75rem 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .contact-line:first-of-type { border-top: 0; }
+
     .contact-links {
       display: flex;
       flex-wrap: wrap;
       gap: 0.55rem;
       margin-top: 0.55rem;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin: 0.4rem 0 1rem;
+    }
+
+    .toolbar input {
+      width: 100%;
+      min-height: 44px;
+      border-radius: 999px;
+      border: 1.5px solid var(--ink);
+      background: var(--white);
+      color: var(--ink);
+      font: inherit;
+      padding: 0.65rem 1rem;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .chip {
+      min-height: 40px;
+      padding: 0.4rem 0.9rem;
+      font-size: 0.88rem;
+    }
+
+    .chip.is-active {
+      background: var(--lime);
+      border-color: var(--lime);
+    }
+
+    .stock-count {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      margin: 0;
     }
 
     .floating-contact {
@@ -574,15 +588,17 @@
       background: var(--lime);
       color: var(--ink);
       font-weight: 800;
-      box-shadow: var(--shadow);
       cursor: pointer;
     }
 
-    .noscript-block {
-      display: none;
+    body.overlay-open .floating-contact {
+      visibility: hidden;
+      pointer-events: none;
     }
 
-    @media (max-width: 980px) {
+    .noscript-block { display: none; }
+
+    @media (max-width: 1180px) {
       .nav-list {
         display: none;
         position: absolute;
@@ -604,13 +620,27 @@
         padding: 0.85rem 0.2rem;
         border-bottom: 1px solid var(--line);
         text-align: left;
+        white-space: normal;
       }
 
       .menu-toggle { display: inline-flex; }
 
+      .brand { flex: 0 0 auto; }
+    }
+
+    @media (max-width: 980px) {
+      .header-inner { flex-wrap: wrap; }
+
+      .guide-link {
+        order: 8;
+        width: 100%;
+      }
+
       .hero-grid,
-      .division-grid,
+      .service-grid,
+      .teaser-grid,
       .process-track,
+      .proof-grid,
       .footer-grid {
         grid-template-columns: 1fr;
       }
@@ -619,30 +649,22 @@
     @media (max-width: 767px) {
       :root { --header-h: 76px; }
 
-      .brand-tag { display: none; }
-
       .brand img {
         width: 44px;
         height: 52px;
       }
 
       .brand-name {
-        font-size: 0.62rem;
-        letter-spacing: 0.04em;
-        white-space: nowrap;
+        font-size: 0.7rem;
+        letter-spacing: 0.03em;
       }
 
       .header-actions .btn-label { display: none; }
 
-      .menu-toggle,
-      .header-actions {
-        flex: 0 0 auto;
-      }
+      .hero-cta .btn,
+      .stock-cta .btn { width: 100%; }
 
-      .hero-cta .btn { width: 100%; }
-
-      .drawer,
-      .faq-panel {
+      .panel {
         top: auto;
         bottom: 0;
         left: 0;
@@ -654,8 +676,7 @@
         transform: translateY(105%);
       }
 
-      .drawer.is-open,
-      .faq-panel.is-open { transform: translateY(0); }
+      .panel.is-open { transform: translateY(0); }
     }
 
     @media (max-width: 420px) {
@@ -663,7 +684,6 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
       *, *::before, *::after {
         transition: none !important;
       }
@@ -676,9 +696,7 @@
       .menu-toggle,
       .js-only { display: none !important; }
 
-      .drawer,
-      .faq-panel,
-      .contact-modal {
+      .panel {
         position: static !important;
         transform: none !important;
         opacity: 1 !important;
@@ -687,7 +705,6 @@
         width: auto !important;
         height: auto !important;
         max-height: none !important;
-        box-shadow: none !important;
         border: 1px solid rgba(0, 71, 60, 0.16);
         border-radius: 20px;
         margin: 1rem auto 1.25rem;
@@ -695,9 +712,7 @@
       }
 
       .close-btn { display: none !important; }
-
       .noscript-block { display: block; }
-
       .nav-list { display: flex !important; }
     </style>
   </noscript>
@@ -707,21 +722,26 @@
 
   <header class="site-header">
     <div class="container header-inner">
+      <!-- [LOGO_URL] = ./images/plantman-logo-transparent.png -->
       <a class="brand" href="./" aria-label="Plantman Scapes home">
         <img src="./images/plantman-logo-transparent.png" alt="Plantman Scapes official logo" width="329" height="394" />
         <span class="brand-copy">
           <span class="brand-name">Plantman Scapes</span>
-          <span class="brand-tag">Nature, Designed Into Life</span>
+          <span class="brand-tag">Your Number One Landscaping and Biophilic Design Experts</span>
         </span>
       </a>
+
+      <a class="guide-link" href="./nursery-qr.html">Nursery Plant Tag Guide</a>
 
       <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="primaryNav">Menu</button>
 
       <nav aria-label="Primary">
         <ul class="nav-list" id="primaryNav">
-          <li><a href="#divisions">Divisions</a></li>
-          <li><a href="#process">Process</a></li>
-          <li><a href="#portfolio">Portfolio</a></li>
+          <li><button type="button" data-open="drawerServices">Services</button></li>
+          <li><button type="button" data-open="drawerStock">Greenhouse Stock</button></li>
+          <li><button type="button" data-open="drawerHire">Plants for Hire</button></li>
+          <li><button type="button" data-open="drawerProcess">Process</button></li>
+          <li><button type="button" data-open="drawerProof">Proof</button></li>
           <li><button type="button" data-open="faqPanel">Help</button></li>
         </ul>
       </nav>
@@ -740,12 +760,13 @@
     <section class="hero" aria-labelledby="heroTitle">
       <div class="container hero-grid">
         <div>
-          <p class="eyebrow">Lusaka nature design</p>
-          <h1 id="heroTitle">Nature, Designed Into Life</h1>
-          <p class="hero-lead">Plantman Scapes designs and cares for gardens, indoor planting, and botanical settings for homes, workplaces, and special occasions in Lusaka.</p>
+          <p class="eyebrow">New Kasama, Lusaka</p>
+          <h1 id="heroTitle">Your Number One Landscaping and Biophilic Design Experts</h1>
+          <p class="hero-lead">Plantman Scapes designs, plants, and cares for gardens, indoor greenery, and botanical settings for homes, workplaces, and occasions in Lusaka.</p>
           <div class="hero-cta">
             <button type="button" class="btn btn-primary" data-open="contactModal" aria-haspopup="dialog" aria-controls="contactModal">Start an enquiry</button>
-            <a class="btn" href="#divisions">Explore divisions</a>
+            <button type="button" class="btn" data-open="drawerStock" aria-haspopup="dialog" aria-controls="drawerStock">Browse Greenhouse Stock</button>
+            <a class="btn" href="./nursery-qr.html">Nursery Plant Tag Guide</a>
           </div>
         </div>
         <figure class="hero-photo">
@@ -754,49 +775,66 @@
       </div>
     </section>
 
-    <section id="divisions" class="band-sand" aria-labelledby="divisionsTitle">
+    <section class="band-sand" aria-labelledby="servicesTitle">
       <div class="container">
         <div class="section-head">
           <p class="eyebrow">What we do</p>
-          <h2 id="divisionsTitle">Five ways we bring nature into daily life</h2>
-          <p>Choose a division to read the full details. Each card opens in place, so you can stay on this page.</p>
+          <h2 id="servicesTitle">Five ways we bring nature into daily life</h2>
+          <p>Open a service to read the details. The page stays in place while each panel slides over.</p>
         </div>
 
-        <div class="division-grid">
-          <button type="button" class="division-card" data-open="drawerLandscaping" aria-haspopup="dialog" aria-controls="drawerLandscaping">
-            <span class="code-badge">DIV-01 Landscaping</span>
+        <div class="service-grid">
+          <button type="button" class="service-card" data-open="drawerLandscaping" aria-haspopup="dialog" aria-controls="drawerLandscaping">
             <h3>Landscaping &amp; Landscape Management</h3>
-            <p>Design beautiful, functional gardens for homes and businesses.</p>
+            <p>Design and care for functional gardens at homes and businesses.</p>
           </button>
-
-          <button type="button" class="division-card" data-open="drawerYardCare" aria-haspopup="dialog" aria-controls="drawerYardCare">
-            <span class="code-badge">CARE-01 YardCare</span>
+          <button type="button" class="service-card" data-open="drawerYardCare" aria-haspopup="dialog" aria-controls="drawerYardCare">
             <h3>Premium YardCare</h3>
-            <p>Monthly maintenance memberships that keep outdoor spaces healthy.</p>
+            <p>Essential, Premium, and Signature care, scoped after a site assessment.</p>
           </button>
-
-          <button type="button" class="division-card" data-open="drawerBiophilic" aria-haspopup="dialog" aria-controls="drawerBiophilic">
-            <span class="code-badge">DIV-02 Biophilic</span>
+          <button type="button" class="service-card" data-open="drawerBiophilic" aria-haspopup="dialog" aria-controls="drawerBiophilic">
             <h3>Biophilic Design</h3>
-            <p>Bringing nature indoors for offices, hotels, and restaurants.</p>
+            <p>Indoor planting for offices, hotels, restaurants, and similar spaces.</p>
           </button>
-
-          <button type="button" class="division-card" data-open="drawerEvents" aria-haspopup="dialog" aria-controls="drawerEvents">
-            <span class="code-badge">DIV-03 Events</span>
+          <button type="button" class="service-card" data-open="drawerEvents" aria-haspopup="dialog" aria-controls="drawerEvents">
             <h3>Events &amp; Botanical Experiences</h3>
             <p>Living plants and installations for weddings and gatherings.</p>
           </button>
-
-          <button type="button" class="division-card" data-open="drawerDecor" aria-haspopup="dialog" aria-controls="drawerDecor">
-            <span class="code-badge">DIV-04 Decor</span>
+          <button type="button" class="service-card" data-open="drawerDecor" aria-haspopup="dialog" aria-controls="drawerDecor">
             <h3>Decor &amp; Botanical Products</h3>
-            <p>Curated plants, planters, arrangements, and living gifts.</p>
+            <p>Curated plants, planters, arrangements, and living gifts by enquiry.</p>
           </button>
         </div>
       </div>
     </section>
 
-    <section id="process" aria-labelledby="processTitle">
+    <section aria-labelledby="stockTitle">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Nursery</p>
+          <h2 id="stockTitle">Greenhouse Stock and Plants for Hire</h2>
+          <p>Browse the current Zambian catalogue, or ask about hire-ready palms, statement trees, and feature plants. Availability is confirmed when you enquire.</p>
+        </div>
+        <div class="teaser-grid">
+          <article class="teaser-card">
+            <h3>Greenhouse Stock</h3>
+            <p>Fifty-two nursery plants with listed prices, including one price-on-enquiry item.</p>
+            <div class="stock-cta">
+              <button type="button" class="btn btn-primary" data-open="drawerStock" aria-haspopup="dialog" aria-controls="drawerStock">Open Greenhouse Stock</button>
+            </div>
+          </article>
+          <article class="teaser-card">
+            <h3>Plants for Hire</h3>
+            <p>Hire-ready palms, statement trees, and feature plants. Hire quote on enquiry.</p>
+            <div class="stock-cta">
+              <button type="button" class="btn" data-open="drawerHire" aria-haspopup="dialog" aria-controls="drawerHire">Open Plants for Hire</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band-sage" aria-labelledby="processTitle">
       <div class="container">
         <div class="section-head">
           <p class="eyebrow">How we work</p>
@@ -822,7 +860,7 @@
           <li class="process-step">
             <div class="process-icon" aria-hidden="true">4</div>
             <h3>Installation / Delivery</h3>
-            <p>We build your space.</p>
+            <p>We build or deliver the agreed work.</p>
           </li>
           <li class="process-step">
             <div class="process-icon" aria-hidden="true">5</div>
@@ -833,224 +871,841 @@
       </div>
     </section>
 
-    <section id="portfolio" class="band-sage" aria-labelledby="portfolioTitle">
+    <section aria-labelledby="proofTitle">
       <div class="container">
         <div class="section-head">
           <p class="eyebrow">Selected work</p>
-          <h2 id="portfolioTitle">Portfolio</h2>
-          <p>Browse conceptual examples of the kinds of spaces we shape. Project photography is being added over time.</p>
+          <h2 id="proofTitle">Proof and portfolio</h2>
+          <p>Illustrative slots show the kinds of spaces we shape. Open the Canva deck for the current portfolio presentation.</p>
         </div>
-        <div class="portfolio-card">
-          <div>
-            <h3>View our online portfolio</h3>
-            <p>The Canva deck presents example directions for gardens, interiors, events, and botanical styling.</p>
-          </div>
-          <a class="btn btn-primary" href="https://canva.link/v590y90ovm1b7mt" target="_blank" rel="noopener">
-            View Portfolio (Canva)
-            <svg class="ext-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
-              <path fill="currentColor" d="M6 3h7v7h-1.5V5.56L5.03 12.03 4 11l6.47-6.5H6V3zM3 5.5h1.5V13H12v1.5H3V5.5z"/>
-            </svg>
-          </a>
+        <div class="proof-grid">
+          <figure class="photo-slot">
+            <img src="./images/transform-courtyard.jpg" alt="Illustrative courtyard planting with palms and layered beds" width="1200" height="800" loading="lazy" />
+          </figure>
+          <figure class="photo-slot">
+            <img src="./images/bio-green-wall.jpg" alt="Illustrative indoor living wall with tropical foliage" width="1200" height="800" loading="lazy" />
+          </figure>
+          <figure class="photo-slot">
+            <img src="./images/hire-wedding.jpg" alt="Illustrative botanical event setting with palms and a floral arch" width="1200" height="800" loading="lazy" />
+          </figure>
         </div>
+        <p>
+          <button type="button" class="btn" data-open="drawerProof" aria-haspopup="dialog" aria-controls="drawerProof">Open proof drawer</button>
+          <a class="btn btn-primary" href="https://canva.link/v590y90ovm1b7mt" target="_blank" rel="noopener">View portfolio on Canva</a>
+        </p>
       </div>
     </section>
 
     <div class="noscript-block container">
-      <p>JavaScript is off. Division details, contact options, and FAQs are listed below.</p>
+      <p>JavaScript is off. Service details, greenhouse stock, hire notes, contact options, and FAQs are listed below.</p>
     </div>
-
   </main>
 
   <footer class="site-footer">
     <div class="container footer-grid">
       <div>
         <img class="footer-logo" src="./images/plantman-logo-on-dark.png" alt="Plantman Scapes official logo" width="329" height="394" />
-        <p>Nature, Designed Into Life. Gardens, indoor planting, and botanical environments in Lusaka.</p>
+        <p>Your Number One Landscaping and Biophilic Design Experts. Gardens, indoor planting, and botanical environments in New Kasama, Lusaka.</p>
       </div>
       <div>
         <h2>Contact</h2>
         <p>We operate in New Kasama, Lusaka (Zambia).</p>
         <p><button type="button" class="btn btn-primary" data-open="contactModal" aria-haspopup="dialog" aria-controls="contactModal">Open contact options</button></p>
-        <p><a href="./nursery-qr.html">Nursery plant tag guide</a></p>
+        <p><a href="./nursery-qr.html">Nursery Plant Tag Guide</a></p>
       </div>
     </div>
   </footer>
 
   <div class="overlay-backdrop" id="overlayBackdrop" hidden></div>
 
-    <aside class="drawer" id="drawerLandscaping" role="dialog" aria-modal="true" aria-labelledby="landscapingTitle" tabindex="-1">
-      <div class="panel-head">
-        <div>
-          <span class="code-badge">DIV-01 Landscaping</span>
-          <h2 id="landscapingTitle">Landscaping &amp; Landscape Management</h2>
-        </div>
-        <button type="button" class="btn close-btn" data-close>Close</button>
-      </div>
-      <p>Design beautiful, functional gardens; monthly maintenance plans to keep them healthy. We work with residential and commercial clients to shape outdoor spaces that feel useful, calm, and well planted.</p>
-      <h3>Services</h3>
-      <ul class="service-list">
-        <li>Garden design and installation</li>
-        <li>Lawns and outdoor living areas</li>
-        <li>Plant and tree planting</li>
-        <li>Irrigation planning and setup</li>
-        <li>Garden rehabilitation</li>
-        <li>Biodiversity features such as layered planting and habitat-friendly beds</li>
-      </ul>
-      <p>For ongoing care after installation, see <strong>Plantman Premium YardCare</strong>, our monthly maintenance membership for homes and businesses.</p>
-      <div class="placeholder-grid">
-        <figure class="placeholder-card">
-          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='400' viewBox='0 0 640 400'%3E%3Crect width='640' height='400' fill='%23e8dcc6'/%3E%3Crect x='24' y='24' width='592' height='352' rx='20' fill='%23d8e5d6'/%3E%3Ctext x='320' y='208' text-anchor='middle' fill='%2300473c' font-family='sans-serif' font-size='28'%3EYour Project Here%3C/text%3E%3C/svg%3E" alt="Example landscaping project. Illustrative / conceptual only. Example: Tropical Garden by Plantman, image pending" width="640" height="400" loading="lazy" />
-          <figcaption>Illustrative / conceptual only. Example: Tropical Garden by Plantman, image pending.</figcaption>
-        </figure>
-        <figure class="placeholder-card">
-          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='400' viewBox='0 0 640 400'%3E%3Crect width='640' height='400' fill='%23e8dcc6'/%3E%3Crect x='24' y='24' width='592' height='352' rx='20' fill='%23d8e5d6'/%3E%3Ctext x='320' y='208' text-anchor='middle' fill='%2300473c' font-family='sans-serif' font-size='28'%3EYour Project Here%3C/text%3E%3C/svg%3E" alt="Example landscaping project. Illustrative / conceptual only. Residential garden concept, image pending" width="640" height="400" loading="lazy" />
-          <figcaption>Illustrative / conceptual only. Example: Residential garden by Plantman, image pending.</figcaption>
-        </figure>
-        <figure class="placeholder-card">
-          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='400' viewBox='0 0 640 400'%3E%3Crect width='640' height='400' fill='%23e8dcc6'/%3E%3Crect x='24' y='24' width='592' height='352' rx='20' fill='%23d8e5d6'/%3E%3Ctext x='320' y='208' text-anchor='middle' fill='%2300473c' font-family='sans-serif' font-size='28'%3EYour Project Here%3C/text%3E%3C/svg%3E" alt="Example landscaping project. Illustrative / conceptual only. Commercial grounds concept, image pending" width="640" height="400" loading="lazy" />
-          <figcaption>Illustrative / conceptual only. Example: Commercial grounds by Plantman, image pending.</figcaption>
-        </figure>
-      </div>
-    </aside>
+  <aside class="panel" id="drawerServices" role="dialog" aria-modal="true" aria-labelledby="servicesDrawerTitle" tabindex="-1">
+    <div class="panel-head">
+      <h2 id="servicesDrawerTitle">Services</h2>
+      <button type="button" class="btn close-btn" data-close>Close</button>
+    </div>
+    <p>Choose a service to read the full details.</p>
+    <div class="service-grid">
+      <button type="button" class="service-card" data-open="drawerLandscaping">Landscaping &amp; Landscape Management</button>
+      <button type="button" class="service-card" data-open="drawerYardCare">Premium YardCare</button>
+      <button type="button" class="service-card" data-open="drawerBiophilic">Biophilic Design</button>
+      <button type="button" class="service-card" data-open="drawerEvents">Events &amp; Botanical Experiences</button>
+      <button type="button" class="service-card" data-open="drawerDecor">Decor &amp; Botanical Products</button>
+    </div>
+  </aside>
 
-    <aside class="drawer" id="drawerYardCare" role="dialog" aria-modal="true" aria-labelledby="yardcareTitle" tabindex="-1">
-      <div class="panel-head">
-        <div>
-          <span class="code-badge">CARE-01 YardCare</span>
-          <h2 id="yardcareTitle">Premium YardCare</h2>
-        </div>
-        <button type="button" class="btn close-btn" data-close>Close</button>
-      </div>
-      <p>Plantman Premium YardCare is a monthly maintenance membership for homes and businesses. It is built for predictability and long-term care, so gardens stay healthy without last-minute scrambling.</p>
-      <h3>Possible tasks</h3>
-      <ul class="service-list">
-        <li>Lawn mowing</li>
-        <li>Hedge trimming</li>
-        <li>Pruning</li>
-        <li>Weeding</li>
-        <li>Fertilizing</li>
-        <li>Irrigation checks</li>
-      </ul>
-      <p>Packages are tiered as <strong>Essential</strong>, <strong>Premium</strong>, and <strong>Signature</strong> to suit different needs. The exact scope, schedule, and pricing are determined after a site assessment.</p>
-    </aside>
+  <aside class="panel" id="drawerLandscaping" role="dialog" aria-modal="true" aria-labelledby="landscapingTitle" tabindex="-1">
+    <div class="panel-head">
+      <h2 id="landscapingTitle">Landscaping &amp; Landscape Management</h2>
+      <button type="button" class="btn close-btn" data-close>Close</button>
+    </div>
+    <p>We design functional gardens and outdoor spaces for homes and businesses, then help keep them healthy over time.</p>
+    <h3>Services</h3>
+    <ul class="service-list">
+      <li>Garden design and installation</li>
+      <li>Lawns and outdoor living areas</li>
+      <li>Plant and tree planting</li>
+      <li>Irrigation planning and setup</li>
+      <li>Garden rehabilitation</li>
+      <li>Layered planting and habitat-friendly beds</li>
+    </ul>
+    <p>For ongoing care after installation, see Premium YardCare. Scope and pricing are confirmed after a site assessment.</p>
+    <div class="placeholder-grid">
+      <figure class="placeholder-card">
+        <img src="./images/service-residential.jpg" alt="Illustrative residential garden with lawn, palms, and a covered patio" width="1200" height="800" loading="lazy" />
+        <figcaption>Illustrative residential garden direction.</figcaption>
+      </figure>
+      <figure class="placeholder-card">
+        <img src="./images/service-commercial.jpg" alt="Illustrative landscaped commercial grounds" width="1200" height="800" loading="lazy" />
+        <figcaption>Illustrative commercial grounds direction.</figcaption>
+      </figure>
+    </div>
+  </aside>
 
-    <aside class="drawer" id="drawerBiophilic" role="dialog" aria-modal="true" aria-labelledby="biophilicTitle" tabindex="-1">
-      <div class="panel-head">
-        <div>
-          <span class="code-badge">DIV-02 Biophilic</span>
-          <h2 id="biophilicTitle">Biophilic Design</h2>
-        </div>
-        <button type="button" class="btn close-btn" data-close>Close</button>
-      </div>
-      <p>Bringing nature indoors. We design living interiors for corporate offices, hotels, restaurants, and similar spaces that want greenery as part of the everyday experience.</p>
-      <h3>Services</h3>
-      <ul class="service-list">
-        <li>Indoor plant design</li>
-        <li>Living walls and vertical gardens</li>
-        <li>Green partitions</li>
-        <li>Interior gardens</li>
-        <li>Green reception areas</li>
-        <li>Workplace greenery</li>
-        <li>Biophilic site assessments</li>
-      </ul>
-      <div class="note">Major installations, such as large living walls, are custom projects and require a site survey. Please enquire if you are considering one.</div>
-      <div class="placeholder-grid">
-        <figure class="placeholder-card">
-          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='400' viewBox='0 0 640 400'%3E%3Crect width='640' height='400' fill='%23e8dcc6'/%3E%3Crect x='24' y='24' width='592' height='352' rx='20' fill='%23d8e5d6'/%3E%3Ctext x='320' y='208' text-anchor='middle' fill='%2300473c' font-family='sans-serif' font-size='28'%3EYour Project Here%3C/text%3E%3C/svg%3E" alt="Example biophilic design project. Illustrative / conceptual only. Indoor planting concept, image pending" width="640" height="400" loading="lazy" />
-          <figcaption>Illustrative / conceptual only. Example: Indoor planting by Plantman, image pending.</figcaption>
-        </figure>
-        <figure class="placeholder-card">
-          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='400' viewBox='0 0 640 400'%3E%3Crect width='640' height='400' fill='%23e8dcc6'/%3E%3Crect x='24' y='24' width='592' height='352' rx='20' fill='%23d8e5d6'/%3E%3Ctext x='320' y='208' text-anchor='middle' fill='%2300473c' font-family='sans-serif' font-size='28'%3EYour Project Here%3C/text%3E%3C/svg%3E" alt="Example biophilic design project. Illustrative / conceptual only. Living wall concept, image pending" width="640" height="400" loading="lazy" />
-          <figcaption>Illustrative / conceptual only. Example: Living wall by Plantman, image pending.</figcaption>
-        </figure>
-      </div>
-    </aside>
+  <aside class="panel" id="drawerYardCare" role="dialog" aria-modal="true" aria-labelledby="yardcareTitle" tabindex="-1">
+    <div class="panel-head">
+      <h2 id="yardcareTitle">Premium YardCare</h2>
+      <button type="button" class="btn close-btn" data-close>Close</button>
+    </div>
+    <p>Premium YardCare is ongoing garden care for homes and businesses. Packages are grouped as Essential, Premium, and Signature.</p>
+    <h3>Possible tasks</h3>
+    <ul class="service-list">
+      <li>Lawn mowing</li>
+      <li>Hedge trimming</li>
+      <li>Pruning</li>
+      <li>Weeding</li>
+      <li>Fertilizing</li>
+      <li>Irrigation checks</li>
+    </ul>
+    <div class="note">Exact scope, schedule, and pricing are determined after a site assessment. This page does not list fixed YardCare prices or guaranteed visit frequencies.</div>
+  </aside>
 
-    <aside class="drawer" id="drawerEvents" role="dialog" aria-modal="true" aria-labelledby="eventsTitle" tabindex="-1">
-      <div class="panel-head">
-        <div>
-          <span class="code-badge">DIV-03 Events</span>
-          <h2 id="eventsTitle">Events &amp; Botanical Experiences</h2>
-        </div>
-        <button type="button" class="btn close-btn" data-close>Close</button>
-      </div>
-      <p>We style botanical weddings, corporate events, and special occasions with living plants and installations, so the setting feels fresh and considered.</p>
-      <h3>Services</h3>
-      <ul class="service-list">
-        <li>Floral table decor</li>
-        <li>Entrance arches with real plants</li>
-        <li>Stage and backdrop greenery</li>
-        <li>Potted plant centrepieces</li>
-        <li>Event rental inventory</li>
-      </ul>
-      <div class="note">We maintain reusable plant displays for events – contact us for current options and rentals.</div>
-      <div class="placeholder-grid">
-        <figure class="placeholder-card">
-          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='400' viewBox='0 0 640 400'%3E%3Crect width='640' height='400' fill='%23e8dcc6'/%3E%3Crect x='24' y='24' width='592' height='352' rx='20' fill='%23d8e5d6'/%3E%3Ctext x='320' y='208' text-anchor='middle' fill='%2300473c' font-family='sans-serif' font-size='28'%3EYour Project Here%3C/text%3E%3C/svg%3E" alt="Example botanical event project. Illustrative / conceptual only. Wedding greenery concept, image pending" width="640" height="400" loading="lazy" />
-          <figcaption>Illustrative / conceptual only. Example: Botanical wedding styling by Plantman, image pending.</figcaption>
-        </figure>
-        <figure class="placeholder-card">
-          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='400' viewBox='0 0 640 400'%3E%3Crect width='640' height='400' fill='%23e8dcc6'/%3E%3Crect x='24' y='24' width='592' height='352' rx='20' fill='%23d8e5d6'/%3E%3Ctext x='320' y='208' text-anchor='middle' fill='%2300473c' font-family='sans-serif' font-size='28'%3EYour Project Here%3C/text%3E%3C/svg%3E" alt="Example botanical event project. Illustrative / conceptual only. Corporate event greenery concept, image pending" width="640" height="400" loading="lazy" />
-          <figcaption>Illustrative / conceptual only. Example: Corporate event greenery by Plantman, image pending.</figcaption>
-        </figure>
-      </div>
-    </aside>
+  <aside class="panel" id="drawerBiophilic" role="dialog" aria-modal="true" aria-labelledby="biophilicTitle" tabindex="-1">
+    <div class="panel-head">
+      <h2 id="biophilicTitle">Biophilic Design</h2>
+      <button type="button" class="btn close-btn" data-close>Close</button>
+    </div>
+    <p>We design living interiors for corporate offices, hotels, restaurants, and similar spaces that want greenery as part of everyday use.</p>
+    <h3>Services</h3>
+    <ul class="service-list">
+      <li>Indoor plant design</li>
+      <li>Living walls and vertical gardens</li>
+      <li>Green partitions</li>
+      <li>Interior gardens</li>
+      <li>Green reception areas</li>
+      <li>Workplace greenery</li>
+      <li>Biophilic site assessments</li>
+    </ul>
+    <div class="note">Major installations, such as large living walls, are custom projects and require a site survey.</div>
+    <div class="placeholder-grid">
+      <figure class="placeholder-card">
+        <img src="./images/bio-planters.jpg" alt="Illustrative indoor planters with palms, ferns, and bird of paradise" width="1200" height="800" loading="lazy" />
+        <figcaption>Illustrative indoor planting direction.</figcaption>
+      </figure>
+      <figure class="placeholder-card">
+        <img src="./images/transform-reception.jpg" alt="Illustrative planted reception area" width="1200" height="800" loading="lazy" />
+        <figcaption>Illustrative reception greenery direction.</figcaption>
+      </figure>
+    </div>
+  </aside>
 
-    <aside class="drawer" id="drawerDecor" role="dialog" aria-modal="true" aria-labelledby="decorTitle" tabindex="-1">
-      <div class="panel-head">
-        <div>
-          <span class="code-badge">DIV-04 Decor</span>
-          <h2 id="decorTitle">Decor &amp; Botanical Products</h2>
-        </div>
-        <button type="button" class="btn close-btn" data-close>Close</button>
-      </div>
-      <p>We offer curated indoor plants, designer planters, botanical arrangements, and gifts. These living collections are shown by example and available on request.</p>
-      <p>Corporate plant gifts are a simple way to share greenery with teams, clients, and guests. There is no online store on this site. Please enquire to order or pick items.</p>
-      <div class="placeholder-grid">
-        <figure class="placeholder-card">
-          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='400' viewBox='0 0 640 400'%3E%3Crect width='640' height='400' fill='%23e8dcc6'/%3E%3Crect x='24' y='24' width='592' height='352' rx='20' fill='%23d8e5d6'/%3E%3Ctext x='320' y='208' text-anchor='middle' fill='%2300473c' font-family='sans-serif' font-size='28'%3EYour Project Here%3C/text%3E%3C/svg%3E" alt="Example botanical decor product. Illustrative / conceptual only. Indoor plant collection, image pending" width="640" height="400" loading="lazy" />
-          <figcaption>Illustrative / conceptual only. Example: Living collection by Plantman, image pending.</figcaption>
-        </figure>
-        <figure class="placeholder-card">
-          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='400' viewBox='0 0 640 400'%3E%3Crect width='640' height='400' fill='%23e8dcc6'/%3E%3Crect x='24' y='24' width='592' height='352' rx='20' fill='%23d8e5d6'/%3E%3Ctext x='320' y='208' text-anchor='middle' fill='%2300473c' font-family='sans-serif' font-size='28'%3EYour Project Here%3C/text%3E%3C/svg%3E" alt="Example botanical decor product. Illustrative / conceptual only. Designer planter arrangement, image pending" width="640" height="400" loading="lazy" />
-          <figcaption>Illustrative / conceptual only. Example: Designer planter arrangement by Plantman, image pending.</figcaption>
-        </figure>
-        <figure class="placeholder-card">
-          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='400' viewBox='0 0 640 400'%3E%3Crect width='640' height='400' fill='%23e8dcc6'/%3E%3Crect x='24' y='24' width='592' height='352' rx='20' fill='%23d8e5d6'/%3E%3Ctext x='320' y='208' text-anchor='middle' fill='%2300473c' font-family='sans-serif' font-size='28'%3EYour Project Here%3C/text%3E%3C/svg%3E" alt="Example botanical decor product. Illustrative / conceptual only. Corporate plant gift, image pending" width="640" height="400" loading="lazy" />
-          <figcaption>Illustrative / conceptual only. Example: Corporate plant gift by Plantman, image pending.</figcaption>
-        </figure>
-      </div>
-    </aside>
+  <aside class="panel" id="drawerEvents" role="dialog" aria-modal="true" aria-labelledby="eventsTitle" tabindex="-1">
+    <div class="panel-head">
+      <h2 id="eventsTitle">Events &amp; Botanical Experiences</h2>
+      <button type="button" class="btn close-btn" data-close>Close</button>
+    </div>
+    <p>We style botanical weddings, corporate events, and special occasions with living plants and installations.</p>
+    <h3>Services</h3>
+    <ul class="service-list">
+      <li>Botanical table styling</li>
+      <li>Entrance arches with real plants</li>
+      <li>Stage and backdrop greenery</li>
+      <li>Potted plant centrepieces</li>
+      <li>Event plant hire, quoted on enquiry</li>
+    </ul>
+    <div class="placeholder-grid">
+      <figure class="placeholder-card">
+        <img src="./images/hire-wedding.jpg" alt="Illustrative outdoor wedding aisle with palms and a floral arch" width="1200" height="800" loading="lazy" />
+        <figcaption>Illustrative botanical wedding direction.</figcaption>
+      </figure>
+      <figure class="placeholder-card">
+        <img src="./images/transform-celebration.jpg" alt="Illustrative celebration setting with botanical styling" width="1200" height="800" loading="lazy" />
+        <figcaption>Illustrative celebration greenery direction.</figcaption>
+      </figure>
+    </div>
+  </aside>
 
-    <aside class="faq-panel" id="faqPanel" role="dialog" aria-modal="true" aria-labelledby="faqTitle" tabindex="-1">
-      <div class="panel-head">
-        <h2 id="faqTitle">Help &amp; FAQ</h2>
-        <button type="button" class="btn close-btn" data-close>Close</button>
-      </div>
-      <div class="faq-item">
-        <h3>What is Plantman Scapes?</h3>
-        <p>A Lusaka-based nature-design company. We create and maintain gardens, indoor plants, and botanical environments.</p>
-      </div>
-      <div class="faq-item">
-        <h3>Where are you located?</h3>
-        <p>We operate in New Kasama, Lusaka (Zambia). Service availability is confirmed during inquiry.</p>
-      </div>
-      <div class="faq-item">
-        <h3>What is YardCare?</h3>
-        <p>Our recurring garden maintenance plan. We schedule regular care (mowing, pruning, etc.) on monthly packages.</p>
-      </div>
-      <div class="faq-item">
-        <h3>How do I get a quote?</h3>
-        <p>Contact us (via WhatsApp or email) and we’ll arrange a free site visit to assess your needs before quoting.</p>
-      </div>
-      <div class="faq-item">
-        <h3>Can I see your work?</h3>
-        <p>View our online portfolio (linked from the site) for examples, or request more photos.</p>
-      </div>
-      <p>For other questions, please contact us via the methods above.</p>
-    </aside>
+  <aside class="panel" id="drawerDecor" role="dialog" aria-modal="true" aria-labelledby="decorTitle" tabindex="-1">
+    <div class="panel-head">
+      <h2 id="decorTitle">Decor &amp; Botanical Products</h2>
+      <button type="button" class="btn close-btn" data-close>Close</button>
+    </div>
+    <p>We offer curated indoor plants, planters, botanical arrangements, and living gifts. Items are shown by example and confirmed on enquiry.</p>
+    <p>Please contact us to ask about current plants, planters, or corporate plant gifts.</p>
+    <div class="placeholder-grid">
+      <figure class="placeholder-card">
+        <img src="./images/plant-snake-plant.jpg" alt="Illustrative indoor snake plant and peace lily in planters" width="1200" height="800" loading="lazy" />
+        <figcaption>Illustrative indoor plant collection.</figcaption>
+      </figure>
+      <figure class="placeholder-card">
+        <img src="./images/bio-moss-art.jpg" alt="Illustrative botanical wall art" width="1200" height="800" loading="lazy" />
+        <figcaption>Illustrative botanical decor direction.</figcaption>
+      </figure>
+    </div>
+  </aside>
 
-  <div class="contact-modal" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="contactTitle" tabindex="-1">
+  <aside class="panel" id="drawerStock" role="dialog" aria-modal="true" aria-labelledby="stockDrawerTitle" tabindex="-1">
+    <div class="panel-head">
+      <h2 id="stockDrawerTitle">Greenhouse Stock</h2>
+      <button type="button" class="btn close-btn" data-close>Close</button>
+    </div>
+    <p>Current nursery catalogue for Lusaka. Prices are in Zambian Kwacha. Confirm availability when you enquire. Princess Bougainvillea is price on enquiry.</p>
+    <div class="toolbar js-only">
+      <label class="stock-count" for="stockSearch">Search plants</label>
+      <input id="stockSearch" type="search" placeholder="Search by plant name" autocomplete="off" />
+      <div class="chip-row" role="group" aria-label="Filter greenhouse stock">
+        <button type="button" class="chip is-active" data-filter="all">All</button>
+        <button type="button" class="chip" data-filter="palms">Palms</button>
+        <button type="button" class="chip" data-filter="trees">Trees</button>
+        <button type="button" class="chip" data-filter="flowers">Flowers &amp; shrubs</button>
+        <button type="button" class="chip" data-filter="foliage">Foliage &amp; groundcover</button>
+      </div>
+      <p class="stock-count" id="stockCount">52 plants</p>
+    </div>
+    <div class="plant-grid" id="stockGrid">
+          <article class="plant-card" data-name="Leopard&#x27;s Tree" data-category="trees">
+            <img src="./images/transform-courtyard.jpg" alt="Illustrative plant visual for Leopard&#x27;s Tree" width="640" height="400" loading="lazy" />
+            <div class="plant-copy">
+              <h3>Leopard&#x27;s Tree</h3>
+              <p class="plant-price">K350–K750</p>
+            </div>
+          </article>
+          <article class="plant-card" data-name="Snake Plant (Sansevieria)" data-category="foliage">
+            <img src="./images/plant-snake-plant.jpg" alt="Illustrative plant visual for Snake Plant (Sansevieria)" width="640" height="400" loading="lazy" />
+            <div class="plant-copy">
+              <h3>Snake Plant (Sansevieria)</h3>
+              <p class="plant-price">K450</p>
+            </div>
+          </article>
+          <article class="plant-card" data-name="Cycad" data-category="trees">
+            <img src="./images/service-residential.jpg" alt="Illustrative plant visual for Cycad" width="640" height="400" loading="lazy" />
+            <div class="plant-copy">
+              <h3>Cycad</h3>
+              <p class="plant-price">K9,500</p>
+            </div>
+          </article>
+          <article class="plant-card" data-name="Bird of Paradise" data-category="flowers">
+            <img src="./images/hero-garden.jpg" alt="Illustrative plant visual for Bird of Paradise" width="640" height="400" loading="lazy" />
+            <div class="plant-copy">
+              <h3>Bird of Paradise</h3>
+              <p class="plant-price">K880</p>
+            </div>
+          </article>
+          <article class="plant-card" data-name="Plumeria" data-category="trees">
+            <img src="./images/hero-lived-in.jpg" alt="Illustrative plant visual for Plumeria" width="640" height="400" loading="lazy" />
+            <div class="plant-copy">
+              <h3>Plumeria</h3>
+              <p class="plant-price">K500</p>
+            </div>
+          </article>
+          <article class="plant-card" data-name="Hibiscus Butterfly" data-category="flowers">
+            <img src="./images/hero-garden.jpg" alt="Illustrative plant visual for Hibiscus Butterfly" width="640" height="400" loading="lazy" />
+            <div class="plant-copy">
+              <h3>Hibiscus Butterfly</h3>
+              <p class="plant-price">K150</p>
+            </div>
+          </article>
+          <article class="plant-card" data-name="Cuban Royal Palm" data-category="palms">
+            <img src="./images/plant-king-palm.jpg" alt="Illustrative plant visual for Cuban Royal Palm" width="640" height="400" loading="lazy" />
+            <div class="plant-copy">
+              <h3>Cuban Royal Palm</h3>
+              <p class="plant-price">K500</p>
+            </div>
+          </article>
+          <article class="plant-card" data-name="Agapanthus" data-category="flowers">
+            <img src="./images/service-residential.jpg" alt="Illustrative plant visual for Agapanthus" width="640" height="400" loading="lazy" />
+            <div class="plant-copy">
+              <h3>Agapanthus</h3>
+              <p class="plant-price">K110–K500</p>
+            </div>
+          </article>
+          <article class="plant-card" data-name="Ponytail Palm / Bulb" data-category="palms">
+            <img src="./images/bio-planters.jpg" alt="Illustrative plant visual for Ponytail Palm / Bulb" width="640" height="400" loading="lazy" />
+            <div class="plant-copy">
+              <h3>Ponytail Palm / Bulb</h3>
+              <p class="plant-price">K450</p>
+            </div>
+          </article>
+          <article class="plant-card" data-name="Flame Thrower" data-category="flowers">
+            <img src="./images/hero-garden.jpg" alt="Illustrative plant visual for Flame Thrower" width="640" height="400" loading="lazy" />
+            <div class="plant-copy">
+              <h3>Flame Thrower</h3>
+              <p class="plant-price">K450</p>
+            </div>
+          </article>
+          <article class="plant-card" data-name="Alexander Palm" data-category="palms">
+            <img src="./images/plant-king-palm.jpg" alt="Illustrative plant visual for Alexander Palm" width="640" height="400" loading="lazy" />
+            <div class="plant-copy">
+              <h3>Alexander Palm</h3>
+              <p class="plant-price">K450–K7,000 (by size)</p>
+            </div>
+          </article>
+          <article class="plant-card" data-name="Foxtail Palm" data-category="palms">
+            <img src="./images/transform-courtyard.jpg" alt="Illustrative plant visual for Foxtail Palm" width="640" height="400" loading="lazy" />
+            <div class="plant-copy">
+              <h3>Foxtail Palm</h3>
+              <p class="plant-price">K450–K7,000 (by size)</p>
+            </div>
+          </article>
+          <article class="plant-card" data-name="Fishtail Palm" data-category="palms">
+            <img src="./images/service-residential.jpg" alt="Illustrative plant visual for Fishtail Palm" width="640" height="400" loading="lazy" />
+            <div class="plant-copy">
+              <h3>Fishtail Palm</h3>
+              <p class="plant-price">K450–K7,000 (by size)</p>
+            </div>
+          </article>
+          <article class="plant-card" data-name="Triangular Palm" data-category="palms">
+            <img src="./images/hero-garden.jpg" alt="Illustrative plant visual for Triangular Palm" width="640" height="400" loading="lazy" />
+            <div class="plant-copy">
+              <h3>Triangular Palm</h3>
+              <p class="plant-price">K450–K7,000 (by size)</p>
+            </div>
+          </article>
+          <article class="plant-card" data-name="Yellow Bamboo Palm" data-category="palms">
+            <img src="./images/hire-office.jpg" alt="Illustrative plant visual for Yellow Bamboo Palm" width="640" height="400" loading="lazy" />
+            <div class="plant-copy">
+              <h3>Yellow Bamboo Palm</h3>
+              <p class="plant-price">K450–K7,000 (by size)</p>
+            </div>
+          </article>
+          <article class="plant-card" data-name="Green Bamboo Palm" data-category="palms">
+            <img src="./images/bio-planters.jpg" alt="Illustrative plant visual for Green Bamboo Palm" width="640" height="400" loading="lazy" />
+            <div class="plant-copy">
+              <h3>Green Bamboo Palm</h3>
+              <p class="plant-price">K450–K7,000 (by size)</p>
+            </div>
+          </article>
+          <article class="plant-card" data-name="Love Palm (medium)" data-category="palms">
+            <img src="./images/hire-hospitality.jpg" alt="Illustrative plant visual for Love Palm (medium)" width="640" height="400" loading="lazy" />
+            <div class="plant-copy">
+              <h3>Love Palm (medium)</h3>
+              <p class="plant-price">K150–K300</p>
+            </div>
+          </article>
+          <article class="plant-card" data-name="Elephant Ear" data-category="foliage">
+            <img src="./images/bio-planters.jpg" alt="Illustrative plant visual for Elephant Ear" width="640" height="400" loading="lazy" />
+            <div class="plant-copy">
+              <h3>Elephant Ear</h3>
+              <p class="plant-price">K650</p>
+            </div>
+          </article>
+          <article class="plant-card" data-name="Lemon Zinger" data-category="foliage">
+            <img src="./images/plant-duranta-gold.jpg" alt="Illustrative plant visual for Lemon Zinger" width="640" height="400" loading="lazy" />
+            <div class="plant-copy">
+              <h3>Lemon Zinger</h3>
+              <p class="plant-price">K280</p>
+            </div>
+          </article>
+          <article class="plant-card" data-name="Butcher&#x27;s Broom (Ruscus)" data-category="foliage">
+            <img src="./images/plant-ornamental-sedge.jpg" alt="Illustrative plant visual for Butcher&#x27;s Broom (Ruscus)" width="640" height="400" loading="lazy" />
+            <div class="plant-copy">
+              <h3>Butcher&#x27;s Broom (Ruscus)</h3>
+              <p class="plant-price">K350</p>
+            </div>
+          </article>
+          <article class="plant-card" data-name="Princess Palm" data-category="palms">
+            <img src="./images/plant-king-palm.jpg" alt="Illustrative plant visual for Princess Palm" width="640" height="400" loading="lazy" />
+            <div class="plant-copy">
+              <h3>Princess Palm</h3>
+              <p class="plant-price">K1,500</p>
+            </div>
+          </article>
+          <article class="plant-card" data-name="Bottle / Bole Palm" data-category="palms">
+            <img src="./images/transform-courtyard.jpg" alt="Illustrative plant visual for Bottle / Bole Palm" width="640" height="400" loading="lazy" />
+            <div class="plant-copy">
+              <h3>Bottle / Bole Palm</h3>
+              <p class="plant-price">K4,500</p>
+            </div>
+          </article>
+          <article class="plant-card" data-name="Spanish Daisy" data-category="flowers">
+            <img src="./images/service-residential.jpg" alt="Illustrative plant visual for Spanish Daisy" width="640" height="400" loading="lazy" />
+            <div class="plant-copy">
+              <h3>Spanish Daisy</h3>
+              <p class="plant-price">K75</p>
+            </div>
+          </article>
+          <article class="plant-card" data-name="Tick Creeper" data-category="flowers">
+            <img src="./images/plant-duranta-gold.jpg" alt="Illustrative plant visual for Tick Creeper" width="640" height="400" loading="lazy" />
+            <div class="plant-copy">
+              <h3>Tick Creeper</h3>
+              <p class="plant-price">K160</p>
+            </div>
+          </article>
+          <article class="plant-card" data-name="Teddy Bear Palm" data-category="palms">
+            <img src="./images/hero-lived-in.jpg" alt="Illustrative plant visual for Teddy Bear Palm" width="640" height="400" loading="lazy" />
+            <div class="plant-copy">
+              <h3>Teddy Bear Palm</h3>
+              <p class="plant-price">K450–K7,000 (by size)</p>
+            </div>
+          </article>
+          <article class="plant-card" data-name="Spindle Palm" data-category="palms">
+            <img src="./images/plant-king-palm.jpg" alt="Illustrative plant visual for Spindle Palm" width="640" height="400" loading="lazy" />
+            <div class="plant-copy">
+              <h3>Spindle Palm</h3>
+              <p class="plant-price">K3,500</p>
+            </div>
+          </article>
+          <article class="plant-card" data-name="Croton Palm" data-category="palms">
+            <img src="./images/plant-garden-croton.jpg" alt="Illustrative plant visual for Croton Palm" width="640" height="400" loading="lazy" />
+            <div class="plant-copy">
+              <h3>Croton Palm</h3>
+              <p class="plant-price">K450–K7,000 (by size)</p>
+            </div>
+          </article>
+          <article class="plant-card" data-name="Oil Palm Tree" data-category="palms">
+            <img src="./images/service-residential.jpg" alt="Illustrative plant visual for Oil Palm Tree" width="640" height="400" loading="lazy" />
+            <div class="plant-copy">
+              <h3>Oil Palm Tree</h3>
+              <p class="plant-price">K450–K7,000 (by size)</p>
+            </div>
+          </article>
+          <article class="plant-card" data-name="Queen Palm" data-category="palms">
+            <img src="./images/plant-king-palm.jpg" alt="Illustrative plant visual for Queen Palm" width="640" height="400" loading="lazy" />
+            <div class="plant-copy">
+              <h3>Queen Palm</h3>
+              <p class="plant-price">K450–K7,000 (by size)</p>
+            </div>
+          </article>
+          <article class="plant-card" data-name="Broken Heart / Monstera" data-category="foliage">
+            <img src="./images/bio-green-wall.jpg" alt="Illustrative plant visual for Broken Heart / Monstera" width="640" height="400" loading="lazy" />
+            <div class="plant-copy">
+              <h3>Broken Heart / Monstera</h3>
+              <p class="plant-price">K450–K7,000 (by size)</p>
+            </div>
+          </article>
+          <article class="plant-card" data-name="Traveler&#x27;s Palm" data-category="palms">
+            <img src="./images/hero-garden.jpg" alt="Illustrative plant visual for Traveler&#x27;s Palm" width="640" height="400" loading="lazy" />
+            <div class="plant-copy">
+              <h3>Traveler&#x27;s Palm</h3>
+              <p class="plant-price">K700</p>
+            </div>
+          </article>
+          <article class="plant-card" data-name="Bismarck Palm" data-category="palms">
+            <img src="./images/transform-courtyard.jpg" alt="Illustrative plant visual for Bismarck Palm" width="640" height="400" loading="lazy" />
+            <div class="plant-copy">
+              <h3>Bismarck Palm</h3>
+              <p class="plant-price">K3,500</p>
+            </div>
+          </article>
+          <article class="plant-card" data-name="Mediterranean Palm" data-category="palms">
+            <img src="./images/hire-wedding.jpg" alt="Illustrative plant visual for Mediterranean Palm" width="640" height="400" loading="lazy" />
+            <div class="plant-copy">
+              <h3>Mediterranean Palm</h3>
+              <p class="plant-price">K2,500</p>
+            </div>
+          </article>
+          <article class="plant-card" data-name="Red Croton" data-category="flowers">
+            <img src="./images/plant-garden-croton.jpg" alt="Illustrative plant visual for Red Croton" width="640" height="400" loading="lazy" />
+            <div class="plant-copy">
+              <h3>Red Croton</h3>
+              <p class="plant-price">K450</p>
+            </div>
+          </article>
+          <article class="plant-card" data-name="Long-Leaf Croton" data-category="flowers">
+            <img src="./images/plant-garden-croton.jpg" alt="Illustrative plant visual for Long-Leaf Croton" width="640" height="400" loading="lazy" />
+            <div class="plant-copy">
+              <h3>Long-Leaf Croton</h3>
+              <p class="plant-price">K250</p>
+            </div>
+          </article>
+          <article class="plant-card" data-name="Custard Apple" data-category="trees">
+            <img src="./images/hero-lived-in.jpg" alt="Illustrative plant visual for Custard Apple" width="640" height="400" loading="lazy" />
+            <div class="plant-copy">
+              <h3>Custard Apple</h3>
+              <p class="plant-price">K150–K250</p>
+            </div>
+          </article>
+          <article class="plant-card" data-name="Bougainvillea" data-category="flowers">
+            <img src="./images/plant-bougainvillea.jpg" alt="Illustrative plant visual for Bougainvillea" width="640" height="400" loading="lazy" />
+            <div class="plant-copy">
+              <h3>Bougainvillea</h3>
+              <p class="plant-price">K2,800</p>
+            </div>
+          </article>
+          <article class="plant-card" data-name="Princess Bougainvillea" data-category="flowers">
+            <img src="./images/plant-bougainvillea.jpg" alt="Illustrative plant visual for Princess Bougainvillea" width="640" height="400" loading="lazy" />
+            <div class="plant-copy">
+              <h3>Princess Bougainvillea</h3>
+              <p class="plant-price">Price on enquiry</p>
+            </div>
+          </article>
+          <article class="plant-card" data-name="Gliricidia / Gilabra" data-category="trees">
+            <img src="./images/service-commercial.jpg" alt="Illustrative plant visual for Gliricidia / Gilabra" width="640" height="400" loading="lazy" />
+            <div class="plant-copy">
+              <h3>Gliricidia / Gilabra</h3>
+              <p class="plant-price">K200–K400</p>
+            </div>
+          </article>
+          <article class="plant-card" data-name="Forest Mahogany" data-category="trees">
+            <img src="./images/transform-courtyard.jpg" alt="Illustrative plant visual for Forest Mahogany" width="640" height="400" loading="lazy" />
+            <div class="plant-copy">
+              <h3>Forest Mahogany</h3>
+              <p class="plant-price">K250</p>
+            </div>
+          </article>
+          <article class="plant-card" data-name="Powder Puff" data-category="flowers">
+            <img src="./images/hero-garden.jpg" alt="Illustrative plant visual for Powder Puff" width="640" height="400" loading="lazy" />
+            <div class="plant-copy">
+              <h3>Powder Puff</h3>
+              <p class="plant-price">K200</p>
+            </div>
+          </article>
+          <article class="plant-card" data-name="Ornamental Pineapple" data-category="foliage">
+            <img src="./images/bio-planters.jpg" alt="Illustrative plant visual for Ornamental Pineapple" width="640" height="400" loading="lazy" />
+            <div class="plant-copy">
+              <h3>Ornamental Pineapple</h3>
+              <p class="plant-price">K300</p>
+            </div>
+          </article>
+          <article class="plant-card" data-name="Baobab" data-category="trees">
+            <img src="./images/service-residential.jpg" alt="Illustrative plant visual for Baobab" width="640" height="400" loading="lazy" />
+            <div class="plant-copy">
+              <h3>Baobab</h3>
+              <p class="plant-price">K1,500</p>
+            </div>
+          </article>
+          <article class="plant-card" data-name="Jasmine" data-category="flowers">
+            <img src="./images/hire-wedding.jpg" alt="Illustrative plant visual for Jasmine" width="640" height="400" loading="lazy" />
+            <div class="plant-copy">
+              <h3>Jasmine</h3>
+              <p class="plant-price">K300</p>
+            </div>
+          </article>
+          <article class="plant-card" data-name="Flamboyant Tree" data-category="trees">
+            <img src="./images/transform-courtyard.jpg" alt="Illustrative plant visual for Flamboyant Tree" width="640" height="400" loading="lazy" />
+            <div class="plant-copy">
+              <h3>Flamboyant Tree</h3>
+              <p class="plant-price">K750</p>
+            </div>
+          </article>
+          <article class="plant-card" data-name="Jatropha" data-category="flowers">
+            <img src="./images/plant-duranta-gold.jpg" alt="Illustrative plant visual for Jatropha" width="640" height="400" loading="lazy" />
+            <div class="plant-copy">
+              <h3>Jatropha</h3>
+              <p class="plant-price">K380</p>
+            </div>
+          </article>
+          <article class="plant-card" data-name="Green Arch / Hedge" data-category="flowers">
+            <img src="./images/plant-duranta-gold.jpg" alt="Illustrative plant visual for Green Arch / Hedge" width="640" height="400" loading="lazy" />
+            <div class="plant-copy">
+              <h3>Green Arch / Hedge</h3>
+              <p class="plant-price">K30</p>
+            </div>
+          </article>
+          <article class="plant-card" data-name="Jacaranda" data-category="trees">
+            <img src="./images/hero-lived-in.jpg" alt="Illustrative plant visual for Jacaranda" width="640" height="400" loading="lazy" />
+            <div class="plant-copy">
+              <h3>Jacaranda</h3>
+              <p class="plant-price">K400</p>
+            </div>
+          </article>
+          <article class="plant-card" data-name="Mahogany" data-category="trees">
+            <img src="./images/service-commercial.jpg" alt="Illustrative plant visual for Mahogany" width="640" height="400" loading="lazy" />
+            <div class="plant-copy">
+              <h3>Mahogany</h3>
+              <p class="plant-price">K1,000</p>
+            </div>
+          </article>
+          <article class="plant-card" data-name="Fern / Front Punch" data-category="foliage">
+            <img src="./images/bio-green-wall.jpg" alt="Illustrative plant visual for Fern / Front Punch" width="640" height="400" loading="lazy" />
+            <div class="plant-copy">
+              <h3>Fern / Front Punch</h3>
+              <p class="plant-price">K450</p>
+            </div>
+          </article>
+          <article class="plant-card" data-name="Hosta" data-category="foliage">
+            <img src="./images/plant-ornamental-sedge.jpg" alt="Illustrative plant visual for Hosta" width="640" height="400" loading="lazy" />
+            <div class="plant-copy">
+              <h3>Hosta</h3>
+              <p class="plant-price">K150</p>
+            </div>
+          </article>
+          <article class="plant-card" data-name="Mondo Grass" data-category="foliage">
+            <img src="./images/plant-ornamental-sedge.jpg" alt="Illustrative plant visual for Mondo Grass" width="640" height="400" loading="lazy" />
+            <div class="plant-copy">
+              <h3>Mondo Grass</h3>
+              <p class="plant-price">K40</p>
+            </div>
+          </article>
+    </div>
+  </aside>
+
+  <aside class="panel" id="drawerHire" role="dialog" aria-modal="true" aria-labelledby="hireTitle" tabindex="-1">
+    <div class="panel-head">
+      <h2 id="hireTitle">Plants for Hire</h2>
+      <button type="button" class="btn close-btn" data-close>Close</button>
+    </div>
+    <p>Hire-ready palms, statement trees, and feature plants from our greenhouse list. Each hire is quoted after we confirm dates, quantities, delivery, and site conditions.</p>
+    <div class="note">Hire quote on enquiry. This page does not list rental rates.</div>
+    <div class="placeholder-grid">
+      <figure class="placeholder-card">
+        <img src="./images/hire-office.jpg" alt="Illustrative office interior with hired palms and feature plants" width="1200" height="800" loading="lazy" />
+        <figcaption>Illustrative workplace plant hire.</figcaption>
+      </figure>
+      <figure class="placeholder-card">
+        <img src="./images/hire-hospitality.jpg" alt="Illustrative hospitality terrace with potted palms and feature plants" width="1200" height="800" loading="lazy" />
+        <figcaption>Illustrative hospitality plant hire.</figcaption>
+      </figure>
+    </div>
+    <div class="plant-grid">
+          <article class="plant-card" data-name="Cycad" data-category="trees" data-hire="true">
+            <img src="./images/service-residential.jpg" alt="Illustrative plant visual for Cycad" width="640" height="400" loading="lazy" />
+            <div class="plant-copy">
+              <h3>Cycad</h3>
+              <p class="hire-note">Hire quote on enquiry</p>
+            </div>
+          </article>
+          <article class="plant-card" data-name="Cuban Royal Palm" data-category="palms" data-hire="true">
+            <img src="./images/plant-king-palm.jpg" alt="Illustrative plant visual for Cuban Royal Palm" width="640" height="400" loading="lazy" />
+            <div class="plant-copy">
+              <h3>Cuban Royal Palm</h3>
+              <p class="hire-note">Hire quote on enquiry</p>
+            </div>
+          </article>
+          <article class="plant-card" data-name="Alexander Palm" data-category="palms" data-hire="true">
+            <img src="./images/plant-king-palm.jpg" alt="Illustrative plant visual for Alexander Palm" width="640" height="400" loading="lazy" />
+            <div class="plant-copy">
+              <h3>Alexander Palm</h3>
+              <p class="hire-note">Hire quote on enquiry</p>
+            </div>
+          </article>
+          <article class="plant-card" data-name="Foxtail Palm" data-category="palms" data-hire="true">
+            <img src="./images/transform-courtyard.jpg" alt="Illustrative plant visual for Foxtail Palm" width="640" height="400" loading="lazy" />
+            <div class="plant-copy">
+              <h3>Foxtail Palm</h3>
+              <p class="hire-note">Hire quote on enquiry</p>
+            </div>
+          </article>
+          <article class="plant-card" data-name="Fishtail Palm" data-category="palms" data-hire="true">
+            <img src="./images/service-residential.jpg" alt="Illustrative plant visual for Fishtail Palm" width="640" height="400" loading="lazy" />
+            <div class="plant-copy">
+              <h3>Fishtail Palm</h3>
+              <p class="hire-note">Hire quote on enquiry</p>
+            </div>
+          </article>
+          <article class="plant-card" data-name="Triangular Palm" data-category="palms" data-hire="true">
+            <img src="./images/hero-garden.jpg" alt="Illustrative plant visual for Triangular Palm" width="640" height="400" loading="lazy" />
+            <div class="plant-copy">
+              <h3>Triangular Palm</h3>
+              <p class="hire-note">Hire quote on enquiry</p>
+            </div>
+          </article>
+          <article class="plant-card" data-name="Yellow Bamboo Palm" data-category="palms" data-hire="true">
+            <img src="./images/hire-office.jpg" alt="Illustrative plant visual for Yellow Bamboo Palm" width="640" height="400" loading="lazy" />
+            <div class="plant-copy">
+              <h3>Yellow Bamboo Palm</h3>
+              <p class="hire-note">Hire quote on enquiry</p>
+            </div>
+          </article>
+          <article class="plant-card" data-name="Green Bamboo Palm" data-category="palms" data-hire="true">
+            <img src="./images/bio-planters.jpg" alt="Illustrative plant visual for Green Bamboo Palm" width="640" height="400" loading="lazy" />
+            <div class="plant-copy">
+              <h3>Green Bamboo Palm</h3>
+              <p class="hire-note">Hire quote on enquiry</p>
+            </div>
+          </article>
+          <article class="plant-card" data-name="Princess Palm" data-category="palms" data-hire="true">
+            <img src="./images/plant-king-palm.jpg" alt="Illustrative plant visual for Princess Palm" width="640" height="400" loading="lazy" />
+            <div class="plant-copy">
+              <h3>Princess Palm</h3>
+              <p class="hire-note">Hire quote on enquiry</p>
+            </div>
+          </article>
+          <article class="plant-card" data-name="Bottle / Bole Palm" data-category="palms" data-hire="true">
+            <img src="./images/transform-courtyard.jpg" alt="Illustrative plant visual for Bottle / Bole Palm" width="640" height="400" loading="lazy" />
+            <div class="plant-copy">
+              <h3>Bottle / Bole Palm</h3>
+              <p class="hire-note">Hire quote on enquiry</p>
+            </div>
+          </article>
+          <article class="plant-card" data-name="Bismarck Palm" data-category="palms" data-hire="true">
+            <img src="./images/transform-courtyard.jpg" alt="Illustrative plant visual for Bismarck Palm" width="640" height="400" loading="lazy" />
+            <div class="plant-copy">
+              <h3>Bismarck Palm</h3>
+              <p class="hire-note">Hire quote on enquiry</p>
+            </div>
+          </article>
+          <article class="plant-card" data-name="Traveler&#x27;s Palm" data-category="palms" data-hire="true">
+            <img src="./images/hero-garden.jpg" alt="Illustrative plant visual for Traveler&#x27;s Palm" width="640" height="400" loading="lazy" />
+            <div class="plant-copy">
+              <h3>Traveler&#x27;s Palm</h3>
+              <p class="hire-note">Hire quote on enquiry</p>
+            </div>
+          </article>
+          <article class="plant-card" data-name="Mediterranean Palm" data-category="palms" data-hire="true">
+            <img src="./images/hire-wedding.jpg" alt="Illustrative plant visual for Mediterranean Palm" width="640" height="400" loading="lazy" />
+            <div class="plant-copy">
+              <h3>Mediterranean Palm</h3>
+              <p class="hire-note">Hire quote on enquiry</p>
+            </div>
+          </article>
+          <article class="plant-card" data-name="Bird of Paradise" data-category="flowers" data-hire="true">
+            <img src="./images/hero-garden.jpg" alt="Illustrative plant visual for Bird of Paradise" width="640" height="400" loading="lazy" />
+            <div class="plant-copy">
+              <h3>Bird of Paradise</h3>
+              <p class="hire-note">Hire quote on enquiry</p>
+            </div>
+          </article>
+          <article class="plant-card" data-name="Snake Plant (Sansevieria)" data-category="foliage" data-hire="true">
+            <img src="./images/plant-snake-plant.jpg" alt="Illustrative plant visual for Snake Plant (Sansevieria)" width="640" height="400" loading="lazy" />
+            <div class="plant-copy">
+              <h3>Snake Plant (Sansevieria)</h3>
+              <p class="hire-note">Hire quote on enquiry</p>
+            </div>
+          </article>
+          <article class="plant-card" data-name="Elephant Ear" data-category="foliage" data-hire="true">
+            <img src="./images/bio-planters.jpg" alt="Illustrative plant visual for Elephant Ear" width="640" height="400" loading="lazy" />
+            <div class="plant-copy">
+              <h3>Elephant Ear</h3>
+              <p class="hire-note">Hire quote on enquiry</p>
+            </div>
+          </article>
+          <article class="plant-card" data-name="Broken Heart / Monstera" data-category="foliage" data-hire="true">
+            <img src="./images/bio-green-wall.jpg" alt="Illustrative plant visual for Broken Heart / Monstera" width="640" height="400" loading="lazy" />
+            <div class="plant-copy">
+              <h3>Broken Heart / Monstera</h3>
+              <p class="hire-note">Hire quote on enquiry</p>
+            </div>
+          </article>
+          <article class="plant-card" data-name="Baobab" data-category="trees" data-hire="true">
+            <img src="./images/service-residential.jpg" alt="Illustrative plant visual for Baobab" width="640" height="400" loading="lazy" />
+            <div class="plant-copy">
+              <h3>Baobab</h3>
+              <p class="hire-note">Hire quote on enquiry</p>
+            </div>
+          </article>
+          <article class="plant-card" data-name="Teddy Bear Palm" data-category="palms" data-hire="true">
+            <img src="./images/hero-lived-in.jpg" alt="Illustrative plant visual for Teddy Bear Palm" width="640" height="400" loading="lazy" />
+            <div class="plant-copy">
+              <h3>Teddy Bear Palm</h3>
+              <p class="hire-note">Hire quote on enquiry</p>
+            </div>
+          </article>
+          <article class="plant-card" data-name="Queen Palm" data-category="palms" data-hire="true">
+            <img src="./images/plant-king-palm.jpg" alt="Illustrative plant visual for Queen Palm" width="640" height="400" loading="lazy" />
+            <div class="plant-copy">
+              <h3>Queen Palm</h3>
+              <p class="hire-note">Hire quote on enquiry</p>
+            </div>
+          </article>
+          <article class="plant-card" data-name="Spindle Palm" data-category="palms" data-hire="true">
+            <img src="./images/plant-king-palm.jpg" alt="Illustrative plant visual for Spindle Palm" width="640" height="400" loading="lazy" />
+            <div class="plant-copy">
+              <h3>Spindle Palm</h3>
+              <p class="hire-note">Hire quote on enquiry</p>
+            </div>
+          </article>
+          <article class="plant-card" data-name="Oil Palm Tree" data-category="palms" data-hire="true">
+            <img src="./images/service-residential.jpg" alt="Illustrative plant visual for Oil Palm Tree" width="640" height="400" loading="lazy" />
+            <div class="plant-copy">
+              <h3>Oil Palm Tree</h3>
+              <p class="hire-note">Hire quote on enquiry</p>
+            </div>
+          </article>
+          <article class="plant-card" data-name="Croton Palm" data-category="palms" data-hire="true">
+            <img src="./images/plant-garden-croton.jpg" alt="Illustrative plant visual for Croton Palm" width="640" height="400" loading="lazy" />
+            <div class="plant-copy">
+              <h3>Croton Palm</h3>
+              <p class="hire-note">Hire quote on enquiry</p>
+            </div>
+          </article>
+          <article class="plant-card" data-name="Ponytail Palm / Bulb" data-category="palms" data-hire="true">
+            <img src="./images/bio-planters.jpg" alt="Illustrative plant visual for Ponytail Palm / Bulb" width="640" height="400" loading="lazy" />
+            <div class="plant-copy">
+              <h3>Ponytail Palm / Bulb</h3>
+              <p class="hire-note">Hire quote on enquiry</p>
+            </div>
+          </article>
+    </div>
+    <p><button type="button" class="btn btn-primary" data-open="contactModal">Ask for a hire quote</button></p>
+  </aside>
+
+  <aside class="panel" id="drawerProcess" role="dialog" aria-modal="true" aria-labelledby="processDrawerTitle" tabindex="-1">
+    <div class="panel-head">
+      <h2 id="processDrawerTitle">Five-step process</h2>
+      <button type="button" class="btn close-btn" data-close>Close</button>
+    </div>
+    <ol class="service-list">
+      <li><strong>Inquiry</strong> — Tell us your needs.</li>
+      <li><strong>Site Assessment</strong> — We inspect and advise.</li>
+      <li><strong>Proposal / Quote</strong> — We send a custom plan.</li>
+      <li><strong>Installation / Delivery</strong> — We build or deliver the agreed work.</li>
+      <li><strong>Aftercare / Maintenance</strong> — Ongoing maintenance and support.</li>
+    </ol>
+  </aside>
+
+  <aside class="panel" id="drawerProof" role="dialog" aria-modal="true" aria-labelledby="proofDrawerTitle" tabindex="-1">
+    <div class="panel-head">
+      <h2 id="proofDrawerTitle">Proof and portfolio</h2>
+      <button type="button" class="btn close-btn" data-close>Close</button>
+    </div>
+    <p>These slots are illustrative of gardens, interiors, and botanical events. The Canva deck is the current portfolio presentation.</p>
+    <div class="placeholder-grid">
+      <figure class="placeholder-card">
+        <img src="./images/hero-lived-in.jpg" alt="Illustrative lived-in garden lounge with lawn and tropical planting" width="1200" height="800" loading="lazy" />
+        <figcaption>Illustrative garden living space.</figcaption>
+      </figure>
+      <figure class="placeholder-card">
+        <img src="./images/hire-corporate.jpg" alt="Illustrative corporate interior with feature planting" width="1200" height="800" loading="lazy" />
+        <figcaption>Illustrative workplace greenery.</figcaption>
+      </figure>
+      <figure class="placeholder-card">
+        <img src="./images/transform-courtyard.jpg" alt="Illustrative courtyard with palms and layered planting" width="1200" height="800" loading="lazy" />
+        <figcaption>Illustrative courtyard planting.</figcaption>
+      </figure>
+    </div>
+    <p><a class="btn btn-primary" href="https://canva.link/v590y90ovm1b7mt" target="_blank" rel="noopener">Open the Canva portfolio</a></p>
+  </aside>
+
+  <aside class="panel" id="faqPanel" role="dialog" aria-modal="true" aria-labelledby="faqTitle" tabindex="-1">
+    <div class="panel-head">
+      <h2 id="faqTitle">Help &amp; FAQ</h2>
+      <button type="button" class="btn close-btn" data-close>Close</button>
+    </div>
+    <div class="faq-item">
+      <h3>What is Plantman Scapes?</h3>
+      <p>A Lusaka nature-design company. We provide landscaping and landscape management, Premium YardCare, biophilic design, events and botanical experiences, and decor and botanical products.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Where are you located?</h3>
+      <p>We operate in New Kasama, Lusaka (Zambia). Service availability is confirmed during inquiry.</p>
+    </div>
+    <div class="faq-item">
+      <h3>How does Premium YardCare work?</h3>
+      <p>YardCare is offered as Essential, Premium, and Signature. Scope, schedule, and pricing are determined after a site assessment.</p>
+    </div>
+    <div class="faq-item">
+      <h3>How do I get a quote?</h3>
+      <p>Send an enquiry on WhatsApp or email. We arrange a site assessment before quoting.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Can I browse nursery plants?</h3>
+      <p>Yes. Open Greenhouse Stock for the current catalogue and listed prices. Confirm availability when you enquire. Princess Bougainvillea is price on enquiry.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Do you hire plants?</h3>
+      <p>Yes. Plants for Hire covers hire-ready palms, statement trees, and feature plants. Hire quote on enquiry.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Where is the nursery plant tag guide?</h3>
+      <p>Use the Nursery Plant Tag Guide link in the top header, or open <a href="./nursery-qr.html">the nursery plant tag guide</a>.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Can I see your work?</h3>
+      <p>Open the proof drawer or the <a href="https://canva.link/v590y90ovm1b7mt" target="_blank" rel="noopener">Canva portfolio</a>.</p>
+    </div>
+  </aside>
+
+  <div class="panel" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="contactTitle" tabindex="-1">
     <div class="panel-head">
       <h2 id="contactTitle">Contact Plantman Scapes</h2>
       <button type="button" class="btn close-btn" data-close>Close</button>
@@ -1063,18 +1718,23 @@
     </a>
 
     <div class="contact-option">
-      <strong>Andre (Owner/Manager)</strong>
-      Emergency / direct contact
-      <div class="contact-links">
-        <a class="btn" href="https://wa.me/260773002136" target="_blank" rel="noopener">0773002136</a>
-        <a class="btn" href="mailto:andresakala2000@gmail.com" target="_blank" rel="noopener">andresakala2000@gmail.com</a>
+      <strong>Emergency &amp; Director Contacts</strong>
+      Direct WhatsApp and email lines.
+      <div class="contact-line">
+        <p>Line 1</p>
+        <div class="contact-links">
+          <a class="btn" href="https://wa.me/260773002136" target="_blank" rel="noopener">WhatsApp 0773002136</a>
+          <a class="btn" href="mailto:andresakala2000@gmail.com">andresakala2000@gmail.com</a>
+        </div>
+      </div>
+      <div class="contact-line">
+        <p>Line 2</p>
+        <div class="contact-links">
+          <a class="btn" href="https://wa.me/260957704466" target="_blank" rel="noopener">WhatsApp +260 957 704 466</a>
+          <a class="btn" href="mailto:Georgembofwana3@gmail.com">Georgembofwana3@gmail.com</a>
+        </div>
       </div>
     </div>
-
-    <a class="contact-option" href="https://wa.me/260957704466" target="_blank" rel="noopener">
-      <strong>Secondary Operations WhatsApp</strong>
-      +260 957 704 466
-    </a>
   </div>
 
   <button type="button" class="floating-contact" id="floatingContact" data-open="contactModal" aria-haspopup="dialog" aria-controls="contactModal" aria-label="Open contact options">WA</button>
@@ -1084,18 +1744,18 @@
       const backdrop = document.getElementById("overlayBackdrop");
       const menuToggle = document.getElementById("menuToggle");
       const primaryNav = document.getElementById("primaryNav");
-      const overlays = {
-        drawerLandscaping: document.getElementById("drawerLandscaping"),
-        drawerYardCare: document.getElementById("drawerYardCare"),
-        drawerBiophilic: document.getElementById("drawerBiophilic"),
-        drawerEvents: document.getElementById("drawerEvents"),
-        drawerDecor: document.getElementById("drawerDecor"),
-        faqPanel: document.getElementById("faqPanel"),
-        contactModal: document.getElementById("contactModal")
-      };
+      const stockSearch = document.getElementById("stockSearch");
+      const stockGrid = document.getElementById("stockGrid");
+      const stockCount = document.getElementById("stockCount");
+      const overlays = {};
+      document.querySelectorAll(".panel").forEach((panel) => {
+        overlays[panel.id] = panel;
+        panel.setAttribute("aria-hidden", "true");
+      });
 
       let activeId = null;
       let opener = null;
+      let stockFilter = "all";
 
       function focusable(container) {
         return Array.from(container.querySelectorAll('a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])'))
@@ -1122,6 +1782,7 @@
         backdrop.classList.remove("is-open");
         backdrop.hidden = true;
         document.body.style.overflow = "";
+        document.body.classList.remove("overlay-open");
         setPageInert(false);
         const returnTo = opener;
         activeId = null;
@@ -1132,14 +1793,22 @@
       function openOverlay(id, trigger) {
         const panel = overlays[id];
         if (!panel) return;
-        if (activeId && activeId !== id) closeOverlay();
+        const keepOpener = activeId ? opener : (trigger || document.activeElement);
+        if (activeId && activeId !== id) {
+          const current = overlays[activeId];
+          if (current) {
+            current.classList.remove("is-open");
+            current.setAttribute("aria-hidden", "true");
+          }
+        }
         activeId = id;
-        opener = trigger || document.activeElement;
+        opener = keepOpener;
         panel.classList.add("is-open");
         panel.setAttribute("aria-hidden", "false");
         backdrop.hidden = false;
         backdrop.classList.add("is-open");
         document.body.style.overflow = "hidden";
+        document.body.classList.add("overlay-open");
         setPageInert(true);
         window.requestAnimationFrame(() => {
           const items = focusable(panel);
@@ -1147,9 +1816,21 @@
         });
       }
 
-      Object.values(overlays).forEach((panel) => {
-        if (panel) panel.setAttribute("aria-hidden", "true");
-      });
+      function applyStockFilter() {
+        if (!stockGrid) return;
+        const query = (stockSearch && stockSearch.value ? stockSearch.value : "").trim().toLowerCase();
+        let visible = 0;
+        stockGrid.querySelectorAll(".plant-card").forEach((card) => {
+          const name = (card.getAttribute("data-name") || "").toLowerCase();
+          const category = card.getAttribute("data-category") || "";
+          const matchQuery = !query || name.indexOf(query) !== -1;
+          const matchFilter = stockFilter === "all" || category === stockFilter;
+          const show = matchQuery && matchFilter;
+          card.hidden = !show;
+          if (show) visible += 1;
+        });
+        if (stockCount) stockCount.textContent = visible + (visible === 1 ? " plant" : " plants");
+      }
 
       document.querySelectorAll("[data-open]").forEach((trigger) => {
         trigger.addEventListener("click", (event) => {
@@ -1202,6 +1883,20 @@
           });
         });
       }
+
+      if (stockSearch) {
+        stockSearch.addEventListener("input", applyStockFilter);
+      }
+
+      document.querySelectorAll("[data-filter]").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          stockFilter = chip.getAttribute("data-filter") || "all";
+          document.querySelectorAll("[data-filter]").forEach((other) => {
+            other.classList.toggle("is-active", other === chip);
+          });
+          applyStockFilter();
+        });
+      });
     })();
   </script>
 </body>
