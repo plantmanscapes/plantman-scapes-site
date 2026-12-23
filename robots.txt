@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://plantman-scapes-site.vercel.app/sitemap.xml
+Sitemap: https://plantmanscapes.github.io/plantman-scapes-site/sitemap.xml
