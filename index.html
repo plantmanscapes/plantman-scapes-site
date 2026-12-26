@@ -192,11 +192,19 @@
     }
     .money-grid { display: grid; gap: 0.8rem; }
     .money-card {
-      display: flex; align-items: center; gap: 0.9rem; background: var(--white); border: 1px solid var(--line);
+      display: flex; align-items: flex-start; gap: 0.9rem; background: var(--white); border: 1px solid var(--line);
       border-radius: 16px; padding: 0.9rem 1rem; text-decoration: none;
     }
     .money-card svg { width: 64px; height: 64px; flex: 0 0 auto; }
     .money-card strong { display: block; }
+    .money-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 0.4rem; min-width: 0; }
+    .money-number { font-weight: 700; letter-spacing: 0.02em; }
+    .money-status { color: var(--ink-soft); }
+    .ussd-box { margin-top: 1.1rem; }
+    .ussd-steps { margin: 0.7rem 0 1rem; padding-left: 1.2rem; }
+    .ussd-steps li { margin-bottom: 0.4rem; }
+    .community-note { margin: 0 0 1rem; }
+    .copy-status { min-height: 1.2em; margin: 0.45rem 0 0; font-size: 0.86rem; font-weight: 700; }
     .chat-log { display: flex; flex-direction: column; gap: 0.65rem; margin: 0.8rem 0; max-height: 46vh; overflow: auto; }
     .bubble { max-width: 92%; padding: 0.75rem 0.9rem; border-radius: 16px; }
     .bubble.bot { background: var(--white); border: 1px solid var(--line); align-self: flex-start; }
@@ -395,9 +403,7 @@
           </figure>
         </div>
         <p>
-          <button type="button" class="btn" data-open="drawerProof">Open portfolio</button>
-          <a class="btn btn-primary" href="./portfolio/plantman-scapes-portfolio.pdf" target="_blank" rel="noopener">Open portfolio PDF</a>
-          <a class="btn" href="./portfolio/plantman-scapes-portfolio.pdf" download="plantman-scapes-portfolio.pdf">Download portfolio</a>
+          <button type="button" class="btn btn-primary" data-open="drawerProof">View portfolio</button>
         </p>
       </div>
     </section>
@@ -978,144 +984,168 @@
     <div class="note">Hire quote on enquiry.</div>
     <div class="plant-grid">
           <article class="plant-card" data-name="Cycad" data-hire="true">
+            <img data-plant="Cycad" alt="Cycad" width="360" height="240" loading="lazy" />
             <div class="plant-copy">
               <h3>Cycad</h3>
               <p class="hire-note">Hire quote on enquiry</p>
             </div>
           </article>
           <article class="plant-card" data-name="Cuban Royal Palm" data-hire="true">
+            <img data-plant="Cuban Royal Palm" alt="Cuban Royal Palm" width="360" height="240" loading="lazy" />
             <div class="plant-copy">
               <h3>Cuban Royal Palm</h3>
               <p class="hire-note">Hire quote on enquiry</p>
             </div>
           </article>
           <article class="plant-card" data-name="Alexander Palm" data-hire="true">
+            <img data-plant="Alexander Palm" alt="Alexander Palm" width="360" height="240" loading="lazy" />
             <div class="plant-copy">
               <h3>Alexander Palm</h3>
               <p class="hire-note">Hire quote on enquiry</p>
             </div>
           </article>
           <article class="plant-card" data-name="Foxtail Palm" data-hire="true">
+            <img data-plant="Foxtail Palm" alt="Foxtail Palm" width="360" height="240" loading="lazy" />
             <div class="plant-copy">
               <h3>Foxtail Palm</h3>
               <p class="hire-note">Hire quote on enquiry</p>
             </div>
           </article>
           <article class="plant-card" data-name="Fishtail Palm" data-hire="true">
+            <img data-plant="Fishtail Palm" alt="Fishtail Palm" width="360" height="240" loading="lazy" />
             <div class="plant-copy">
               <h3>Fishtail Palm</h3>
               <p class="hire-note">Hire quote on enquiry</p>
             </div>
           </article>
           <article class="plant-card" data-name="Triangular Palm" data-hire="true">
+            <img data-plant="Triangular Palm" alt="Triangular Palm" width="360" height="240" loading="lazy" />
             <div class="plant-copy">
               <h3>Triangular Palm</h3>
               <p class="hire-note">Hire quote on enquiry</p>
             </div>
           </article>
           <article class="plant-card" data-name="Yellow Bamboo Palm" data-hire="true">
+            <img data-plant="Yellow Bamboo Palm" alt="Yellow Bamboo Palm" width="360" height="240" loading="lazy" />
             <div class="plant-copy">
               <h3>Yellow Bamboo Palm</h3>
               <p class="hire-note">Hire quote on enquiry</p>
             </div>
           </article>
           <article class="plant-card" data-name="Green Bamboo Palm" data-hire="true">
+            <img data-plant="Green Bamboo Palm" alt="Green Bamboo Palm" width="360" height="240" loading="lazy" />
             <div class="plant-copy">
               <h3>Green Bamboo Palm</h3>
               <p class="hire-note">Hire quote on enquiry</p>
             </div>
           </article>
           <article class="plant-card" data-name="Princess Palm" data-hire="true">
+            <img data-plant="Princess Palm" alt="Princess Palm" width="360" height="240" loading="lazy" />
             <div class="plant-copy">
               <h3>Princess Palm</h3>
               <p class="hire-note">Hire quote on enquiry</p>
             </div>
           </article>
           <article class="plant-card" data-name="Bottle / Bole Palm" data-hire="true">
+            <img data-plant="Bottle / Bole Palm" alt="Bottle / Bole Palm" width="360" height="240" loading="lazy" />
             <div class="plant-copy">
               <h3>Bottle / Bole Palm</h3>
               <p class="hire-note">Hire quote on enquiry</p>
             </div>
           </article>
           <article class="plant-card" data-name="Bismarck Palm" data-hire="true">
+            <img data-plant="Bismarck Palm" alt="Bismarck Palm" width="360" height="240" loading="lazy" />
             <div class="plant-copy">
               <h3>Bismarck Palm</h3>
               <p class="hire-note">Hire quote on enquiry</p>
             </div>
           </article>
           <article class="plant-card" data-name="Traveler&#x27;s Palm" data-hire="true">
+            <img data-plant="Traveler&#x27;s Palm" alt="Traveler&#x27;s Palm" width="360" height="240" loading="lazy" />
             <div class="plant-copy">
               <h3>Traveler&#x27;s Palm</h3>
               <p class="hire-note">Hire quote on enquiry</p>
             </div>
           </article>
           <article class="plant-card" data-name="Mediterranean Palm" data-hire="true">
+            <img data-plant="Mediterranean Palm" alt="Mediterranean Palm" width="360" height="240" loading="lazy" />
             <div class="plant-copy">
               <h3>Mediterranean Palm</h3>
               <p class="hire-note">Hire quote on enquiry</p>
             </div>
           </article>
           <article class="plant-card" data-name="Bird of Paradise" data-hire="true">
+            <img data-plant="Bird of Paradise" alt="Bird of Paradise" width="360" height="240" loading="lazy" />
             <div class="plant-copy">
               <h3>Bird of Paradise</h3>
               <p class="hire-note">Hire quote on enquiry</p>
             </div>
           </article>
           <article class="plant-card" data-name="Snake Plant (Sansevieria)" data-hire="true">
+            <img data-plant="Snake Plant (Sansevieria)" alt="Snake Plant (Sansevieria)" width="360" height="240" loading="lazy" />
             <div class="plant-copy">
               <h3>Snake Plant (Sansevieria)</h3>
               <p class="hire-note">Hire quote on enquiry</p>
             </div>
           </article>
           <article class="plant-card" data-name="Elephant Ear" data-hire="true">
+            <img data-plant="Elephant Ear" alt="Elephant Ear" width="360" height="240" loading="lazy" />
             <div class="plant-copy">
               <h3>Elephant Ear</h3>
               <p class="hire-note">Hire quote on enquiry</p>
             </div>
           </article>
           <article class="plant-card" data-name="Broken Heart / Monstera" data-hire="true">
+            <img data-plant="Broken Heart / Monstera" alt="Broken Heart / Monstera" width="360" height="240" loading="lazy" />
             <div class="plant-copy">
               <h3>Broken Heart / Monstera</h3>
               <p class="hire-note">Hire quote on enquiry</p>
             </div>
           </article>
           <article class="plant-card" data-name="Baobab" data-hire="true">
+            <img data-plant="Baobab" alt="Baobab" width="360" height="240" loading="lazy" />
             <div class="plant-copy">
               <h3>Baobab</h3>
               <p class="hire-note">Hire quote on enquiry</p>
             </div>
           </article>
           <article class="plant-card" data-name="Teddy Bear Palm" data-hire="true">
+            <img data-plant="Teddy Bear Palm" alt="Teddy Bear Palm" width="360" height="240" loading="lazy" />
             <div class="plant-copy">
               <h3>Teddy Bear Palm</h3>
               <p class="hire-note">Hire quote on enquiry</p>
             </div>
           </article>
           <article class="plant-card" data-name="Queen Palm" data-hire="true">
+            <img data-plant="Queen Palm" alt="Queen Palm" width="360" height="240" loading="lazy" />
             <div class="plant-copy">
               <h3>Queen Palm</h3>
               <p class="hire-note">Hire quote on enquiry</p>
             </div>
           </article>
           <article class="plant-card" data-name="Spindle Palm" data-hire="true">
+            <img data-plant="Spindle Palm" alt="Spindle Palm" width="360" height="240" loading="lazy" />
             <div class="plant-copy">
               <h3>Spindle Palm</h3>
               <p class="hire-note">Hire quote on enquiry</p>
             </div>
           </article>
           <article class="plant-card" data-name="Oil Palm Tree" data-hire="true">
+            <img data-plant="Oil Palm Tree" alt="Oil Palm Tree" width="360" height="240" loading="lazy" />
             <div class="plant-copy">
               <h3>Oil Palm Tree</h3>
               <p class="hire-note">Hire quote on enquiry</p>
             </div>
           </article>
           <article class="plant-card" data-name="Croton Palm" data-hire="true">
+            <img data-plant="Croton Palm" alt="Croton Palm" width="360" height="240" loading="lazy" />
             <div class="plant-copy">
               <h3>Croton Palm</h3>
               <p class="hire-note">Hire quote on enquiry</p>
             </div>
           </article>
           <article class="plant-card" data-name="Ponytail Palm / Bulb" data-hire="true">
+            <img data-plant="Ponytail Palm / Bulb" alt="Ponytail Palm / Bulb" width="360" height="240" loading="lazy" />
             <div class="plant-copy">
               <h3>Ponytail Palm / Bulb</h3>
               <p class="hire-note">Hire quote on enquiry</p>
@@ -1243,21 +1273,43 @@
       <h2 id="moneyTitle">Mobile money</h2>
       <button type="button" class="btn close-btn" data-close>Close</button>
     </div>
-    <p>This drawer is informational only. It does not take payment. Each service shows a placeholder number that will be filled in later.</p>
+    <p>This drawer is informational only. It does not take payment.</p>
     <div class="money-grid">
-      <a class="money-card" href="#money-airtel" id="money-airtel">
+      <div class="money-card" id="money-airtel">
         <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#e4002b"/><text x="32" y="38" text-anchor="middle" fill="#fff" font-size="13" font-family="Arial, sans-serif" font-weight="700">Airtel</text></svg>
-        <span><strong>Airtel Money</strong> Placeholder number: to be filled in later</span>
-      </a>
-      <a class="money-card" href="#money-mtn" id="money-mtn">
+        <div class="money-copy">
+          <strong>Airtel Money</strong>
+          <span class="money-number">0773002136</span>
+          <button type="button" class="btn" data-copy="0773002136" data-copy-label="Copy number">Copy number</button>
+        </div>
+      </div>
+      <div class="money-card" id="money-mtn">
         <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#ffcc00"/><text x="32" y="38" text-anchor="middle" fill="#004f9f" font-size="16" font-family="Arial, sans-serif" font-weight="700">MTN</text></svg>
-        <span><strong>MTN Mobile Money</strong> Placeholder number: to be filled in later</span>
-      </a>
-      <a class="money-card" href="#money-zamtel" id="money-zamtel">
+        <div class="money-copy">
+          <strong>MTN Mobile Money</strong>
+          <span class="money-status">On hold / Coming soon</span>
+        </div>
+      </div>
+      <div class="money-card" id="money-zamtel">
         <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#00a651"/><text x="32" y="38" text-anchor="middle" fill="#fff" font-size="12" font-family="Arial, sans-serif" font-weight="700">Zamtel</text></svg>
-        <span><strong>Zamtel Kwacha</strong> Placeholder number: to be filled in later</span>
-      </a>
+        <div class="money-copy">
+          <strong>Zamtel Kwacha</strong>
+          <span class="money-number">0957 704 466</span>
+          <button type="button" class="btn" data-copy="0957704466" data-copy-label="Copy number">Copy number</button>
+        </div>
+      </div>
     </div>
+    <div class="ussd-box">
+      <p><a class="btn btn-primary" href="tel:*115%23">Dial *115#</a></p>
+      <ol class="ussd-steps">
+        <li>Dial <strong>*115#</strong> (Zambia's harmonised mobile money code).</li>
+        <li>Choose <strong>Send Money</strong>.</li>
+        <li>Paste or enter the Airtel Money (<strong>0773002136</strong>) or Zamtel Kwacha (<strong>0957 704 466</strong>) number.</li>
+        <li>Enter the amount and confirm with your PIN.</li>
+      </ol>
+      <p>If the dial button does not open automatically on some phones, such as iPhone, dial *115# directly from your keypad.</p>
+    </div>
+    <p class="copy-status" id="moneyCopyStatus" aria-live="polite"></p>
   </aside>
 
   <aside class="panel" id="chatPanel" role="dialog" aria-modal="true" aria-labelledby="chatTitle" tabindex="-1">
@@ -1286,25 +1338,20 @@
       <h2 id="contactTitle">Contact Plantman Scapes</h2>
       <button type="button" class="btn close-btn" data-close>Close</button>
     </div>
-    <p>Choose a contact option. WhatsApp opens only after you review the message.</p>
+    <p class="community-note">Clicking the WhatsApp Community link opens the Plantman WhatsApp Community. Join the <strong>General</strong> group to make your enquiry. Visitors cannot join other groups directly. Once there is business to discuss, the team either moves to a private chat or approves and adds you to the relevant topic group.</p>
     <a class="contact-option" href="https://chat.whatsapp.com/KlzG7qubkBb25fTcP6VQLL" target="_blank" rel="noopener">
       <strong>WhatsApp Community</strong>
-      Join the Plantman Community (WhatsApp Group)
+      Open the Plantman WhatsApp Community, then join the General group to make your enquiry.
     </a>
     <div class="contact-option">
-      <strong>Emergency &amp; Director Contacts</strong>
-      Direct WhatsApp and email lines.
+      <strong>Email Contacts</strong>
       <div class="contact-line">
-        <p>Line 1</p>
         <div class="contact-links">
-          <button type="button" class="btn" data-wa-number="260773002136" data-wa-label="WhatsApp 0773002136">WhatsApp 0773002136</button>
           <a class="btn" href="mailto:andresakala2000@gmail.com">andresakala2000@gmail.com</a>
         </div>
       </div>
       <div class="contact-line">
-        <p>Line 2</p>
         <div class="contact-links">
-          <button type="button" class="btn" data-wa-number="260957704466" data-wa-label="WhatsApp +260 957 704 466">WhatsApp +260 957 704 466</button>
           <a class="btn" href="mailto:Georgembofwana3@gmail.com">Georgembofwana3@gmail.com</a>
         </div>
       </div>
@@ -1313,15 +1360,17 @@
 
   <div class="panel" id="waPreview" role="dialog" aria-modal="true" aria-labelledby="waPreviewTitle" tabindex="-1">
     <div class="panel-head">
-      <h2 id="waPreviewTitle">WhatsApp inquiry preview</h2>
+      <h2 id="waPreviewTitle">WhatsApp Community enquiry</h2>
       <button type="button" class="btn close-btn" data-close>Close</button>
     </div>
-    <p id="waPreviewLead">Review the prefilled message before WhatsApp opens.</p>
+    <p id="waPreviewLead" class="community-note">Copy the enquiry note if you want, then open the Plantman WhatsApp Community. Join the <strong>General</strong> group and post your enquiry there. Visitors cannot join other groups directly. Once there is business to discuss, the team either moves to a private chat or approves and adds you to the relevant topic group.</p>
     <div class="wa-preview" id="waPreviewText"></div>
     <div class="contact-links">
-      <a class="btn btn-primary" id="waOpenLink" href="https://wa.me/260773002136" target="_blank" rel="noopener">Open WhatsApp</a>
+      <button type="button" class="btn" id="waCopyNote" data-copy-label="Copy enquiry note">Copy enquiry note</button>
+      <a class="btn btn-primary" id="waOpenLink" href="https://chat.whatsapp.com/KlzG7qubkBb25fTcP6VQLL" target="_blank" rel="noopener">Open WhatsApp Community</a>
       <button type="button" class="btn" data-close>Keep editing later</button>
     </div>
+    <p class="copy-status" id="waCopyStatus" aria-live="polite"></p>
   </div>
 
   <button type="button" class="chat-launch" id="chatLaunch" data-open="chatPanel" aria-haspopup="dialog" aria-controls="chatPanel" aria-label="Open help assistant">Ask</button>
@@ -1347,22 +1396,20 @@
       let opener = null;
       let stockFilter = "all";
       let pendingService = "a general enquiry";
-      let pendingNumber = "260773002136";
-      let photosHydrated = false;
 
       const answers = [
         { keys: ["service", "offer", "do you do", "what do", "what is plantman"], text: "Plantman Scapes is a Lusaka nature-design company. We lead with landscaping and landscape management, and biophilic design. More services are Premium YardCare, events and botanical experiences, decor and botanical products, Plants for Hire, Greenhouse Stock, aesthetic painting, house and office painting, mural designs, and flower bouquets." },
         { keys: ["locat", "where", "kasama", "lusaka", "zambia"], text: "We operate in New Kasama, Lusaka (Zambia). Service availability is confirmed during inquiry." },
         { keys: ["yardcare", "yard care", "mow", "maintenance"], text: "YardCare is offered as Essential, Premium, and Signature. Scope, schedule, and pricing are determined after a site assessment." },
-        { keys: ["quote", "price", "cost", "how do i"], text: "Send an enquiry on WhatsApp or email. We arrange a site assessment before quoting." },
+        { keys: ["quote", "price", "cost", "how do i"], text: "Open Contact, join the Plantman WhatsApp Community, and post your enquiry in the General group. You can also email andresakala2000@gmail.com or Georgembofwana3@gmail.com. We arrange a site assessment before quoting." },
         { keys: ["greenhouse", "nursery", "catalogue", "stock", "plant price"], text: "Yes. Open Greenhouse Stock for the current catalogue and listed prices. Confirm availability when you enquire. Princess Bougainvillea is price on enquiry." },
         { keys: ["hire", "rent"], text: "Yes. Plants for Hire covers hire-ready palms, statement trees, and feature plants. Hire quote on enquiry." },
         { keys: ["portfolio", "work", "photo", "project", "see your work"], text: "Open the portfolio drawer, or open or download the company portfolio PDF. The photographs on this page come from that portfolio and include landscaping, paving, and a page marked Location Hillcrest Ndola Zambia." },
-        { keys: ["whatsapp", "contact", "phone", "email"], text: "Use Contact to preview a WhatsApp message, then open WhatsApp 0773002136 or +260 957 704 466. Email lines are andresakala2000@gmail.com and Georgembofwana3@gmail.com." },
+        { keys: ["whatsapp", "contact", "phone", "email"], text: "Open Contact and use the WhatsApp Community link. Join the General group to make your enquiry. Visitors cannot join other groups directly. Once there is business to discuss, the team either moves to a private chat or approves and adds you to the relevant topic group. Email lines are andresakala2000@gmail.com and Georgembofwana3@gmail.com." },
         { keys: ["landscap", "hardscape", "softscape", "blueprint", "yard design"], text: "Landscaping covers hardscapes and softscapes. The steps shown are site analysis, aesthetic yard design, and design blueprints, followed by installation." },
         { keys: ["biophil", "indoor", "living wall", "office plant"], text: "Biophilic Design covers indoor plant design, living walls, green partitions, interior gardens, reception greenery, workplace greenery, and biophilic site assessments." },
         { keys: ["paint", "mural", "bouquet", "flower"], text: "Aesthetic painting, house and office painting, mural designs, and flower bouquets are available by enquiry. Scope and pricing are confirmed when you ask." },
-        { keys: ["money", "airtel", "mtn", "zamtel", "pay"], text: "The mobile money drawer is informational only. Airtel Money, MTN Mobile Money, and Zamtel Kwacha numbers are placeholders to be filled in later. This page does not process payments." },
+        { keys: ["money", "airtel", "mtn", "zamtel", "pay"], text: "The mobile money drawer is informational only. Airtel Money is 0773002136. Zamtel Kwacha is 0957 704 466. MTN Mobile Money is on hold / coming soon. Dial *115#, choose Send Money, enter the number, then the amount and your PIN. This page does not process payments." },
         { keys: ["tag", "qr"], text: "Open the Greenhouse Stock drawer for the current catalogue and listed prices." }
       ];
 
@@ -1399,13 +1446,13 @@
         if (returnTo && typeof returnTo.focus === "function") returnTo.focus();
       }
 
-      function hydratePlantPhotos() {
-        if (photosHydrated || !stockGrid) return;
-        stockGrid.querySelectorAll("img[data-plant]").forEach((img) => {
+      function hydratePlantPhotos(panel) {
+        const root = panel || document;
+        root.querySelectorAll("img[data-plant]").forEach((img) => {
+          if (img.getAttribute("src")) return;
           const src = plantPhotos[img.getAttribute("data-plant")];
           if (src) img.src = src;
         });
-        photosHydrated = true;
       }
 
       function hydrateDrawerPhotos(panel) {
@@ -1417,7 +1464,7 @@
       function openOverlay(id, trigger) {
         const panel = overlays[id];
         if (!panel) return;
-        if (id === "drawerStock") hydratePlantPhotos();
+        if (id === "drawerStock" || id === "drawerHire") hydratePlantPhotos(panel);
         hydrateDrawerPhotos(panel);
         const keepOpener = activeId ? opener : (trigger || document.activeElement);
         if (activeId && activeId !== id) {
@@ -1458,18 +1505,53 @@
         if (stockCount) stockCount.textContent = visible + (visible === 1 ? " plant" : " plants");
       }
 
+      const COMMUNITY_URL = "https://chat.whatsapp.com/KlzG7qubkBb25fTcP6VQLL";
+      let pendingNote = "";
+
       function messageFor(service) {
         return "Hello Plantman Scapes, I would like to enquire about " + service + " in Lusaka.";
       }
 
-      function showWhatsAppPreview(service, number) {
+      function copyText(value) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          return navigator.clipboard.writeText(value).then(() => true).catch(() => fallbackCopy(value));
+        }
+        return Promise.resolve(fallbackCopy(value));
+      }
+
+      function fallbackCopy(value) {
+        const area = document.createElement("textarea");
+        area.value = value;
+        area.setAttribute("readonly", "");
+        area.style.position = "fixed";
+        area.style.left = "-9999px";
+        document.body.appendChild(area);
+        area.select();
+        let ok = false;
+        try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+        document.body.removeChild(area);
+        return ok;
+      }
+
+      function flashCopied(btn, statusEl) {
+        const original = btn.getAttribute("data-copy-label") || btn.textContent;
+        btn.textContent = "Copied";
+        if (statusEl) statusEl.textContent = "Copied";
+        window.setTimeout(() => {
+          btn.textContent = original;
+          if (statusEl) statusEl.textContent = "";
+        }, 1600);
+      }
+
+      function showWhatsAppPreview(service) {
         pendingService = service || pendingService;
-        pendingNumber = number || pendingNumber;
-        const text = messageFor(pendingService);
+        pendingNote = messageFor(pendingService);
         const box = document.getElementById("waPreviewText");
         const link = document.getElementById("waOpenLink");
-        if (box) box.textContent = text;
-        if (link) link.href = "https://wa.me/" + pendingNumber + "?text=" + encodeURIComponent(text);
+        const status = document.getElementById("waCopyStatus");
+        if (box) box.textContent = pendingNote;
+        if (link) link.href = COMMUNITY_URL;
+        if (status) status.textContent = "";
         openOverlay("waPreview");
       }
 
@@ -1505,10 +1587,22 @@
       backdrop.addEventListener("click", closeOverlay);
 
       document.querySelectorAll("[data-enquire]").forEach((btn) => {
-        btn.addEventListener("click", () => showWhatsAppPreview(btn.getAttribute("data-enquire"), "260773002136"));
+        btn.addEventListener("click", () => showWhatsAppPreview(btn.getAttribute("data-enquire")));
       });
-      document.querySelectorAll("[data-wa-number]").forEach((btn) => {
-        btn.addEventListener("click", () => showWhatsAppPreview(pendingService === "a general enquiry" ? "Plantman Scapes services" : pendingService, btn.getAttribute("data-wa-number")));
+      const waCopyNote = document.getElementById("waCopyNote");
+      if (waCopyNote) {
+        waCopyNote.addEventListener("click", () => {
+          copyText(pendingNote || messageFor(pendingService)).then((ok) => {
+            if (ok) flashCopied(waCopyNote, document.getElementById("waCopyStatus"));
+          });
+        });
+      }
+      document.querySelectorAll("[data-copy]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          copyText(btn.getAttribute("data-copy") || "").then((ok) => {
+            if (ok) flashCopied(btn, document.getElementById("moneyCopyStatus"));
+          });
+        });
       });
 
       document.addEventListener("keydown", (event) => {

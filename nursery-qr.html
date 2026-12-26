@@ -183,10 +183,33 @@
       background: var(--white);
       color: var(--ink);
     }
-    .order-btn {
+    .community-note {
+      margin: 0 0 0.85rem;
+      font-size: 0.92rem;
+    }
+    .enquiry-note {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 0.9rem 1rem;
+      margin: 0 0 0.85rem;
+      white-space: pre-wrap;
+      font-size: 0.92rem;
+    }
+    .order-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+    .order-btn, .copy-btn {
       display: flex;
       width: 100%;
-      margin-top: 0.25rem;
+    }
+    .copy-status {
+      min-height: 1.2em;
+      margin: 0.45rem 0 0;
+      font-size: 0.86rem;
+      font-weight: 700;
     }
     @media (max-width: 767px) {
       :root { --header-h: 76px; }
@@ -237,16 +260,23 @@
           <div class="spec-row"><strong>Lusaka Climate Tip:</strong> <span id="pLusaka">Thrives in warm Lusaka summers; protect young seedlings in peak dry spells.</span></div>
         </div>
 
-        <a id="waOrderBtn" class="btn btn-primary order-btn" href="https://wa.me/260957704466" target="_blank" rel="noopener noreferrer">
-          Order or Reserve This Plant on WhatsApp
-        </a>
+        <p class="community-note">Clicking opens the Plantman WhatsApp Community. Join the <strong>General</strong> group to make your enquiry. Visitors cannot join other groups directly. Once there is business to discuss, the team either moves to a private chat or approves and adds you to the relevant topic group.</p>
+        <div class="enquiry-note" id="enquiryNote">Hello Plantman Scapes, I scanned the nursery QR tag for King Alexander Palm (Archontophoenix alexandrae) and would like to check stock and Lusaka delivery.</div>
+        <div class="order-actions">
+          <button type="button" class="btn copy-btn" id="copyNoteBtn" data-copy-label="Copy enquiry note">Copy enquiry note</button>
+          <a id="waOrderBtn" class="btn btn-primary order-btn" href="https://chat.whatsapp.com/KlzG7qubkBb25fTcP6VQLL" target="_blank" rel="noopener noreferrer">
+            Order or Reserve This Plant on WhatsApp
+          </a>
+        </div>
+        <p class="copy-status" id="copyStatus" aria-live="polite"></p>
       </div>
     </div>
   </div>
 
   <script>
     (function () {
-      const WA = "260957704466";
+      const COMMUNITY_URL = "https://chat.whatsapp.com/KlzG7qubkBb25fTcP6VQLL";
+      let currentNote = "";
       const plants = {
         "king-palm": {
           cat: "Palm Trees",
@@ -338,9 +368,45 @@
         document.getElementById("pSize").textContent = p.size;
         document.getElementById("pSpacing").textContent = p.spacing;
         document.getElementById("pLusaka").textContent = p.lusaka;
-        const msg = `Hello Plantman Scapes, I scanned the nursery QR tag for ${p.name} (${p.botanical}) and would like to check stock and Lusaka delivery.`;
-        document.getElementById("waOrderBtn").href = `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
+        currentNote = `Hello Plantman Scapes, I scanned the nursery QR tag for ${p.name} (${p.botanical}) and would like to check stock and Lusaka delivery.`;
+        document.getElementById("enquiryNote").textContent = currentNote;
+        document.getElementById("waOrderBtn").href = COMMUNITY_URL;
       }
+
+      function copyText(value) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          return navigator.clipboard.writeText(value).then(() => true).catch(() => fallbackCopy(value));
+        }
+        return Promise.resolve(fallbackCopy(value));
+      }
+
+      function fallbackCopy(value) {
+        const area = document.createElement("textarea");
+        area.value = value;
+        area.setAttribute("readonly", "");
+        area.style.position = "fixed";
+        area.style.left = "-9999px";
+        document.body.appendChild(area);
+        area.select();
+        let ok = false;
+        try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+        document.body.removeChild(area);
+        return ok;
+      }
+
+      const copyBtn = document.getElementById("copyNoteBtn");
+      const copyStatus = document.getElementById("copyStatus");
+      copyBtn.addEventListener("click", () => {
+        copyText(currentNote).then((ok) => {
+          if (!ok) return;
+          copyBtn.textContent = "Copied";
+          copyStatus.textContent = "Copied";
+          window.setTimeout(() => {
+            copyBtn.textContent = copyBtn.getAttribute("data-copy-label") || "Copy enquiry note";
+            copyStatus.textContent = "";
+          }, 1600);
+        });
+      });
 
       const params = new URLSearchParams(window.location.search);
       render(params.get("plant") || "king-palm");
