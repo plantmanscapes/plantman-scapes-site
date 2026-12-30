@@ -142,10 +142,24 @@
       color: var(--bg-cream); font-weight: 700; font-size: 0.82rem; line-height: 1.25;
     }
     .service-tile-brand {
-      display: flex; align-items: flex-end; min-height: 132px; background: var(--ink);
+      display: flex; flex-direction: column; justify-content: flex-end; min-height: 132px;
+      background:
+        linear-gradient(145deg, rgba(216, 239, 106, 0.18), transparent 46%),
+        repeating-linear-gradient(135deg, rgba(244, 243, 231, 0.07) 0 7px, transparent 7px 14px),
+        var(--ink);
     }
     .service-tile-brand .service-tile-name {
-      position: static; padding: 0.85rem 0.7rem; background: none; color: var(--lime);
+      position: static; padding: 0.75rem 0.7rem 0.15rem; background: none; color: var(--lime);
+    }
+    .service-tile-soon {
+      display: block; padding: 0 0.7rem 0.7rem; color: var(--bg-cream); font-size: 0.72rem; font-weight: 600;
+    }
+    .coming-soon-panel {
+      margin: 0.8rem 0; padding: 1.1rem 1rem; border-radius: 16px; color: var(--lime); font-weight: 700;
+      background:
+        linear-gradient(145deg, rgba(216, 239, 106, 0.16), transparent 50%),
+        repeating-linear-gradient(135deg, rgba(244, 243, 231, 0.06) 0 8px, transparent 8px 16px),
+        var(--ink);
     }
     .service-tile:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
     .more-wrap { margin-top: 1.4rem; }
@@ -533,23 +547,6 @@
       </div>
     </section>
 
-    <section class="band-sage" aria-labelledby="processTitle">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">How we work</p>
-          <h2 id="processTitle">A simple five-step process</h2>
-          <p>From first conversation to ongoing care, the path stays clear and practical.</p>
-        </div>
-        <ol class="process-track">
-          <li class="process-step"><div class="process-icon" aria-hidden="true">1</div><h3>Inquiry</h3><p>Tell us your needs.</p></li>
-          <li class="process-step"><div class="process-icon" aria-hidden="true">2</div><h3>Site Assessment</h3><p>We inspect and advise.</p></li>
-          <li class="process-step"><div class="process-icon" aria-hidden="true">3</div><h3>Proposal / Quote</h3><p>We send a custom plan.</p></li>
-          <li class="process-step"><div class="process-icon" aria-hidden="true">4</div><h3>Installation / Delivery</h3><p>We build or deliver the agreed work.</p></li>
-          <li class="process-step"><div class="process-icon" aria-hidden="true">5</div><h3>Aftercare / Maintenance</h3><p>Ongoing maintenance and support.</p></li>
-        </ol>
-      </div>
-    </section>
-
     <section aria-labelledby="proofTitle">
       <div class="container">
         <div class="section-head">
@@ -632,8 +629,8 @@
         <span class="service-tile-name">Events &amp; Botanical Experiences</span>
       </button>
       <button type="button" class="service-tile" data-open="drawerDecor" aria-haspopup="dialog" aria-controls="drawerDecor">
-        <img data-src="./services/real/decor-mini-succulent-1.jpg" alt="" width="960" height="540" loading="lazy" />
-        <noscript><img src="./services/real/decor-mini-succulent-1.jpg" alt="" width="960" height="540" /></noscript>
+        <img data-src="./services/real/biophilic-indoor-succulent-2.jpg" alt="" width="960" height="540" loading="lazy" />
+        <noscript><img src="./services/real/biophilic-indoor-succulent-2.jpg" alt="" width="960" height="540" /></noscript>
         <span class="service-tile-name">Decor &amp; Botanical Products</span>
       </button>
       <button type="button" class="service-tile" data-open="drawerShop" aria-haspopup="dialog" aria-controls="drawerShop">
@@ -648,12 +645,15 @@
       </button>
       <button type="button" class="service-tile service-tile-brand" data-open="drawerPaintAesthetic" aria-haspopup="dialog" aria-controls="drawerPaintAesthetic">
         <span class="service-tile-name">Aesthetic painting</span>
+        <span class="service-tile-soon">Photos coming soon</span>
       </button>
       <button type="button" class="service-tile service-tile-brand" data-open="drawerPaintBuilding" aria-haspopup="dialog" aria-controls="drawerPaintBuilding">
         <span class="service-tile-name">House and office painting</span>
+        <span class="service-tile-soon">Photos coming soon</span>
       </button>
       <button type="button" class="service-tile service-tile-brand" data-open="drawerMural" aria-haspopup="dialog" aria-controls="drawerMural">
         <span class="service-tile-name">Mural designs</span>
+        <span class="service-tile-soon">Photos coming soon</span>
       </button>
       <button type="button" class="service-tile" data-open="drawerBouquet" aria-haspopup="dialog" aria-controls="drawerBouquet">
         <img data-src="./services/real/bouquet-orange-roses-1.jpg" alt="" width="960" height="540" loading="lazy" />
@@ -683,6 +683,9 @@
       <li>Irrigation planning and setup</li>
       <li>Garden rehabilitation</li>
       <li>Layered planting and habitat-friendly beds</li>
+      <li>Tiling as part of landscaping and fit-out</li>
+      <li>Ceilings as part of landscaping and fit-out</li>
+      <li>Fittings as part of landscaping and fit-out</li>
     </ul>
     <p>For ongoing care after installation, see Premium YardCare. Scope and pricing are confirmed after a site assessment.</p>
     <div class="placeholder-grid">
@@ -814,14 +817,14 @@
     <p>Indoor plants, planters, arrangements, and living gifts, confirmed on enquiry. Tap a photo to enlarge it.</p>
     <div class="placeholder-grid">
       <figure class="placeholder-card decor-large">
-        <img class="decor-photo" data-src="./services/real/decor-mini-succulent-1.jpg" alt="Mini indoor succulent arrangement finished with smooth pebbles" width="960" height="540" loading="lazy" />
-        <noscript><img src="./services/real/decor-mini-succulent-1.jpg" alt="Mini indoor succulent arrangement finished with smooth pebbles" width="960" height="540" /></noscript>
-        <figcaption>Mini indoor succulent arrangement finished with smooth pebbles</figcaption>
+        <img class="decor-photo" data-src="./services/real/biophilic-indoor-succulent-1.jpg" alt="Indoor potted succulent in a white and gold planter" width="960" height="540" loading="lazy" />
+        <noscript><img src="./services/real/biophilic-indoor-succulent-1.jpg" alt="Indoor potted succulent in a white and gold planter" width="960" height="540" /></noscript>
+        <figcaption>Indoor potted succulent in a white and gold planter</figcaption>
       </figure>
       <figure class="placeholder-card decor-large">
-        <img class="decor-photo" data-src="./services/real/decor-planter-succulent-2.jpg" alt="Indoor succulent styled in a decorative planter" width="960" height="540" loading="lazy" />
-        <noscript><img src="./services/real/decor-planter-succulent-2.jpg" alt="Indoor succulent styled in a decorative planter" width="960" height="540" /></noscript>
-        <figcaption>Indoor succulent styled in a decorative planter</figcaption>
+        <img class="decor-photo" data-src="./services/real/biophilic-indoor-succulent-2.jpg" alt="Potted indoor succulent collection" width="960" height="540" loading="lazy" />
+        <noscript><img src="./services/real/biophilic-indoor-succulent-2.jpg" alt="Potted indoor succulent collection" width="960" height="540" /></noscript>
+        <figcaption>Potted indoor succulent collection</figcaption>
       </figure>
     </div>
     <p><button type="button" class="btn btn-primary" data-enquire="Decor and Botanical Products">Enquire about decor</button></p>
@@ -833,6 +836,7 @@
       <button type="button" class="btn close-btn" data-close>Close</button>
     </div>
     <p>Decorative and aesthetic finishes for homes, offices, and feature spaces. Scope and quotes are confirmed after a brief or site review.</p>
+    <p class="coming-soon-panel">Photos coming soon</p>
     <p><button type="button" class="btn btn-primary" data-enquire="Aesthetic painting">Enquire about aesthetic painting</button></p>
   </aside>
 
@@ -842,7 +846,7 @@
       <button type="button" class="btn close-btn" data-close>Close</button>
     </div>
     <p>Interior and exterior painting for homes and offices. Scope and quotes are confirmed after a brief or site review.</p>
-    <p class="coming-soon">Photos coming soon</p>
+    <p class="coming-soon-panel">Photos coming soon</p>
     <p><button type="button" class="btn btn-primary" data-enquire="House and office painting">Enquire about house and office painting</button></p>
   </aside>
 
@@ -852,7 +856,7 @@
       <button type="button" class="btn close-btn" data-close>Close</button>
     </div>
     <p>Bespoke wall murals for homes, offices, and events. Scope and quotes are confirmed after a brief or site review.</p>
-    <p class="coming-soon">Photos coming soon</p>
+    <p class="coming-soon-panel">Photos coming soon</p>
     <p><button type="button" class="btn btn-primary" data-enquire="Mural designs">Enquire about mural designs</button></p>
   </aside>
 
@@ -1407,20 +1411,6 @@
     <img id="lightboxImage" alt="" />
   </div>
 
-  <aside class="panel" id="drawerProcess" role="dialog" aria-modal="true" aria-labelledby="processDrawerTitle" tabindex="-1">
-    <div class="panel-head">
-      <h2 id="processDrawerTitle">Five-step process</h2>
-      <button type="button" class="btn close-btn" data-close>Close</button>
-    </div>
-    <ol class="service-list">
-      <li><strong>Inquiry</strong> — Tell us your needs.</li>
-      <li><strong>Site Assessment</strong> — We inspect and advise.</li>
-      <li><strong>Proposal / Quote</strong> — We send a custom plan.</li>
-      <li><strong>Installation / Delivery</strong> — We build or deliver the agreed work.</li>
-      <li><strong>Aftercare / Maintenance</strong> — Ongoing maintenance and support.</li>
-    </ol>
-  </aside>
-
   <aside class="panel" id="drawerProof" role="dialog" aria-modal="true" aria-labelledby="proofDrawerTitle" tabindex="-1">
     <div class="panel-head">
       <h2 id="proofDrawerTitle">Company portfolio</h2>
@@ -1778,15 +1768,6 @@
         </div>
       </div>
     </details>
-    <div class="social-block">
-      <h3>Official social</h3>
-      <div class="social-links">
-        <a class="btn" href="https://www.youtube.com/@PLANTMANTV" target="_blank" rel="noopener noreferrer" aria-label="Plantman on YouTube">YouTube</a>
-        <a class="btn" href="https://www.instagram.com/plantmanscapes/" target="_blank" rel="noopener noreferrer" aria-label="Plantman Scapes on Instagram">Plantman Scapes</a>
-        <a class="btn" href="https://www.instagram.com/plantman_universe_/" target="_blank" rel="noopener noreferrer" aria-label="Plantman Universe on Instagram">Plantman Universe</a>
-        <a class="btn" href="https://www.facebook.com/PLANTMANZM" target="_blank" rel="noopener noreferrer" aria-label="Plantman on Facebook">Facebook</a>
-      </div>
-    </div>
   </div>
 
   <div class="panel" id="waPreview" role="dialog" aria-modal="true" aria-labelledby="waPreviewTitle" tabindex="-1">
