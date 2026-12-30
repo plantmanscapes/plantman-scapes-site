@@ -230,6 +230,44 @@
     .ussd-steps li { margin-bottom: 0.4rem; }
     .community-note { margin: 0 0 1rem; }
     .copy-status { min-height: 1.2em; margin: 0.45rem 0 0; font-size: 0.86rem; font-weight: 700; }
+    .wizard-progress { margin: 0 0 1rem; }
+    .wizard-progress p { margin: 0 0 0.45rem; font-weight: 700; }
+    .wizard-track { height: 10px; border-radius: 999px; background: var(--bg-sand); overflow: hidden; }
+    .wizard-fill { height: 100%; width: 25%; background: var(--lime); border-radius: 999px; }
+    .wizard-step h3 { margin-bottom: 0.4rem; }
+    .wizard-hint { margin: 0 0 0.9rem; }
+    .wizard-services { display: grid; gap: 0.65rem; margin: 0 0 0.4rem; }
+    .wizard-service {
+      display: flex; align-items: flex-start; gap: 0.75rem; margin: 0; min-height: 56px;
+      padding: 0.85rem 0.95rem; border: 1.5px solid var(--ink); border-radius: 16px;
+      background: var(--white); cursor: pointer;
+    }
+    .wizard-service:has(input:checked), .wizard-service.is-selected { background: var(--bg-sage); }
+    .wizard-service:focus-within { outline: 3px solid var(--ink); outline-offset: 2px; }
+    .wizard-service input { margin-top: 0.3rem; width: 1.15rem; height: 1.15rem; flex: 0 0 auto; accent-color: var(--ink); }
+    .wizard-service strong { display: block; }
+    .wizard-service span span { display: block; font-size: 0.9rem; font-weight: 500; }
+    .wizard-form { display: grid; gap: 0.85rem; margin: 0.2rem 0 0.4rem; }
+    .wizard-form label, .wizard-form legend { display: block; font-size: 0.86rem; font-weight: 700; margin-bottom: 0.35rem; }
+    .wizard-form input[type="text"], .wizard-form input[type="tel"], .wizard-form input[type="email"], .wizard-form select {
+      width: 100%; min-height: 48px; border-radius: 999px; border: 1.5px solid var(--ink);
+      background: var(--white); color: var(--ink); font: inherit; padding: 0.7rem 1rem;
+    }
+    .wizard-form fieldset { border: 0; margin: 0; padding: 0; }
+    .wizard-pay { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+    .wizard-pay label {
+      display: inline-flex; align-items: center; gap: 0.4rem; margin: 0; min-height: 48px;
+      padding: 0.5rem 0.95rem; border: 1.5px solid var(--ink); border-radius: 999px; background: var(--white); cursor: pointer;
+    }
+    .wizard-error { color: #8a1c1c; font-weight: 700; margin: 0.35rem 0 0; }
+    .wizard-summary { display: grid; gap: 0.55rem; margin: 0.4rem 0 1rem; }
+    .wizard-summary div { background: var(--white); border: 1px solid var(--line); border-radius: 16px; padding: 0.75rem 0.9rem; }
+    .wizard-summary dt { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+    .wizard-summary dd { margin: 0.15rem 0 0; }
+    .wizard-nav { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-top: 1rem; }
+    .wizard-nav .btn { flex: 1 1 8rem; min-height: 48px; }
+    .wizard-actions { display: flex; flex-wrap: wrap; gap: 0.55rem; margin: 0.4rem 0; }
+    .wizard-actions .btn { min-height: 48px; }
     .chat-log { display: flex; flex-direction: column; gap: 0.65rem; margin: 0.8rem 0; max-height: 46vh; overflow: auto; }
     .bubble { max-width: 92%; padding: 0.75rem 0.9rem; border-radius: 16px; }
     .bubble.bot { background: var(--white); border: 1px solid var(--line); align-self: flex-start; }
@@ -320,7 +358,7 @@
           <h1 id="heroTitle">Your Number One Landscaping and Biophilic Design Experts</h1>
           <p class="hero-lead">Plantman Scapes leads with landscaping and biophilic design for homes, workplaces, and outdoor spaces in Lusaka. Hardscapes, softscapes, and living interiors come first, with more services available when you need them.</p>
           <div class="hero-cta">
-            <button type="button" class="btn btn-primary" data-open="contactModal">Start an enquiry</button>
+            <button type="button" class="btn btn-primary" data-open="enquiryWizard" aria-haspopup="dialog" aria-controls="enquiryWizard">Start an enquiry</button>
             <button type="button" class="btn" data-open="drawerLandscaping">See landscaping</button>
           </div>
         </div>
@@ -1459,6 +1497,140 @@
     </form>
   </aside>
 
+  <div class="panel" id="enquiryWizard" role="dialog" aria-modal="true" aria-labelledby="wizardTitle" tabindex="-1">
+    <div class="panel-head">
+      <h2 id="wizardTitle">Start an enquiry</h2>
+      <button type="button" class="btn close-btn" data-close>Close</button>
+    </div>
+    <div class="wizard-progress">
+      <p id="wizardStepLabel">Step 1 of 4: Service</p>
+      <div class="wizard-track" role="progressbar" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1" aria-labelledby="wizardStepLabel">
+        <div class="wizard-fill" id="wizardProgressFill"></div>
+      </div>
+    </div>
+    <p class="wizard-error" id="wizardError" role="alert" hidden></p>
+
+    <div class="wizard-step" id="wizardStep1">
+      <h3 id="wizardStep1Title" tabindex="-1">Which service do you need?</h3>
+      <p class="wizard-hint">Choose one option. You can change it later with Back.</p>
+      <div class="wizard-services" role="radiogroup" aria-labelledby="wizardStep1Title">
+        <label class="wizard-service">
+          <input type="radio" name="wizardService" value="landscapes" />
+          <span><strong>Plantman Landscapes and Grounds Management</strong><span>Gardens, hardscapes, softscapes, and Premium YardCare.</span></span>
+        </label>
+        <label class="wizard-service">
+          <input type="radio" name="wizardService" value="biophilic" />
+          <span><strong>Plantman Biophilic Design</strong><span>Indoor planting, living walls, and workplace greenery.</span></span>
+        </label>
+        <label class="wizard-service">
+          <input type="radio" name="wizardService" value="events" />
+          <span><strong>Plantman Events and Botanical Experiences</strong><span>Botanical styling for weddings, corporate events, and special occasions.</span></span>
+        </label>
+        <label class="wizard-service">
+          <input type="radio" name="wizardService" value="decor" />
+          <span><strong>Plantman Decor and Botanical Products</strong><span>Indoor plants, planters, arrangements, and living gifts.</span></span>
+        </label>
+        <label class="wizard-service">
+          <input type="radio" name="wizardService" value="hire" />
+          <span><strong>Plants for Hire</strong><span>Hire-ready palms, statement trees, and feature plants.</span></span>
+        </label>
+        <label class="wizard-service">
+          <input type="radio" name="wizardService" value="greenhouse" />
+          <span><strong>Greenhouse plant purchase</strong><span>Nursery plants from the current greenhouse catalogue.</span></span>
+        </label>
+        <label class="wizard-service">
+          <input type="radio" name="wizardService" value="other" />
+          <span><strong>Other services</strong><span>Painting, murals, yard design, site analysis and blueprints, and flower bouquets.</span></span>
+        </label>
+      </div>
+    </div>
+
+    <div class="wizard-step" id="wizardStep2" hidden>
+      <h3 id="wizardStep2Title" tabindex="-1">Project and site details</h3>
+      <p class="wizard-hint">A few short details help us understand the work in Lusaka. Leave anything unknown as it is.</p>
+      <form class="wizard-form" id="wizardDetailsForm">
+        <div id="wizardOtherWrap" hidden>
+          <label for="wizardOtherService">Which other service?</label>
+          <select id="wizardOtherService" name="otherService">
+            <option value="">Choose a service</option>
+            <option value="Aesthetic painting">Aesthetic painting</option>
+            <option value="House and office painting">House and office painting</option>
+            <option value="Mural designs">Mural designs</option>
+            <option value="Yard design">Yard design</option>
+            <option value="Site analysis and blueprints">Site analysis and blueprints</option>
+            <option value="Flower bouquets">Flower bouquets</option>
+          </select>
+        </div>
+        <div>
+          <label for="wizardLocation">Area or location</label>
+          <input id="wizardLocation" name="location" type="text" autocomplete="address-level2" placeholder="Lusaka neighbourhood, venue, or site" />
+        </div>
+        <div>
+          <label for="wizardProperty">Property type</label>
+          <select id="wizardProperty" name="property">
+            <option value="">Choose if you know</option>
+            <option value="Home">Home</option>
+            <option value="Office or workplace">Office or workplace</option>
+            <option value="Hotel or restaurant">Hotel or restaurant</option>
+            <option value="Event venue">Event venue</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="wizardSize">Rough size or quantity</label>
+          <input id="wizardSize" name="size" type="text" placeholder="Yard size, plant count, or guest numbers" />
+        </div>
+        <div>
+          <label for="wizardTiming">Preferred timing</label>
+          <input id="wizardTiming" name="timing" type="text" placeholder="This month, a date, or flexible" />
+        </div>
+        <fieldset>
+          <legend>Payment preference</legend>
+          <div class="wizard-pay">
+            <label><input type="radio" name="wizardPay" value="Mobile Money" /> Mobile Money</label>
+            <label><input type="radio" name="wizardPay" value="Cash" /> Cash</label>
+          </div>
+        </fieldset>
+      </form>
+    </div>
+
+    <div class="wizard-step" id="wizardStep3" hidden>
+      <h3 id="wizardStep3Title" tabindex="-1">Contact details</h3>
+      <p class="wizard-hint">Name and phone are required so the team can follow up. Email is optional.</p>
+      <form class="wizard-form" id="wizardContactForm">
+        <div>
+          <label for="wizardName">Name</label>
+          <input id="wizardName" name="name" type="text" autocomplete="name" required />
+        </div>
+        <div>
+          <label for="wizardPhone">Phone</label>
+          <input id="wizardPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="0977 000 000" />
+        </div>
+        <div>
+          <label for="wizardEmail">Email (optional)</label>
+          <input id="wizardEmail" name="email" type="email" autocomplete="email" />
+        </div>
+      </form>
+    </div>
+
+    <div class="wizard-step" id="wizardStep4" hidden>
+      <h3 id="wizardStep4Title" tabindex="-1">Review your enquiry</h3>
+      <p class="community-note">Copy the enquiry if you want, then open the Plantman WhatsApp Community. Join the <strong>General</strong> group and paste your enquiry there. Visitors cannot join other groups directly. Once there is business to discuss, the team either moves to a private chat or approves and adds you to the relevant topic group.</p>
+      <dl class="wizard-summary" id="wizardSummary"></dl>
+      <div class="wa-preview" id="wizardNotePreview"></div>
+      <div class="wizard-actions">
+        <button type="button" class="btn" id="wizardCopyNote" data-copy-label="Copy enquiry">Copy enquiry</button>
+        <a class="btn btn-primary" id="wizardCommunityLink" href="https://chat.whatsapp.com/KlzG7qubkBb25fTcP6VQLL" target="_blank" rel="noopener">Open WhatsApp Community</a>
+      </div>
+      <p class="copy-status" id="wizardCopyStatus" aria-live="polite"></p>
+    </div>
+
+    <div class="wizard-nav">
+      <button type="button" class="btn" id="wizardBackBtn">Back</button>
+      <button type="button" class="btn btn-primary" id="wizardNextBtn">Continue</button>
+    </div>
+  </div>
+
   <div class="panel" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="contactTitle" tabindex="-1">
     <div class="panel-head">
       <h2 id="contactTitle">Contact Plantman Scapes</h2>
@@ -1525,6 +1697,7 @@
       let opener = null;
       let stockFilter = "all";
       let pendingService = "a general enquiry";
+      let wizardLaunching = false;
 
       const answers = [
         { keys: ["service", "offer", "do you do", "what do", "what is plantman"], text: "Plantman Scapes is a Lusaka nature-design company. We lead with landscaping and landscape management, and biophilic design. More services are Premium YardCare, events and botanical experiences, decor and botanical products, Plants for Hire, Greenhouse Stock, aesthetic painting, house and office painting, mural designs, and flower bouquets." },
@@ -1598,6 +1771,7 @@
         if (!panel) return;
         if (id === "drawerStock" || id === "drawerHire") hydratePlantPhotos(panel);
         if (id === "drawerHire") resetHireIntake();
+        if (id === "enquiryWizard" && !wizardLaunching) resetWizard();
         hydrateDrawerPhotos(panel);
         const keepOpener = activeId ? opener : (trigger || document.activeElement);
         if (activeId && activeId !== id) {
@@ -1802,8 +1976,261 @@
         });
       }
 
+      const WIZARD_SERVICES = {
+        landscapes: "Plantman Landscapes and Grounds Management",
+        biophilic: "Plantman Biophilic Design",
+        events: "Plantman Events and Botanical Experiences",
+        decor: "Plantman Decor and Botanical Products",
+        hire: "Plants for Hire",
+        greenhouse: "Greenhouse plant purchase",
+        other: "Other services"
+      };
+      const WIZARD_STEPS = [
+        "",
+        "Step 1 of 4: Service",
+        "Step 2 of 4: Project and site details",
+        "Step 3 of 4: Contact details",
+        "Step 4 of 4: Review"
+      ];
+      let wizardStep = 1;
+      let wizardNote = "";
+      let wizardDetail = "";
+
+      function wizardValue(id) {
+        const el = document.getElementById(id);
+        return el ? el.value.trim() : "";
+      }
+
+      function selectedWizardService() {
+        const checked = document.querySelector('input[name="wizardService"]:checked');
+        return checked ? checked.value : "";
+      }
+
+      function selectedWizardPay() {
+        const checked = document.querySelector('input[name="wizardPay"]:checked');
+        return checked ? checked.value : "";
+      }
+
+      function setWizardError(message) {
+        const box = document.getElementById("wizardError");
+        if (!box) return;
+        box.hidden = !message;
+        box.textContent = message || "";
+      }
+
+      function mapEnquireToWizard(service) {
+        const value = service || "";
+        if (value === "Landscaping" || value === "Premium YardCare") {
+          return { service: "landscapes", detail: value === "Premium YardCare" ? "Premium YardCare" : "Landscaping" };
+        }
+        if (value === "Biophilic Design") return { service: "biophilic", detail: "" };
+        if (value === "Events and Botanical Experiences") return { service: "events", detail: "" };
+        if (value === "Decor and Botanical Products") return { service: "decor", detail: "" };
+        if (value === "Plants for Hire") return { service: "hire", detail: "" };
+        if (value === "Greenhouse Stock") return { service: "greenhouse", detail: "" };
+        if (["Aesthetic painting", "House and office painting", "Mural designs", "Flower bouquets", "Yard design", "Site analysis and blueprints"].indexOf(value) !== -1) {
+          return { service: "other", detail: value };
+        }
+        return { service: "", detail: "" };
+      }
+
+      function resetWizard() {
+        wizardStep = 1;
+        wizardNote = "";
+        wizardDetail = "";
+        document.querySelectorAll('input[name="wizardService"]').forEach((input) => { input.checked = false; });
+        const details = document.getElementById("wizardDetailsForm");
+        const contact = document.getElementById("wizardContactForm");
+        if (details) details.reset();
+        if (contact) contact.reset();
+        const preview = document.getElementById("wizardNotePreview");
+        const summary = document.getElementById("wizardSummary");
+        const status = document.getElementById("wizardCopyStatus");
+        if (preview) preview.textContent = "";
+        if (summary) summary.innerHTML = "";
+        if (status) status.textContent = "";
+        setWizardError("");
+        updateWizardUI();
+      }
+
+      function applyWizardService(serviceKey, detail) {
+        document.querySelectorAll('input[name="wizardService"]').forEach((input) => {
+          input.checked = input.value === serviceKey;
+        });
+        wizardDetail = serviceKey === "landscapes" ? (detail || "") : "";
+        const other = document.getElementById("wizardOtherService");
+        if (other) other.value = serviceKey === "other" ? (detail || "") : "";
+        const wrap = document.getElementById("wizardOtherWrap");
+        if (wrap) wrap.hidden = serviceKey !== "other";
+      }
+
+      function openWizardForService(service, trigger) {
+        const mapped = mapEnquireToWizard(service);
+        wizardLaunching = true;
+        resetWizard();
+        if (mapped.service) applyWizardService(mapped.service, mapped.detail);
+        openOverlay("enquiryWizard", trigger);
+        wizardLaunching = false;
+      }
+
+      function wizardSummaryRows() {
+        const serviceKey = selectedWizardService();
+        const other = wizardValue("wizardOtherService");
+        const rows = [
+          ["Service", WIZARD_SERVICES[serviceKey] || "Not selected"],
+          ["Area or location", wizardValue("wizardLocation") || "Not provided"],
+          ["Property type", wizardValue("wizardProperty") || "Not provided"],
+          ["Rough size or quantity", wizardValue("wizardSize") || "Not provided"],
+          ["Preferred timing", wizardValue("wizardTiming") || "Not provided"],
+          ["Payment preference", selectedWizardPay() || "Not provided"],
+          ["Name", wizardValue("wizardName") || "Not provided"],
+          ["Phone", wizardValue("wizardPhone") || "Not provided"],
+          ["Email", wizardValue("wizardEmail") || "Not provided"]
+        ];
+        if (serviceKey === "other") rows.splice(1, 0, ["Other service", other || "Not provided"]);
+        if (serviceKey === "landscapes" && wizardDetail) rows.splice(1, 0, ["Request", wizardDetail]);
+        return rows;
+      }
+
+      function buildWizardNote() {
+        return wizardSummaryRows().map((row) => row[0] + ": " + row[1]).join("\n");
+      }
+
+      function renderWizardSummary() {
+        const summary = document.getElementById("wizardSummary");
+        const preview = document.getElementById("wizardNotePreview");
+        const link = document.getElementById("wizardCommunityLink");
+        wizardNote = "Hello Plantman Scapes, I would like to make this enquiry.\n" + buildWizardNote();
+        if (summary) {
+          summary.innerHTML = "";
+          wizardSummaryRows().forEach((row) => {
+            const wrap = document.createElement("div");
+            const dt = document.createElement("dt");
+            const dd = document.createElement("dd");
+            dt.textContent = row[0];
+            dd.textContent = row[1];
+            wrap.appendChild(dt);
+            wrap.appendChild(dd);
+            summary.appendChild(wrap);
+          });
+        }
+        if (preview) preview.textContent = wizardNote;
+        if (link) link.href = COMMUNITY_URL;
+      }
+
+      function updateWizardUI() {
+        for (let i = 1; i <= 4; i++) {
+          const step = document.getElementById("wizardStep" + i);
+          if (step) step.hidden = i !== wizardStep;
+        }
+        const label = document.getElementById("wizardStepLabel");
+        const fill = document.getElementById("wizardProgressFill");
+        const bar = document.querySelector("#enquiryWizard .wizard-track");
+        const back = document.getElementById("wizardBackBtn");
+        const next = document.getElementById("wizardNextBtn");
+        const wrap = document.getElementById("wizardOtherWrap");
+        if (label) label.textContent = WIZARD_STEPS[wizardStep];
+        if (fill) fill.style.width = (wizardStep * 25) + "%";
+        if (bar) bar.setAttribute("aria-valuenow", String(wizardStep));
+        if (back) back.disabled = wizardStep === 1;
+        if (next) {
+          next.hidden = wizardStep === 4;
+          next.textContent = wizardStep === 3 ? "Review" : "Continue";
+        }
+        if (wrap) wrap.hidden = selectedWizardService() !== "other";
+        if (wizardStep === 4) renderWizardSummary();
+        const heading = document.getElementById("wizardStep" + wizardStep + "Title");
+        if (heading && document.getElementById("enquiryWizard").classList.contains("is-open")) heading.focus();
+      }
+
+      function validateWizardStep() {
+        if (wizardStep === 1) {
+          if (!selectedWizardService()) {
+            setWizardError("Please choose a service to continue.");
+            return false;
+          }
+        }
+        if (wizardStep === 2) {
+          if (!wizardValue("wizardLocation")) {
+            setWizardError("Please enter an area or location in Lusaka or elsewhere.");
+            const field = document.getElementById("wizardLocation");
+            if (field) field.focus();
+            return false;
+          }
+          if (selectedWizardService() === "other" && !wizardValue("wizardOtherService")) {
+            setWizardError("Please choose which other service you need.");
+            const field = document.getElementById("wizardOtherService");
+            if (field) field.focus();
+            return false;
+          }
+        }
+        if (wizardStep === 3) {
+          const name = wizardValue("wizardName");
+          const phone = wizardValue("wizardPhone");
+          const email = wizardValue("wizardEmail");
+          const digits = phone.replace(/\D/g, "");
+          if (!name) {
+            setWizardError("Please enter your name.");
+            const field = document.getElementById("wizardName");
+            if (field) field.focus();
+            return false;
+          }
+          if (!phone || digits.length < 9) {
+            setWizardError("Please enter a phone number with at least 9 digits.");
+            const field = document.getElementById("wizardPhone");
+            if (field) field.focus();
+            return false;
+          }
+          if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            setWizardError("Please enter a valid email address, or leave email blank.");
+            const field = document.getElementById("wizardEmail");
+            if (field) field.focus();
+            return false;
+          }
+        }
+        setWizardError("");
+        return true;
+      }
+
+      document.querySelectorAll('input[name="wizardService"]').forEach((input) => {
+        input.addEventListener("change", () => {
+          const wrap = document.getElementById("wizardOtherWrap");
+          if (wrap) wrap.hidden = input.value !== "other" || !input.checked;
+          if (input.value !== "landscapes") wizardDetail = "";
+          setWizardError("");
+        });
+      });
+      const wizardBackBtn = document.getElementById("wizardBackBtn");
+      const wizardNextBtn = document.getElementById("wizardNextBtn");
+      if (wizardBackBtn) {
+        wizardBackBtn.addEventListener("click", () => {
+          if (wizardStep > 1) {
+            wizardStep -= 1;
+            setWizardError("");
+            updateWizardUI();
+          }
+        });
+      }
+      if (wizardNextBtn) {
+        wizardNextBtn.addEventListener("click", () => {
+          if (!validateWizardStep()) return;
+          if (wizardStep < 4) {
+            wizardStep += 1;
+            updateWizardUI();
+          }
+        });
+      }
+      const wizardCopyNote = document.getElementById("wizardCopyNote");
+      if (wizardCopyNote) {
+        wizardCopyNote.addEventListener("click", () => {
+          copyText(wizardNote || buildWizardNote()).then((ok) => {
+            if (ok) flashCopied(wizardCopyNote, document.getElementById("wizardCopyStatus"));
+          });
+        });
+      }
+
       document.querySelectorAll("[data-enquire]").forEach((btn) => {
-        btn.addEventListener("click", () => showWhatsAppPreview(btn.getAttribute("data-enquire")));
+        btn.addEventListener("click", () => openWizardForService(btn.getAttribute("data-enquire"), btn));
       });
       const waCopyNote = document.getElementById("waCopyNote");
       if (waCopyNote) {
