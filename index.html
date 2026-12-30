@@ -242,7 +242,7 @@
       padding: 0.85rem 0.95rem; border: 1.5px solid var(--ink); border-radius: 16px;
       background: var(--white); cursor: pointer;
     }
-    .wizard-service:has(input:checked), .wizard-service.is-selected { background: var(--bg-sage); }
+    .wizard-service:has(input:checked), .wizard-service.is-selected { background: var(--bg-sage); box-shadow: inset 0 0 0 1.5px var(--ink); }
     .wizard-service:focus-within { outline: 3px solid var(--ink); outline-offset: 2px; }
     .wizard-service input { margin-top: 0.3rem; width: 1.15rem; height: 1.15rem; flex: 0 0 auto; accent-color: var(--ink); }
     .wizard-service strong { display: block; }
@@ -1512,35 +1512,35 @@
     <p class="wizard-error" id="wizardError" role="alert" hidden></p>
 
     <div class="wizard-step" id="wizardStep1">
-      <h3 id="wizardStep1Title" tabindex="-1">Which service do you need?</h3>
-      <p class="wizard-hint">Choose one option. You can change it later with Back.</p>
-      <div class="wizard-services" role="radiogroup" aria-labelledby="wizardStep1Title">
+      <h3 id="wizardStep1Title" tabindex="-1">Which services do you need?</h3>
+      <p class="wizard-hint">Select one or more services. You can add or remove them later with Back.</p>
+      <div class="wizard-services" role="group" aria-labelledby="wizardStep1Title">
         <label class="wizard-service">
-          <input type="radio" name="wizardService" value="landscapes" />
+          <input type="checkbox" name="wizardService" value="landscapes" />
           <span><strong>Plantman Landscapes and Grounds Management</strong><span>Gardens, hardscapes, softscapes, and Premium YardCare.</span></span>
         </label>
         <label class="wizard-service">
-          <input type="radio" name="wizardService" value="biophilic" />
+          <input type="checkbox" name="wizardService" value="biophilic" />
           <span><strong>Plantman Biophilic Design</strong><span>Indoor planting, living walls, and workplace greenery.</span></span>
         </label>
         <label class="wizard-service">
-          <input type="radio" name="wizardService" value="events" />
+          <input type="checkbox" name="wizardService" value="events" />
           <span><strong>Plantman Events and Botanical Experiences</strong><span>Botanical styling for weddings, corporate events, and special occasions.</span></span>
         </label>
         <label class="wizard-service">
-          <input type="radio" name="wizardService" value="decor" />
+          <input type="checkbox" name="wizardService" value="decor" />
           <span><strong>Plantman Decor and Botanical Products</strong><span>Indoor plants, planters, arrangements, and living gifts.</span></span>
         </label>
         <label class="wizard-service">
-          <input type="radio" name="wizardService" value="hire" />
+          <input type="checkbox" name="wizardService" value="hire" />
           <span><strong>Plants for Hire</strong><span>Hire-ready palms, statement trees, and feature plants.</span></span>
         </label>
         <label class="wizard-service">
-          <input type="radio" name="wizardService" value="greenhouse" />
+          <input type="checkbox" name="wizardService" value="greenhouse" />
           <span><strong>Greenhouse plant purchase</strong><span>Nursery plants from the current greenhouse catalogue.</span></span>
         </label>
         <label class="wizard-service">
-          <input type="radio" name="wizardService" value="other" />
+          <input type="checkbox" name="wizardService" value="other" />
           <span><strong>Other services</strong><span>Painting, murals, yard design, site analysis and blueprints, and flower bouquets.</span></span>
         </label>
       </div>
@@ -1653,7 +1653,7 @@
         </div>
         <div class="contact-line">
           <div class="contact-links">
-            <a class="btn" href="mailto:Georgembofwana3@gmail.com">Georgembofwana3@gmail.com</a>
+            <a class="btn" href="mailto:georgembofwana3@gmail.com">georgembofwana3@gmail.com</a>
           </div>
         </div>
       </div>
@@ -1704,11 +1704,11 @@
         { keys: ["service", "offer", "do you do", "what do", "what is plantman"], text: "Plantman Scapes is a Lusaka nature-design company. We lead with landscaping and landscape management, and biophilic design. More services are Premium YardCare, events and botanical experiences, decor and botanical products, Plants for Hire, Greenhouse Stock, aesthetic painting, house and office painting, mural designs, and flower bouquets." },
         { keys: ["locat", "where", "kasama", "lusaka", "zambia"], text: "We operate in New Kasama, Lusaka (Zambia). Service availability is confirmed during inquiry." },
         { keys: ["yardcare", "yard care", "mow", "maintenance"], text: "YardCare is offered as Essential, Premium, and Signature. Scope, schedule, and pricing are determined after a site assessment." },
-        { keys: ["quote", "price", "cost", "how do i"], text: "Open Contact, join the Plantman WhatsApp Community, and post your enquiry in the General group. You can also email andresakala2000@gmail.com or Georgembofwana3@gmail.com. We arrange a site assessment before quoting." },
+        { keys: ["quote", "price", "cost", "how do i"], text: "Open Contact, join the Plantman WhatsApp Community, and post your enquiry in the General group. You can also email andresakala2000@gmail.com or georgembofwana3@gmail.com. We arrange a site assessment before quoting." },
         { keys: ["greenhouse", "nursery", "catalogue", "stock", "plant price"], text: "Yes. Open Greenhouse Stock for the current catalogue and listed prices. Confirm availability when you enquire. Princess Bougainvillea is price on enquiry." },
         { keys: ["hire", "rent"], text: "Yes. Plants for Hire covers hire-ready palms, statement trees, and feature plants. Hire quote on enquiry." },
         { keys: ["portfolio", "work", "photo", "project", "see your work"], text: "Open the portfolio drawer to see completed hardscaping, paving, lawn transformations, and site works across Lusaka and Zambia, including projects in Hillcrest, Ndola." },
-        { keys: ["whatsapp", "contact", "phone", "email"], text: "Open Contact and use the WhatsApp Community link. Join the General group to make your enquiry. Visitors cannot join other groups directly. Once there is business to discuss, the team either moves to a private chat or approves and adds you to the relevant topic group. Email lines are andresakala2000@gmail.com and Georgembofwana3@gmail.com." },
+        { keys: ["whatsapp", "contact", "phone", "email"], text: "Open Contact and use the WhatsApp Community link. Join the General group to make your enquiry. Visitors cannot join other groups directly. Once there is business to discuss, the team either moves to a private chat or approves and adds you to the relevant topic group. Email lines are andresakala2000@gmail.com and georgembofwana3@gmail.com." },
         { keys: ["landscap", "hardscape", "softscape", "blueprint", "yard design"], text: "Landscaping covers hardscapes and softscapes. The steps shown are site analysis, aesthetic yard design, and design blueprints, followed by installation." },
         { keys: ["biophil", "indoor", "living wall", "office plant"], text: "Biophilic Design covers indoor plant design, living walls, green partitions, interior gardens, reception greenery, workplace greenery, and biophilic site assessments." },
         { keys: ["paint", "mural", "bouquet", "flower"], text: "Plantman Scapes offers aesthetic painting, house and office painting, mural designs, and flower bouquets from New Kasama, Lusaka. Scope and quotes are confirmed after a brief or site review." },
@@ -2002,9 +2002,26 @@
         return el ? el.value.trim() : "";
       }
 
-      function selectedWizardService() {
-        const checked = document.querySelector('input[name="wizardService"]:checked');
-        return checked ? checked.value : "";
+      function selectedWizardServices() {
+        return Array.from(document.querySelectorAll('input[name="wizardService"]:checked')).map((input) => input.value);
+      }
+
+      function wizardHasService(key) {
+        return selectedWizardServices().indexOf(key) !== -1;
+      }
+
+      function wizardServicesLabel() {
+        const keys = selectedWizardServices();
+        if (!keys.length) return "Not selected";
+        return keys.map((key) => {
+          let label = WIZARD_SERVICES[key] || key;
+          if (key === "landscapes" && wizardDetail) label += " (" + wizardDetail + ")";
+          if (key === "other") {
+            const other = wizardValue("wizardOtherService");
+            if (other) label = "Other services (" + other + ")";
+          }
+          return label;
+        }).join(", ");
       }
 
       function selectedWizardPay() {
@@ -2056,7 +2073,7 @@
 
       function applyWizardService(serviceKey, detail) {
         document.querySelectorAll('input[name="wizardService"]').forEach((input) => {
-          input.checked = input.value === serviceKey;
+          if (input.value === serviceKey) input.checked = true;
         });
         wizardDetail = serviceKey === "landscapes" ? (detail || "") : "";
         const other = document.getElementById("wizardOtherService");
@@ -2075,10 +2092,9 @@
       }
 
       function wizardSummaryRows() {
-        const serviceKey = selectedWizardService();
         const other = wizardValue("wizardOtherService");
         const rows = [
-          ["Service", WIZARD_SERVICES[serviceKey] || "Not selected"],
+          ["Services", wizardServicesLabel()],
           ["Area or location", wizardValue("wizardLocation") || "Not provided"],
           ["Property type", wizardValue("wizardProperty") || "Not provided"],
           ["Rough size or quantity", wizardValue("wizardSize") || "Not provided"],
@@ -2088,8 +2104,8 @@
           ["Phone", wizardValue("wizardPhone") || "Not provided"],
           ["Email", wizardValue("wizardEmail") || "Not provided"]
         ];
-        if (serviceKey === "other") rows.splice(1, 0, ["Other service", other || "Not provided"]);
-        if (serviceKey === "landscapes" && wizardDetail) rows.splice(1, 0, ["Request", wizardDetail]);
+        if (wizardHasService("other")) rows.splice(1, 0, ["Other service", other || "Not provided"]);
+        if (wizardHasService("landscapes") && wizardDetail) rows.splice(1, 0, ["Request", wizardDetail]);
         return rows;
       }
 
@@ -2138,7 +2154,7 @@
           next.hidden = wizardStep === 4;
           next.textContent = wizardStep === 3 ? "Review" : "Continue";
         }
-        if (wrap) wrap.hidden = selectedWizardService() !== "other";
+        if (wrap) wrap.hidden = !wizardHasService("other");
         if (wizardStep === 4) renderWizardSummary();
         const heading = document.getElementById("wizardStep" + wizardStep + "Title");
         if (heading && document.getElementById("enquiryWizard").classList.contains("is-open")) heading.focus();
@@ -2146,8 +2162,8 @@
 
       function validateWizardStep() {
         if (wizardStep === 1) {
-          if (!selectedWizardService()) {
-            setWizardError("Please choose a service to continue.");
+          if (!selectedWizardServices().length) {
+            setWizardError("Please select at least one service to continue.");
             return false;
           }
         }
@@ -2158,7 +2174,7 @@
             if (field) field.focus();
             return false;
           }
-          if (selectedWizardService() === "other" && !wizardValue("wizardOtherService")) {
+          if (wizardHasService("other") && !wizardValue("wizardOtherService")) {
             setWizardError("Please choose which other service you need.");
             const field = document.getElementById("wizardOtherService");
             if (field) field.focus();
@@ -2196,8 +2212,8 @@
       document.querySelectorAll('input[name="wizardService"]').forEach((input) => {
         input.addEventListener("change", () => {
           const wrap = document.getElementById("wizardOtherWrap");
-          if (wrap) wrap.hidden = input.value !== "other" || !input.checked;
-          if (input.value !== "landscapes") wizardDetail = "";
+          if (wrap) wrap.hidden = !wizardHasService("other");
+          if (!wizardHasService("landscapes")) wizardDetail = "";
           setWizardError("");
         });
       });
