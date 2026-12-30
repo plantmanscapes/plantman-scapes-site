@@ -141,6 +141,15 @@
     .site-footer h2, .site-footer a, .site-footer p { color: var(--bg-cream); }
     .footer-logo { width: 120px; height: auto; display: block; margin-bottom: 0.85rem; }
     .footer-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 1.5rem; }
+    .social-block { margin-top: 1rem; }
+    .social-block h3 { font-size: 1.02rem; margin-bottom: 0.55rem; }
+    .social-links { display: flex; flex-wrap: wrap; gap: 0.55rem; margin: 0.35rem 0 0; }
+    .social-links .btn { min-height: 44px; }
+    .site-footer .social-block h3 { color: var(--bg-cream); }
+    .site-footer .social-links .btn {
+      border-color: var(--lime); color: var(--ink); background: var(--lime);
+    }
+    .site-footer .social-links .btn:focus-visible { outline-color: var(--lime); }
     .overlay-backdrop {
       position: fixed; inset: 0; background: rgba(0, 71, 60, 0.46); z-index: 90; opacity: 0; pointer-events: none;
     }
@@ -516,6 +525,14 @@
         <h2>Contact</h2>
         <p>We operate in New Kasama, Lusaka (Zambia).</p>
         <p><button type="button" class="btn btn-primary" data-open="contactModal">Open contact options</button></p>
+        <div class="social-block">
+          <h3>Official social</h3>
+          <div class="social-links">
+            <a class="btn" href="https://www.youtube.com/@PLANTMANTV" target="_blank" rel="noopener noreferrer" aria-label="Plantman on YouTube">YouTube</a>
+            <a class="btn" href="https://www.instagram.com/plantmanscapes/" target="_blank" rel="noopener noreferrer" aria-label="Plantman Scapes on Instagram">Plantman Scapes</a>
+            <a class="btn" href="https://www.instagram.com/plantman_universe_/" target="_blank" rel="noopener noreferrer" aria-label="Plantman Universe on Instagram">Plantman Universe</a>
+          </div>
+        </div>
       </div>
     </div>
   </footer>
@@ -576,6 +593,21 @@
         <noscript><img src="./portfolio/pages/page-19.jpg" alt="Real Plantman Scapes project photos marked Location Hillcrest Ndola Zambia" width="960" height="540" /></noscript>
         <figcaption>Real project photos: Location Hillcrest Ndola Zambia.</figcaption>
       </figure>
+      <figure class="placeholder-card">
+        <img data-src="./services/real/landscaping-stepping-stones.jpg" alt="Custom broomed concrete flat stepping stones walkway" width="960" height="540" loading="lazy" />
+        <noscript><img src="./services/real/landscaping-stepping-stones.jpg" alt="Custom broomed concrete flat stepping stones walkway" width="960" height="540" /></noscript>
+        <figcaption>Custom broomed concrete flat stepping stones walkway</figcaption>
+      </figure>
+      <figure class="placeholder-card">
+        <img data-src="./services/real/landscaping-paver-installation.jpg" alt="Hexagonal paver installation on site" width="960" height="540" loading="lazy" />
+        <noscript><img src="./services/real/landscaping-paver-installation.jpg" alt="Hexagonal paver installation on site" width="960" height="540" /></noscript>
+        <figcaption>Hexagonal paver installation on site</figcaption>
+      </figure>
+      <figure class="placeholder-card">
+        <img data-src="./services/real/landscaping-courtyard-planting.jpg" alt="Courtyard hardscaping and young palm tree planting" width="960" height="540" loading="lazy" />
+        <noscript><img src="./services/real/landscaping-courtyard-planting.jpg" alt="Courtyard hardscaping and young palm tree planting" width="960" height="540" /></noscript>
+        <figcaption>Courtyard hardscaping and young palm tree planting</figcaption>
+      </figure>
     </div>
     <p><button type="button" class="btn btn-primary" data-enquire="Landscaping">Enquire about landscaping</button></p>
   </aside>
@@ -630,14 +662,14 @@
     <div class="note">Major installations, such as large living walls, are custom projects and require a site survey.</div>
     <div class="placeholder-grid">
       <figure class="placeholder-card">
-        <img data-src="./services/photos/biophilic-1.jpg" alt="Green reception area with a living plant wall, wooden desk, and potted palms" width="960" height="540" loading="lazy" />
-        <noscript><img src="./services/photos/biophilic-1.jpg" alt="Green reception area with a living plant wall, wooden desk, and potted palms" width="960" height="540" /></noscript>
-        <figcaption>Green reception area with a living plant wall.</figcaption>
+        <img data-src="./services/real/biophilic-indoor-succulent-1.jpg" alt="Indoor potted succulent in a white and gold planter" width="960" height="540" loading="lazy" />
+        <noscript><img src="./services/real/biophilic-indoor-succulent-1.jpg" alt="Indoor potted succulent in a white and gold planter" width="960" height="540" /></noscript>
+        <figcaption>Indoor potted succulent in a white and gold planter</figcaption>
       </figure>
       <figure class="placeholder-card">
-        <img data-src="./services/photos/biophilic-2.jpg" alt="Hotel lounge with indoor palms, tropical plants, and hanging greenery dividing the seating" width="960" height="540" loading="lazy" />
-        <noscript><img src="./services/photos/biophilic-2.jpg" alt="Hotel lounge with indoor palms, tropical plants, and hanging greenery dividing the seating" width="960" height="540" /></noscript>
-        <figcaption>Hotel lounge with indoor palms and hanging greenery.</figcaption>
+        <img data-src="./services/real/biophilic-indoor-succulent-2.jpg" alt="Potted indoor succulent collection" width="960" height="540" loading="lazy" />
+        <noscript><img src="./services/real/biophilic-indoor-succulent-2.jpg" alt="Potted indoor succulent collection" width="960" height="540" /></noscript>
+        <figcaption>Potted indoor succulent collection</figcaption>
       </figure>
     </div>
     <p><button type="button" class="btn btn-primary" data-enquire="Biophilic Design">Enquire about biophilic design</button></p>
@@ -658,14 +690,14 @@
     </ul>
     <div class="placeholder-grid">
       <figure class="placeholder-card">
-        <img data-src="./services/photos/events-1.jpg" alt="Garden wedding entrance arch decorated with living plants and white flowers, lined with potted palms" width="960" height="540" loading="lazy" />
-        <noscript><img src="./services/photos/events-1.jpg" alt="Garden wedding entrance arch decorated with living plants and white flowers, lined with potted palms" width="960" height="540" /></noscript>
-        <figcaption>Garden wedding entrance arch with living plants.</figcaption>
+        <img data-src="./services/real/events-floral-car-1.jpg" alt="Event vehicle decorated with fresh roses and ribbons" width="960" height="540" loading="lazy" />
+        <noscript><img src="./services/real/events-floral-car-1.jpg" alt="Event vehicle decorated with fresh roses and ribbons" width="960" height="540" /></noscript>
+        <figcaption>Event vehicle decorated with fresh roses and ribbons</figcaption>
       </figure>
       <figure class="placeholder-card">
-        <img data-src="./services/photos/events-2.jpg" alt="Corporate banquet tables with potted plant centrepieces in front of a green foliage stage backdrop" width="960" height="540" loading="lazy" />
-        <noscript><img src="./services/photos/events-2.jpg" alt="Corporate banquet tables with potted plant centrepieces in front of a green foliage stage backdrop" width="960" height="540" /></noscript>
-        <figcaption>Corporate banquet tables with potted plant centrepieces.</figcaption>
+        <img data-src="./services/real/events-floral-car-2.jpg" alt="Bonnet floral arrangement and ribbon bow for an event vehicle" width="960" height="540" loading="lazy" />
+        <noscript><img src="./services/real/events-floral-car-2.jpg" alt="Bonnet floral arrangement and ribbon bow for an event vehicle" width="960" height="540" /></noscript>
+        <figcaption>Bonnet floral arrangement and ribbon bow for an event vehicle</figcaption>
       </figure>
     </div>
     <p><button type="button" class="btn btn-primary" data-enquire="Events and Botanical Experiences">Enquire about events</button></p>
@@ -680,14 +712,14 @@
     <p>Please contact us to ask about current plants, planters, or corporate plant gifts.</p>
     <div class="placeholder-grid">
       <figure class="placeholder-card">
-        <img data-src="./services/photos/decor-1.jpg" alt="Curated indoor plants including snake plant, monstera, and ZZ plant in concrete, terracotta, and woven planters" width="960" height="540" loading="lazy" />
-        <noscript><img src="./services/photos/decor-1.jpg" alt="Curated indoor plants including snake plant, monstera, and ZZ plant in concrete, terracotta, and woven planters" width="960" height="540" /></noscript>
-        <figcaption>Curated indoor plants in concrete, terracotta, and woven planters.</figcaption>
+        <img data-src="./services/real/decor-mini-succulent-1.jpg" alt="Mini indoor succulent arrangement finished with smooth pebbles" width="960" height="540" loading="lazy" />
+        <noscript><img src="./services/real/decor-mini-succulent-1.jpg" alt="Mini indoor succulent arrangement finished with smooth pebbles" width="960" height="540" /></noscript>
+        <figcaption>Mini indoor succulent arrangement finished with smooth pebbles</figcaption>
       </figure>
       <figure class="placeholder-card">
-        <img data-src="./services/photos/decor-2.jpg" alt="Small potted plants wrapped as living gifts beside a glass terrarium and a bowl of greenery" width="960" height="540" loading="lazy" />
-        <noscript><img src="./services/photos/decor-2.jpg" alt="Small potted plants wrapped as living gifts beside a glass terrarium and a bowl of greenery" width="960" height="540" /></noscript>
-        <figcaption>Small potted plants wrapped as living gifts.</figcaption>
+        <img data-src="./services/real/decor-planter-succulent-2.jpg" alt="Indoor succulent styled in a decorative planter" width="960" height="540" loading="lazy" />
+        <noscript><img src="./services/real/decor-planter-succulent-2.jpg" alt="Indoor succulent styled in a decorative planter" width="960" height="540" /></noscript>
+        <figcaption>Indoor succulent styled in a decorative planter</figcaption>
       </figure>
     </div>
     <p><button type="button" class="btn btn-primary" data-enquire="Decor and Botanical Products">Enquire about decor</button></p>
@@ -726,6 +758,18 @@
       <button type="button" class="btn close-btn" data-close>Close</button>
     </div>
     <p>Plantman Scapes is based in New Kasama, Lusaka, with core expertise in hardscape and softscape landscaping and biophilic design. Flower bouquets are fresh botanical arrangements for homes, offices, and events. Scope and quotes are confirmed after a brief or site review.</p>
+    <div class="placeholder-grid">
+      <figure class="placeholder-card">
+        <img data-src="./services/real/bouquet-orange-roses-1.jpg" alt="Fresh orange rose bouquet with foliage" width="960" height="540" loading="lazy" />
+        <noscript><img src="./services/real/bouquet-orange-roses-1.jpg" alt="Fresh orange rose bouquet with foliage" width="960" height="540" /></noscript>
+        <figcaption>Fresh orange rose bouquet with foliage</figcaption>
+      </figure>
+      <figure class="placeholder-card">
+        <img data-src="./services/real/bouquet-orange-roses-2.jpg" alt="Hand-tied orange rose bouquet detail" width="960" height="540" loading="lazy" />
+        <noscript><img src="./services/real/bouquet-orange-roses-2.jpg" alt="Hand-tied orange rose bouquet detail" width="960" height="540" /></noscript>
+        <figcaption>Hand-tied orange rose bouquet detail</figcaption>
+      </figure>
+    </div>
     <p><button type="button" class="btn btn-primary" data-enquire="Flower bouquets">Enquire about flower bouquets</button></p>
   </aside>
 
@@ -735,6 +779,18 @@
       <button type="button" class="btn close-btn" data-close>Close</button>
     </div>
     <p>Current nursery catalogue for Lusaka. Prices are in Zambian Kwacha. Confirm availability when you enquire. Princess Bougainvillea is price on enquiry.</p>
+    <div class="placeholder-grid">
+      <figure class="placeholder-card">
+        <img data-src="./services/real/nursery-fishtail-palm.jpg" alt="Potted Fishtail Palm tree from our nursery stock" width="960" height="540" loading="lazy" />
+        <noscript><img src="./services/real/nursery-fishtail-palm.jpg" alt="Potted Fishtail Palm tree from our nursery stock" width="960" height="540" /></noscript>
+        <figcaption>Potted Fishtail Palm tree from our nursery stock</figcaption>
+      </figure>
+      <figure class="placeholder-card">
+        <img data-src="./services/real/nursery-variegated-foliage.jpg" alt="Flowering foliage from our nursery stock" width="960" height="540" loading="lazy" />
+        <noscript><img src="./services/real/nursery-variegated-foliage.jpg" alt="Flowering foliage from our nursery stock" width="960" height="540" /></noscript>
+        <figcaption>Flowering foliage from our nursery stock</figcaption>
+      </figure>
+    </div>
     <div class="toolbar js-only">
       <label class="stock-count" for="stockSearch">Search plants</label>
       <input id="stockSearch" type="search" placeholder="Search by plant name" autocomplete="off" />
@@ -1722,6 +1778,14 @@
         </div>
       </div>
     </details>
+    <div class="social-block">
+      <h3>Official social</h3>
+      <div class="social-links">
+        <a class="btn" href="https://www.youtube.com/@PLANTMANTV" target="_blank" rel="noopener noreferrer" aria-label="Plantman on YouTube">YouTube</a>
+        <a class="btn" href="https://www.instagram.com/plantmanscapes/" target="_blank" rel="noopener noreferrer" aria-label="Plantman Scapes on Instagram">Plantman Scapes</a>
+        <a class="btn" href="https://www.instagram.com/plantman_universe_/" target="_blank" rel="noopener noreferrer" aria-label="Plantman Universe on Instagram">Plantman Universe</a>
+      </div>
+    </div>
   </div>
 
   <div class="panel" id="waPreview" role="dialog" aria-modal="true" aria-labelledby="waPreviewTitle" tabindex="-1">
