@@ -125,6 +125,43 @@
     .teaser-card { cursor: default; background: var(--bg-cream); }
     .service-card h3, .teaser-card h3 { margin: 0; }
     .service-card p, .teaser-card p { margin: 0; color: var(--ink-soft); }
+    .service-tile-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; margin-top: 0.4rem;
+    }
+    .service-tile {
+      position: relative; display: block; width: 100%; min-height: 132px; padding: 0; overflow: hidden;
+      border: 1px solid var(--line); border-radius: 16px; background: var(--ink); color: var(--bg-cream);
+      cursor: pointer; text-align: left;
+    }
+    .service-tile img {
+      display: block; width: 100%; height: 132px; object-fit: cover; background: var(--bg-sage);
+    }
+    .service-tile-name {
+      position: absolute; left: 0; right: 0; bottom: 0; padding: 1.6rem 0.65rem 0.6rem;
+      background: linear-gradient(180deg, rgba(0, 71, 60, 0) 0%, rgba(0, 71, 60, 0.88) 58%);
+      color: var(--bg-cream); font-weight: 700; font-size: 0.82rem; line-height: 1.25;
+    }
+    .service-tile-brand {
+      display: flex; flex-direction: column; justify-content: flex-end; min-height: 132px;
+      background:
+        linear-gradient(145deg, rgba(216, 239, 106, 0.18), transparent 46%),
+        repeating-linear-gradient(135deg, rgba(244, 243, 231, 0.07) 0 7px, transparent 7px 14px),
+        var(--ink);
+    }
+    .service-tile-brand .service-tile-name {
+      position: static; padding: 0.75rem 0.7rem 0.15rem; background: none; color: var(--lime);
+    }
+    .service-tile-soon {
+      display: block; padding: 0 0.7rem 0.7rem; color: var(--bg-cream); font-size: 0.72rem; font-weight: 600;
+    }
+    .coming-soon-panel {
+      margin: 0.8rem 0; padding: 1.1rem 1rem; border-radius: 16px; color: var(--lime); font-weight: 700;
+      background:
+        linear-gradient(145deg, rgba(216, 239, 106, 0.16), transparent 50%),
+        repeating-linear-gradient(135deg, rgba(244, 243, 231, 0.06) 0 8px, transparent 8px 16px),
+        var(--ink);
+    }
+    .service-tile:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
     .more-wrap { margin-top: 1.4rem; }
     .process-track { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.85rem; list-style: none; margin: 0; padding: 0; }
     .process-step, .step-card {
@@ -271,11 +308,6 @@
       background: var(--white); color: var(--ink); font: inherit; padding: 0.7rem 1rem;
     }
     .wizard-form fieldset { border: 0; margin: 0; padding: 0; }
-    .wizard-pay { display: flex; flex-wrap: wrap; gap: 0.55rem; }
-    .wizard-pay label {
-      display: inline-flex; align-items: center; gap: 0.4rem; margin: 0; min-height: 48px;
-      padding: 0.5rem 0.95rem; border: 1.5px solid var(--ink); border-radius: 999px; background: var(--white); cursor: pointer;
-    }
     .wizard-error { color: #8a1c1c; font-weight: 700; margin: 0.35rem 0 0; }
     .wizard-summary { display: grid; gap: 0.55rem; margin: 0.4rem 0 1rem; }
     .wizard-summary div { background: var(--white); border: 1px solid var(--line); border-radius: 16px; padding: 0.75rem 0.9rem; }
@@ -317,6 +349,61 @@
     .photo-help-actions { display: flex; flex-wrap: wrap; gap: 0.55rem; margin: 0.4rem 0; }
     .photo-help-actions .btn { min-height: 48px; }
     .photo-help-note { margin: 0.7rem 0 0; font-size: 0.9rem; }
+
+    .shop-mode, .shop-actions, .basket-bar, .site-steps, .check-meter { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .shop-mode button, .shop-actions .btn { min-height: 40px; }
+    .shop-mode button.is-active { background: var(--lime); border-color: var(--lime); }
+    .plant-card img { cursor: zoom-in; }
+    .plant-extra { display: flex; gap: 0.35rem; padding: 0.45rem 0.7rem 0; }
+    .plant-extra img { width: 56px; height: 42px; object-fit: cover; border-radius: 8px; }
+    .basket-panel { margin-top: 1rem; padding: 0.9rem; border: 1px solid var(--line); border-radius: 16px; background: var(--white); }
+    .basket-item { display: flex; justify-content: space-between; gap: 0.6rem; padding: 0.45rem 0; border-top: 1px solid var(--line); }
+    .basket-item:first-child { border-top: 0; }
+    .shop-form { display: grid; gap: 0.75rem; margin: 0.7rem 0; }
+    .shop-form label, .site-form label { display: block; font-size: 0.86rem; font-weight: 700; margin-bottom: 0.35rem; }
+    .shop-form input[type="text"], .shop-form input[type="number"], .shop-form input[type="date"], .shop-form select,
+    .site-form input[type="text"], .site-form input[type="date"], .site-form select {
+      width: 100%; min-height: 44px; border-radius: 999px; border: 1.5px solid var(--ink);
+      background: var(--white); color: var(--ink); font: inherit; padding: 0.6rem 1rem;
+    }
+    .shop-form fieldset, .site-step fieldset { border: 0; margin: 0.2rem 0 0; padding: 0; }
+    .shop-form legend, .site-step legend { font-size: 0.86rem; font-weight: 700; margin-bottom: 0.4rem; }
+    .pay-pills, .pay-row, .wizard-pay {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem;
+    }
+    .pay-pills label, .pay-row label, .wizard-pay label {
+      display: flex; align-items: center; gap: 0.4rem; width: 100%; min-height: 52px; margin: 0;
+      padding: 0.5rem 0.65rem; border: 1.5px solid var(--ink); border-radius: 999px;
+      background: var(--white); color: var(--ink); font-size: 0.82rem; font-weight: 700;
+      line-height: 1.2; white-space: nowrap; cursor: pointer;
+    }
+    .pay-pills input[type="radio"], .pay-row input[type="radio"], .wizard-pay input[type="radio"] {
+      width: 1rem; height: 1rem; min-height: 0; margin: 0; padding: 0; flex: 0 0 auto;
+      accent-color: var(--ink); border-radius: 50%;
+    }
+    .pay-pills label:has(input:checked), .pay-row label:has(input:checked), .wizard-pay label:has(input:checked) {
+      background: var(--lime); border-color: var(--ink);
+    }
+    .pay-pills label.is-hold, .pay-row label.is-hold, .wizard-pay label.is-hold {
+      opacity: 0.62; cursor: not-allowed; background: var(--bg-sage);
+    }
+    .site-progress { margin: 0 0 1rem; }
+    .site-progress p { margin: 0 0 0.4rem; font-weight: 700; }
+    .check-list { display: grid; gap: 0.55rem; margin: 0.7rem 0; }
+    .check-list label { display: flex; gap: 0.65rem; align-items: flex-start; padding: 0.7rem 0.8rem; border: 1px solid var(--line); border-radius: 14px; background: var(--white); }
+    .check-list input { margin-top: 0.25rem; width: 1.1rem; height: 1.1rem; accent-color: var(--ink); }
+    .check-list strong, .tip { display: block; }
+    .tip { margin: 0.2rem 0 0; font-size: 0.86rem; color: var(--ink-soft); }
+    .decor-photo { cursor: zoom-in; }
+    .photo-lightbox {
+      position: fixed; inset: 0; z-index: 140; display: none; align-items: center; justify-content: center;
+      background: rgba(0, 71, 60, 0.82); padding: 1rem;
+    }
+    .photo-lightbox.is-open { display: flex; }
+    .photo-lightbox img { max-width: min(960px, 100%); max-height: 82vh; border-radius: 16px; background: var(--bg-sage); }
+    .photo-lightbox .close-btn { position: absolute; top: 1rem; right: 1rem; }
+    .coming-soon { margin: 0.8rem 0; padding: 0.9rem 1rem; border-radius: 16px; background: var(--ink); color: var(--lime); font-weight: 700; }
+    .placeholder-card.decor-large img { width: 100%; height: auto; }
     .noscript-block { display: none; }
     @media (max-width: 1099px) {
       .primary-nav { flex: 0 0 auto; }
@@ -379,8 +466,7 @@
       <nav class="primary-nav" aria-label="Primary">
         <ul class="nav-list" id="primaryNav">
           <li><button type="button" data-open="drawerServices">Services</button></li>
-          <li><button type="button" data-open="drawerStock">Greenhouse</button></li>
-          <li><button type="button" data-open="drawerHire">Plants for Hire</button></li>
+          <li><button type="button" data-open="drawerShop">Plant Shop</button></li>
           <li><button type="button" data-open="drawerProof">Portfolio</button></li>
           <li><button type="button" data-open="drawerMoney">Mobile Money</button></li>
         </ul>
@@ -432,12 +518,11 @@
             <button type="button" class="service-card" data-open="drawerYardCare"><h3>Premium YardCare</h3><p>Ongoing garden care, scoped after a site assessment.</p></button>
             <button type="button" class="service-card" data-open="drawerEvents"><h3>Events &amp; Botanical Experiences</h3><p>Botanical styling for weddings, corporate events, and special occasions.</p></button>
             <button type="button" class="service-card" data-open="drawerDecor"><h3>Decor &amp; Botanical Products</h3><p>Indoor plants, planters, arrangements, and living gifts, confirmed on enquiry.</p></button>
-            <button type="button" class="service-card" data-open="drawerHire"><h3>Plants for Hire</h3><p>Hire-ready palms, statement trees, and feature plants. Hire quote on enquiry.</p></button>
-            <button type="button" class="service-card" data-open="drawerStock"><h3>Greenhouse Stock</h3><p>The current nursery catalogue and listed prices.</p></button>
-            <button type="button" class="service-card" data-open="drawerPaintAesthetic"><h3>Aesthetic painting</h3><p>Decorative and aesthetic finishes for homes, offices, and feature spaces in Lusaka. Scope and quotes are confirmed after a brief or site review.</p></button>
-            <button type="button" class="service-card" data-open="drawerPaintBuilding"><h3>House and office painting</h3><p>Interior and exterior painting for residential and commercial properties. Scope and quotes are confirmed after a brief or site review.</p></button>
-            <button type="button" class="service-card" data-open="drawerMural"><h3>Mural designs</h3><p>Bespoke wall murals for homes, offices, and events. Scope and quotes are confirmed after a brief or site review.</p></button>
-            <button type="button" class="service-card" data-open="drawerBouquet"><h3>Flower bouquets</h3><p>Fresh botanical and flower bouquets for homes, offices, and events. Scope and quotes are confirmed after a brief or site review.</p></button>
+            <button type="button" class="service-card" data-open="drawerShop"><h3>Plant Shop</h3><p>Buy nursery plants or request hire from the same catalogue.</p></button>
+            <button type="button" class="service-card" data-open="drawerPaintAesthetic"><h3>Aesthetic painting</h3><p>Decorative finishes for homes, offices, and feature spaces.</p></button>
+            <button type="button" class="service-card" data-open="drawerPaintBuilding"><h3>House and office painting</h3><p>Interior and exterior painting. Photos coming soon.</p></button>
+            <button type="button" class="service-card" data-open="drawerMural"><h3>Mural designs</h3><p>Bespoke wall murals for homes, offices, and events.</p></button>
+            <button type="button" class="service-card" data-open="drawerBouquet"><h3>Flower bouquets</h3><p>Fresh botanical and flower bouquets.</p></button>
           </div>
         </div>
       </div>
@@ -447,42 +532,18 @@
       <div class="container">
         <div class="section-head">
           <p class="eyebrow">Nursery</p>
-          <h2 id="stockTitle">Greenhouse Stock and Plants for Hire</h2>
-          <p>Browse the current Zambian catalogue, or ask about hire-ready palms, statement trees, and feature plants. Availability is confirmed when you enquire.</p>
+          <h2 id="stockTitle">Plant Shop</h2>
+          <p>Browse 52 nursery plants, buy from listed prices, or request hire. Availability is confirmed when you enquire.</p>
         </div>
         <div class="teaser-grid">
           <article class="teaser-card">
-            <h3>Greenhouse Stock</h3>
-            <p>Fifty-two nursery plants with listed prices, including one price-on-enquiry item.</p>
+            <h3>Plant Shop</h3>
+            <p>Buy or hire from the current Lusaka catalogue.</p>
             <div class="stock-cta">
-              <button type="button" class="btn btn-primary" data-open="drawerStock">Open Greenhouse Stock</button>
-            </div>
-          </article>
-          <article class="teaser-card">
-            <h3>Plants for Hire</h3>
-            <p>Hire-ready palms, statement trees, and feature plants. Hire quote on enquiry.</p>
-            <div class="stock-cta">
-              <button type="button" class="btn" data-open="drawerHire">Open Plants for Hire</button>
+              <button type="button" class="btn btn-primary" data-open="drawerShop">Open Plant Shop</button>
             </div>
           </article>
         </div>
-      </div>
-    </section>
-
-    <section class="band-sage" aria-labelledby="processTitle">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">How we work</p>
-          <h2 id="processTitle">A simple five-step process</h2>
-          <p>From first conversation to ongoing care, the path stays clear and practical.</p>
-        </div>
-        <ol class="process-track">
-          <li class="process-step"><div class="process-icon" aria-hidden="true">1</div><h3>Inquiry</h3><p>Tell us your needs.</p></li>
-          <li class="process-step"><div class="process-icon" aria-hidden="true">2</div><h3>Site Assessment</h3><p>We inspect and advise.</p></li>
-          <li class="process-step"><div class="process-icon" aria-hidden="true">3</div><h3>Proposal / Quote</h3><p>We send a custom plan.</p></li>
-          <li class="process-step"><div class="process-icon" aria-hidden="true">4</div><h3>Installation / Delivery</h3><p>We build or deliver the agreed work.</p></li>
-          <li class="process-step"><div class="process-icon" aria-hidden="true">5</div><h3>Aftercare / Maintenance</h3><p>Ongoing maintenance and support.</p></li>
-        </ol>
       </div>
     </section>
 
@@ -531,6 +592,7 @@
             <a class="btn" href="https://www.youtube.com/@PLANTMANTV" target="_blank" rel="noopener noreferrer" aria-label="Plantman on YouTube">YouTube</a>
             <a class="btn" href="https://www.instagram.com/plantmanscapes/" target="_blank" rel="noopener noreferrer" aria-label="Plantman Scapes on Instagram">Plantman Scapes</a>
             <a class="btn" href="https://www.instagram.com/plantman_universe_/" target="_blank" rel="noopener noreferrer" aria-label="Plantman Universe on Instagram">Plantman Universe</a>
+            <a class="btn" href="https://www.facebook.com/PLANTMANZM" target="_blank" rel="noopener noreferrer" aria-label="Plantman on Facebook">Facebook</a>
           </div>
         </div>
       </div>
@@ -545,18 +607,59 @@
       <button type="button" class="btn close-btn" data-close>Close</button>
     </div>
     <p>Landscaping and biophilic design lead the work. More services stay one tap away.</p>
-    <div class="service-grid">
-      <button type="button" class="service-card" data-open="drawerLandscaping">Landscaping</button>
-      <button type="button" class="service-card" data-open="drawerBiophilic">Biophilic Design</button>
-      <button type="button" class="service-card" data-open="drawerYardCare">Premium YardCare</button>
-      <button type="button" class="service-card" data-open="drawerEvents">Events &amp; Botanical Experiences</button>
-      <button type="button" class="service-card" data-open="drawerDecor">Decor &amp; Botanical Products</button>
-      <button type="button" class="service-card" data-open="drawerHire">Plants for Hire</button>
-      <button type="button" class="service-card" data-open="drawerStock">Greenhouse Stock</button>
-      <button type="button" class="service-card" data-open="drawerPaintAesthetic">Aesthetic painting</button>
-      <button type="button" class="service-card" data-open="drawerPaintBuilding">House and office painting</button>
-      <button type="button" class="service-card" data-open="drawerMural">Mural designs</button>
-      <button type="button" class="service-card" data-open="drawerBouquet">Flower bouquets</button>
+    <div class="service-tile-grid">
+      <button type="button" class="service-tile" data-open="drawerLandscaping" aria-haspopup="dialog" aria-controls="drawerLandscaping">
+        <img data-src="./services/real/landscaping-courtyard-planting.jpg" alt="" width="960" height="540" loading="lazy" />
+        <noscript><img src="./services/real/landscaping-courtyard-planting.jpg" alt="" width="960" height="540" /></noscript>
+        <span class="service-tile-name">Landscaping</span>
+      </button>
+      <button type="button" class="service-tile" data-open="drawerBiophilic" aria-haspopup="dialog" aria-controls="drawerBiophilic">
+        <img data-src="./services/real/biophilic-indoor-succulent-1.jpg" alt="" width="960" height="540" loading="lazy" />
+        <noscript><img src="./services/real/biophilic-indoor-succulent-1.jpg" alt="" width="960" height="540" /></noscript>
+        <span class="service-tile-name">Biophilic Design</span>
+      </button>
+      <button type="button" class="service-tile" data-open="drawerYardCare" aria-haspopup="dialog" aria-controls="drawerYardCare">
+        <img data-src="./services/photos/yardcare-1.jpg" alt="" width="960" height="540" loading="lazy" />
+        <noscript><img src="./services/photos/yardcare-1.jpg" alt="" width="960" height="540" /></noscript>
+        <span class="service-tile-name">Premium YardCare</span>
+      </button>
+      <button type="button" class="service-tile" data-open="drawerEvents" aria-haspopup="dialog" aria-controls="drawerEvents">
+        <img data-src="./services/real/events-floral-car-1.jpg" alt="" width="960" height="540" loading="lazy" />
+        <noscript><img src="./services/real/events-floral-car-1.jpg" alt="" width="960" height="540" /></noscript>
+        <span class="service-tile-name">Events &amp; Botanical Experiences</span>
+      </button>
+      <button type="button" class="service-tile" data-open="drawerDecor" aria-haspopup="dialog" aria-controls="drawerDecor">
+        <img data-src="./services/real/biophilic-indoor-succulent-2.jpg" alt="" width="960" height="540" loading="lazy" />
+        <noscript><img src="./services/real/biophilic-indoor-succulent-2.jpg" alt="" width="960" height="540" /></noscript>
+        <span class="service-tile-name">Decor &amp; Botanical Products</span>
+      </button>
+      <button type="button" class="service-tile" data-open="drawerShop" aria-haspopup="dialog" aria-controls="drawerShop">
+        <img data-src="./services/real/nursery-fishtail-palm.jpg" alt="" width="960" height="540" loading="lazy" />
+        <noscript><img src="./services/real/nursery-fishtail-palm.jpg" alt="" width="960" height="540" /></noscript>
+        <span class="service-tile-name">Plant Shop</span>
+      </button>
+      <button type="button" class="service-tile" data-open="drawerSiteAnalysis" aria-haspopup="dialog" aria-controls="drawerSiteAnalysis">
+        <img data-src="./services/real/landscaping-stepping-stones.jpg" alt="" width="960" height="540" loading="lazy" />
+        <noscript><img src="./services/real/landscaping-stepping-stones.jpg" alt="" width="960" height="540" /></noscript>
+        <span class="service-tile-name">Site analysis</span>
+      </button>
+      <button type="button" class="service-tile service-tile-brand" data-open="drawerPaintAesthetic" aria-haspopup="dialog" aria-controls="drawerPaintAesthetic">
+        <span class="service-tile-name">Aesthetic painting</span>
+        <span class="service-tile-soon">Photos coming soon</span>
+      </button>
+      <button type="button" class="service-tile service-tile-brand" data-open="drawerPaintBuilding" aria-haspopup="dialog" aria-controls="drawerPaintBuilding">
+        <span class="service-tile-name">House and office painting</span>
+        <span class="service-tile-soon">Photos coming soon</span>
+      </button>
+      <button type="button" class="service-tile service-tile-brand" data-open="drawerMural" aria-haspopup="dialog" aria-controls="drawerMural">
+        <span class="service-tile-name">Mural designs</span>
+        <span class="service-tile-soon">Photos coming soon</span>
+      </button>
+      <button type="button" class="service-tile" data-open="drawerBouquet" aria-haspopup="dialog" aria-controls="drawerBouquet">
+        <img data-src="./services/real/bouquet-orange-roses-1.jpg" alt="" width="960" height="540" loading="lazy" />
+        <noscript><img src="./services/real/bouquet-orange-roses-1.jpg" alt="" width="960" height="540" /></noscript>
+        <span class="service-tile-name">Flower bouquets</span>
+      </button>
     </div>
   </aside>
 
@@ -568,7 +671,7 @@
     <p>We design functional gardens and outdoor spaces for homes and businesses, then help keep them healthy over time. Hardscapes and softscapes are part of this landscaping work.</p>
     <h3>Landscaping steps</h3>
     <ol class="service-list">
-      <li><strong>Site analysis</strong> — We inspect and advise before design work starts.</li>
+      <li><strong>Site analysis</strong> — We inspect and advise before design work starts. <button type="button" class="btn" data-open="drawerSiteAnalysis">Book site analysis</button></li>
       <li><strong>Aesthetic yard design</strong> — We plan the look and layout of the yard.</li>
       <li><strong>Design blueprints</strong> — We set out the agreed plan before installation.</li>
     </ol>
@@ -580,6 +683,9 @@
       <li>Irrigation planning and setup</li>
       <li>Garden rehabilitation</li>
       <li>Layered planting and habitat-friendly beds</li>
+      <li>Tiling as part of landscaping and fit-out</li>
+      <li>Ceilings as part of landscaping and fit-out</li>
+      <li>Fittings as part of landscaping and fit-out</li>
     </ul>
     <p>For ongoing care after installation, see Premium YardCare. Scope and pricing are confirmed after a site assessment.</p>
     <div class="placeholder-grid">
@@ -708,18 +814,17 @@
       <h2 id="decorTitle">Decor &amp; Botanical Products</h2>
       <button type="button" class="btn close-btn" data-close>Close</button>
     </div>
-    <p>We offer curated indoor plants, planters, botanical arrangements, and living gifts. Items are shown by example and confirmed on enquiry.</p>
-    <p>Please contact us to ask about current plants, planters, or corporate plant gifts.</p>
+    <p>Indoor plants, planters, arrangements, and living gifts, confirmed on enquiry. Tap a photo to enlarge it.</p>
     <div class="placeholder-grid">
-      <figure class="placeholder-card">
-        <img data-src="./services/real/decor-mini-succulent-1.jpg" alt="Mini indoor succulent arrangement finished with smooth pebbles" width="960" height="540" loading="lazy" />
-        <noscript><img src="./services/real/decor-mini-succulent-1.jpg" alt="Mini indoor succulent arrangement finished with smooth pebbles" width="960" height="540" /></noscript>
-        <figcaption>Mini indoor succulent arrangement finished with smooth pebbles</figcaption>
+      <figure class="placeholder-card decor-large">
+        <img class="decor-photo" data-src="./services/real/biophilic-indoor-succulent-1.jpg" alt="Indoor potted succulent in a white and gold planter" width="960" height="540" loading="lazy" />
+        <noscript><img src="./services/real/biophilic-indoor-succulent-1.jpg" alt="Indoor potted succulent in a white and gold planter" width="960" height="540" /></noscript>
+        <figcaption>Indoor potted succulent in a white and gold planter</figcaption>
       </figure>
-      <figure class="placeholder-card">
-        <img data-src="./services/real/decor-planter-succulent-2.jpg" alt="Indoor succulent styled in a decorative planter" width="960" height="540" loading="lazy" />
-        <noscript><img src="./services/real/decor-planter-succulent-2.jpg" alt="Indoor succulent styled in a decorative planter" width="960" height="540" /></noscript>
-        <figcaption>Indoor succulent styled in a decorative planter</figcaption>
+      <figure class="placeholder-card decor-large">
+        <img class="decor-photo" data-src="./services/real/biophilic-indoor-succulent-2.jpg" alt="Potted indoor succulent collection" width="960" height="540" loading="lazy" />
+        <noscript><img src="./services/real/biophilic-indoor-succulent-2.jpg" alt="Potted indoor succulent collection" width="960" height="540" /></noscript>
+        <figcaption>Potted indoor succulent collection</figcaption>
       </figure>
     </div>
     <p><button type="button" class="btn btn-primary" data-enquire="Decor and Botanical Products">Enquire about decor</button></p>
@@ -730,7 +835,8 @@
       <h2 id="paintAestheticTitle">Aesthetic painting</h2>
       <button type="button" class="btn close-btn" data-close>Close</button>
     </div>
-    <p>Plantman Scapes is based in New Kasama, Lusaka, with core expertise in hardscape and softscape landscaping and biophilic design. Aesthetic painting extends that work into decorative and aesthetic finishes for homes, offices, and feature spaces. Scope and quotes are confirmed after a brief or site review.</p>
+    <p>Decorative and aesthetic finishes for homes, offices, and feature spaces. Scope and quotes are confirmed after a brief or site review.</p>
+    <p class="coming-soon-panel">Photos coming soon</p>
     <p><button type="button" class="btn btn-primary" data-enquire="Aesthetic painting">Enquire about aesthetic painting</button></p>
   </aside>
 
@@ -739,7 +845,8 @@
       <h2 id="paintBuildingTitle">House and office painting</h2>
       <button type="button" class="btn close-btn" data-close>Close</button>
     </div>
-    <p>Plantman Scapes is based in New Kasama, Lusaka, with core expertise in hardscape and softscape landscaping and biophilic design. House and office painting covers interior and exterior residential and commercial painting. Scope and quotes are confirmed after a brief or site review.</p>
+    <p>Interior and exterior painting for homes and offices. Scope and quotes are confirmed after a brief or site review.</p>
+    <p class="coming-soon-panel">Photos coming soon</p>
     <p><button type="button" class="btn btn-primary" data-enquire="House and office painting">Enquire about house and office painting</button></p>
   </aside>
 
@@ -748,7 +855,8 @@
       <h2 id="muralTitle">Mural designs</h2>
       <button type="button" class="btn close-btn" data-close>Close</button>
     </div>
-    <p>Plantman Scapes is based in New Kasama, Lusaka, with core expertise in hardscape and softscape landscaping and biophilic design. Mural designs are bespoke wall murals for homes, offices, and events. Scope and quotes are confirmed after a brief or site review.</p>
+    <p>Bespoke wall murals for homes, offices, and events. Scope and quotes are confirmed after a brief or site review.</p>
+    <p class="coming-soon-panel">Photos coming soon</p>
     <p><button type="button" class="btn btn-primary" data-enquire="Mural designs">Enquire about mural designs</button></p>
   </aside>
 
@@ -757,7 +865,7 @@
       <h2 id="bouquetTitle">Flower bouquets</h2>
       <button type="button" class="btn close-btn" data-close>Close</button>
     </div>
-    <p>Plantman Scapes is based in New Kasama, Lusaka, with core expertise in hardscape and softscape landscaping and biophilic design. Flower bouquets are fresh botanical arrangements for homes, offices, and events. Scope and quotes are confirmed after a brief or site review.</p>
+    <p>Fresh botanical arrangements for homes, offices, and events. Scope and quotes are confirmed after a brief or site review.</p>
     <div class="placeholder-grid">
       <figure class="placeholder-card">
         <img data-src="./services/real/bouquet-orange-roses-1.jpg" alt="Fresh orange rose bouquet with foliage" width="960" height="540" loading="lazy" />
@@ -773,12 +881,12 @@
     <p><button type="button" class="btn btn-primary" data-enquire="Flower bouquets">Enquire about flower bouquets</button></p>
   </aside>
 
-  <aside class="panel" id="drawerStock" role="dialog" aria-modal="true" aria-labelledby="stockDrawerTitle" tabindex="-1">
+  <aside class="panel" id="drawerShop" role="dialog" aria-modal="true" aria-labelledby="shopDrawerTitle" tabindex="-1">
     <div class="panel-head">
-      <h2 id="stockDrawerTitle">Greenhouse Stock</h2>
+      <h2 id="shopDrawerTitle">Plant Shop</h2>
       <button type="button" class="btn close-btn" data-close>Close</button>
     </div>
-    <p>Current nursery catalogue for Lusaka. Prices are in Zambian Kwacha. Confirm availability when you enquire. Princess Bougainvillea is price on enquiry.</p>
+    <p>Buy from the Lusaka catalogue or request hire. Listed prices are for purchase. Hire is quoted on enquiry. Princess Bougainvillea is price on enquiry.</p>
     <div class="placeholder-grid">
       <figure class="placeholder-card">
         <img data-src="./services/real/nursery-fishtail-palm.jpg" alt="Potted Fishtail Palm tree from our nursery stock" width="960" height="540" loading="lazy" />
@@ -1169,257 +1277,139 @@
             </div>
           </article>
     </div>
-    <p><button type="button" class="btn btn-primary" data-enquire="Greenhouse Stock">Enquire about greenhouse stock</button></p>
-  </aside>
-
-  <aside class="panel" id="drawerHire" role="dialog" aria-modal="true" aria-labelledby="hireTitle" tabindex="-1">
-    <div class="panel-head">
-      <h2 id="hireTitle">Plants for Hire</h2>
-      <button type="button" class="btn close-btn" data-close>Close</button>
-    </div>
-    <div id="hireListView">
-    <p>Hire-ready palms, statement trees, and feature plants from our greenhouse list. Each hire is quoted after we confirm dates, quantities, delivery, and site conditions. Select a plant to request hire.</p>
-    <div class="note">Hire quote on enquiry.</div>
-    <div class="plant-grid">
-          <article class="plant-card hire-card" data-name="Cycad" data-hire="true" role="button" tabindex="0" aria-label="Request hire for Cycad">
-            <img data-plant="Cycad" alt="Cycad" width="360" height="240" loading="lazy" />
-            <div class="plant-copy">
-              <h3>Cycad</h3>
-              <p class="hire-note">Hire quote on enquiry</p>
-              <p class="hire-cta">Request hire</p>
-            </div>
-          </article>
-          <article class="plant-card hire-card" data-name="Cuban Royal Palm" data-hire="true" role="button" tabindex="0" aria-label="Request hire for Cuban Royal Palm">
-            <img data-plant="Cuban Royal Palm" alt="Cuban Royal Palm" width="360" height="240" loading="lazy" />
-            <div class="plant-copy">
-              <h3>Cuban Royal Palm</h3>
-              <p class="hire-note">Hire quote on enquiry</p>
-              <p class="hire-cta">Request hire</p>
-            </div>
-          </article>
-          <article class="plant-card hire-card" data-name="Alexander Palm" data-hire="true" role="button" tabindex="0" aria-label="Request hire for Alexander Palm">
-            <img data-plant="Alexander Palm" alt="Alexander Palm" width="360" height="240" loading="lazy" />
-            <div class="plant-copy">
-              <h3>Alexander Palm</h3>
-              <p class="hire-note">Hire quote on enquiry</p>
-              <p class="hire-cta">Request hire</p>
-            </div>
-          </article>
-          <article class="plant-card hire-card" data-name="Foxtail Palm" data-hire="true" role="button" tabindex="0" aria-label="Request hire for Foxtail Palm">
-            <img data-plant="Foxtail Palm" alt="Foxtail Palm" width="360" height="240" loading="lazy" />
-            <div class="plant-copy">
-              <h3>Foxtail Palm</h3>
-              <p class="hire-note">Hire quote on enquiry</p>
-              <p class="hire-cta">Request hire</p>
-            </div>
-          </article>
-          <article class="plant-card hire-card" data-name="Fishtail Palm" data-hire="true" role="button" tabindex="0" aria-label="Request hire for Fishtail Palm">
-            <img data-plant="Fishtail Palm" alt="Fishtail Palm" width="360" height="240" loading="lazy" />
-            <div class="plant-copy">
-              <h3>Fishtail Palm</h3>
-              <p class="hire-note">Hire quote on enquiry</p>
-              <p class="hire-cta">Request hire</p>
-            </div>
-          </article>
-          <article class="plant-card hire-card" data-name="Triangular Palm" data-hire="true" role="button" tabindex="0" aria-label="Request hire for Triangular Palm">
-            <img data-plant="Triangular Palm" alt="Triangular Palm" width="360" height="240" loading="lazy" />
-            <div class="plant-copy">
-              <h3>Triangular Palm</h3>
-              <p class="hire-note">Hire quote on enquiry</p>
-              <p class="hire-cta">Request hire</p>
-            </div>
-          </article>
-          <article class="plant-card hire-card" data-name="Yellow Bamboo Palm" data-hire="true" role="button" tabindex="0" aria-label="Request hire for Yellow Bamboo Palm">
-            <img data-plant="Yellow Bamboo Palm" alt="Yellow Bamboo Palm" width="360" height="240" loading="lazy" />
-            <div class="plant-copy">
-              <h3>Yellow Bamboo Palm</h3>
-              <p class="hire-note">Hire quote on enquiry</p>
-              <p class="hire-cta">Request hire</p>
-            </div>
-          </article>
-          <article class="plant-card hire-card" data-name="Green Bamboo Palm" data-hire="true" role="button" tabindex="0" aria-label="Request hire for Green Bamboo Palm">
-            <img data-plant="Green Bamboo Palm" alt="Green Bamboo Palm" width="360" height="240" loading="lazy" />
-            <div class="plant-copy">
-              <h3>Green Bamboo Palm</h3>
-              <p class="hire-note">Hire quote on enquiry</p>
-              <p class="hire-cta">Request hire</p>
-            </div>
-          </article>
-          <article class="plant-card hire-card" data-name="Princess Palm" data-hire="true" role="button" tabindex="0" aria-label="Request hire for Princess Palm">
-            <img data-plant="Princess Palm" alt="Princess Palm" width="360" height="240" loading="lazy" />
-            <div class="plant-copy">
-              <h3>Princess Palm</h3>
-              <p class="hire-note">Hire quote on enquiry</p>
-              <p class="hire-cta">Request hire</p>
-            </div>
-          </article>
-          <article class="plant-card hire-card" data-name="Bottle / Bole Palm" data-hire="true" role="button" tabindex="0" aria-label="Request hire for Bottle / Bole Palm">
-            <img data-plant="Bottle / Bole Palm" alt="Bottle / Bole Palm" width="360" height="240" loading="lazy" />
-            <div class="plant-copy">
-              <h3>Bottle / Bole Palm</h3>
-              <p class="hire-note">Hire quote on enquiry</p>
-              <p class="hire-cta">Request hire</p>
-            </div>
-          </article>
-          <article class="plant-card hire-card" data-name="Bismarck Palm" data-hire="true" role="button" tabindex="0" aria-label="Request hire for Bismarck Palm">
-            <img data-plant="Bismarck Palm" alt="Bismarck Palm" width="360" height="240" loading="lazy" />
-            <div class="plant-copy">
-              <h3>Bismarck Palm</h3>
-              <p class="hire-note">Hire quote on enquiry</p>
-              <p class="hire-cta">Request hire</p>
-            </div>
-          </article>
-          <article class="plant-card hire-card" data-name="Traveler&#x27;s Palm" data-hire="true" role="button" tabindex="0" aria-label="Request hire for Traveler&#x27;s Palm">
-            <img data-plant="Traveler&#x27;s Palm" alt="Traveler&#x27;s Palm" width="360" height="240" loading="lazy" />
-            <div class="plant-copy">
-              <h3>Traveler&#x27;s Palm</h3>
-              <p class="hire-note">Hire quote on enquiry</p>
-              <p class="hire-cta">Request hire</p>
-            </div>
-          </article>
-          <article class="plant-card hire-card" data-name="Mediterranean Palm" data-hire="true" role="button" tabindex="0" aria-label="Request hire for Mediterranean Palm">
-            <img data-plant="Mediterranean Palm" alt="Mediterranean Palm" width="360" height="240" loading="lazy" />
-            <div class="plant-copy">
-              <h3>Mediterranean Palm</h3>
-              <p class="hire-note">Hire quote on enquiry</p>
-              <p class="hire-cta">Request hire</p>
-            </div>
-          </article>
-          <article class="plant-card hire-card" data-name="Bird of Paradise" data-hire="true" role="button" tabindex="0" aria-label="Request hire for Bird of Paradise">
-            <img data-plant="Bird of Paradise" alt="Bird of Paradise" width="360" height="240" loading="lazy" />
-            <div class="plant-copy">
-              <h3>Bird of Paradise</h3>
-              <p class="hire-note">Hire quote on enquiry</p>
-              <p class="hire-cta">Request hire</p>
-            </div>
-          </article>
-          <article class="plant-card hire-card" data-name="Snake Plant (Sansevieria)" data-hire="true" role="button" tabindex="0" aria-label="Request hire for Snake Plant (Sansevieria)">
-            <img data-plant="Snake Plant (Sansevieria)" alt="Snake Plant (Sansevieria)" width="360" height="240" loading="lazy" />
-            <div class="plant-copy">
-              <h3>Snake Plant (Sansevieria)</h3>
-              <p class="hire-note">Hire quote on enquiry</p>
-              <p class="hire-cta">Request hire</p>
-            </div>
-          </article>
-          <article class="plant-card hire-card" data-name="Elephant Ear" data-hire="true" role="button" tabindex="0" aria-label="Request hire for Elephant Ear">
-            <img data-plant="Elephant Ear" alt="Elephant Ear" width="360" height="240" loading="lazy" />
-            <div class="plant-copy">
-              <h3>Elephant Ear</h3>
-              <p class="hire-note">Hire quote on enquiry</p>
-              <p class="hire-cta">Request hire</p>
-            </div>
-          </article>
-          <article class="plant-card hire-card" data-name="Broken Heart / Monstera" data-hire="true" role="button" tabindex="0" aria-label="Request hire for Broken Heart / Monstera">
-            <img data-plant="Broken Heart / Monstera" alt="Broken Heart / Monstera" width="360" height="240" loading="lazy" />
-            <div class="plant-copy">
-              <h3>Broken Heart / Monstera</h3>
-              <p class="hire-note">Hire quote on enquiry</p>
-              <p class="hire-cta">Request hire</p>
-            </div>
-          </article>
-          <article class="plant-card hire-card" data-name="Baobab" data-hire="true" role="button" tabindex="0" aria-label="Request hire for Baobab">
-            <img data-plant="Baobab" alt="Baobab" width="360" height="240" loading="lazy" />
-            <div class="plant-copy">
-              <h3>Baobab</h3>
-              <p class="hire-note">Hire quote on enquiry</p>
-              <p class="hire-cta">Request hire</p>
-            </div>
-          </article>
-          <article class="plant-card hire-card" data-name="Teddy Bear Palm" data-hire="true" role="button" tabindex="0" aria-label="Request hire for Teddy Bear Palm">
-            <img data-plant="Teddy Bear Palm" alt="Teddy Bear Palm" width="360" height="240" loading="lazy" />
-            <div class="plant-copy">
-              <h3>Teddy Bear Palm</h3>
-              <p class="hire-note">Hire quote on enquiry</p>
-              <p class="hire-cta">Request hire</p>
-            </div>
-          </article>
-          <article class="plant-card hire-card" data-name="Queen Palm" data-hire="true" role="button" tabindex="0" aria-label="Request hire for Queen Palm">
-            <img data-plant="Queen Palm" alt="Queen Palm" width="360" height="240" loading="lazy" />
-            <div class="plant-copy">
-              <h3>Queen Palm</h3>
-              <p class="hire-note">Hire quote on enquiry</p>
-              <p class="hire-cta">Request hire</p>
-            </div>
-          </article>
-          <article class="plant-card hire-card" data-name="Spindle Palm" data-hire="true" role="button" tabindex="0" aria-label="Request hire for Spindle Palm">
-            <img data-plant="Spindle Palm" alt="Spindle Palm" width="360" height="240" loading="lazy" />
-            <div class="plant-copy">
-              <h3>Spindle Palm</h3>
-              <p class="hire-note">Hire quote on enquiry</p>
-              <p class="hire-cta">Request hire</p>
-            </div>
-          </article>
-          <article class="plant-card hire-card" data-name="Oil Palm Tree" data-hire="true" role="button" tabindex="0" aria-label="Request hire for Oil Palm Tree">
-            <img data-plant="Oil Palm Tree" alt="Oil Palm Tree" width="360" height="240" loading="lazy" />
-            <div class="plant-copy">
-              <h3>Oil Palm Tree</h3>
-              <p class="hire-note">Hire quote on enquiry</p>
-              <p class="hire-cta">Request hire</p>
-            </div>
-          </article>
-          <article class="plant-card hire-card" data-name="Croton Palm" data-hire="true" role="button" tabindex="0" aria-label="Request hire for Croton Palm">
-            <img data-plant="Croton Palm" alt="Croton Palm" width="360" height="240" loading="lazy" />
-            <div class="plant-copy">
-              <h3>Croton Palm</h3>
-              <p class="hire-note">Hire quote on enquiry</p>
-              <p class="hire-cta">Request hire</p>
-            </div>
-          </article>
-          <article class="plant-card hire-card" data-name="Ponytail Palm / Bulb" data-hire="true" role="button" tabindex="0" aria-label="Request hire for Ponytail Palm / Bulb">
-            <img data-plant="Ponytail Palm / Bulb" alt="Ponytail Palm / Bulb" width="360" height="240" loading="lazy" />
-            <div class="plant-copy">
-              <h3>Ponytail Palm / Bulb</h3>
-              <p class="hire-note">Hire quote on enquiry</p>
-              <p class="hire-cta">Request hire</p>
-            </div>
-          </article>
-    </div>
-    <p><button type="button" class="btn btn-primary" data-enquire="Plants for Hire">Ask for a hire quote</button></p>
-    </div>
-    <div id="hireIntakeView" hidden>
-      <p><button type="button" class="btn" id="hireBackBtn">Back to plants</button></p>
-      <h3 id="hireIntakePlant">Plant hire request</h3>
-      <p>Tell us where the plants are needed, how many you need, and how you prefer to pay. The enquiry note updates as you fill in the form.</p>
-      <form class="hire-form" id="hireIntakeForm">
+        <div class="basket-panel" id="shopBasketPanel">
+      <h3>Selection basket</h3>
+      <div id="shopBasketList"><p>No plants selected yet.</p></div>
+      <form class="shop-form" id="shopCheckoutForm">
         <div>
-          <label for="hireLocation">Location</label>
-          <input id="hireLocation" name="location" type="text" placeholder="Lusaka neighbourhood or venue" autocomplete="address-level2" />
+          <label for="shopName">Name</label>
+          <input id="shopName" name="name" type="text" autocomplete="name" required />
         </div>
         <div>
-          <label for="hireQuantity">Quantity</label>
-          <input id="hireQuantity" name="quantity" type="number" min="1" step="1" inputmode="numeric" placeholder="How many plants" />
+          <label for="shopArea">General area or suburb</label>
+          <input id="shopArea" name="area" type="text" placeholder="Kabulonga, Chalala" autocomplete="address-level2" />
+        </div>
+        <div id="shopHireFields" hidden>
+          <label for="shopHireStart">Hire start date</label>
+          <input id="shopHireStart" name="hireStart" type="date" />
+          <label for="shopHireEnd">Hire end date</label>
+          <input id="shopHireEnd" name="hireEnd" type="date" />
+          <label for="shopHireDuration">Or duration</label>
+          <input id="shopHireDuration" name="hireDuration" type="text" placeholder="3 days" />
+          <label for="shopEvent">Event or location</label>
+          <input id="shopEvent" name="event" type="text" placeholder="Wedding venue or general area" />
         </div>
         <fieldset>
-          <legend>Payment method</legend>
-          <div class="hire-pay">
-            <label><input type="radio" name="hirePay" value="Mobile Money" /> Mobile Money</label>
-            <label><input type="radio" name="hirePay" value="Cash" /> Cash</label>
+          <legend>Payment mode</legend>
+          <div class="pay-pills">
+            <label><input type="radio" name="shopPay" value="Airtel Money" /> Airtel Money</label>
+            <label><input type="radio" name="shopPay" value="Zamtel Kwacha" /> Zamtel Kwacha</label>
+            <label><input type="radio" name="shopPay" value="Cash" /> Cash</label>
+            <label class="is-hold"><input type="radio" name="shopPay" value="MTN" disabled /> MTN · On hold</label>
           </div>
         </fieldset>
       </form>
-      <p class="community-note">Copy the enquiry note if you want, then open the Plantman WhatsApp Community. Join the <strong>General</strong> group and post your enquiry there. Visitors cannot join other groups directly. Once there is business to discuss, the team either moves to a private chat or approves and adds you to the relevant topic group.</p>
-      <div class="wa-preview" id="hireNotePreview"></div>
+      <div class="wa-preview" id="shopNotePreview"></div>
       <div class="hire-actions">
-        <button type="button" class="btn" id="hireCopyNote" data-copy-label="Copy enquiry note">Copy enquiry note</button>
-        <a class="btn btn-primary" id="hireCommunityLink" href="https://chat.whatsapp.com/KlzG7qubkBb25fTcP6VQLL" target="_blank" rel="noopener">Open WhatsApp Community</a>
+        <button type="button" class="btn" id="shopCopyNote">Copy WhatsApp message</button>
+        <a class="btn btn-primary" id="shopCommunityLink" href="https://chat.whatsapp.com/KlzG7qubkBb25fTcP6VQLL" target="_blank" rel="noopener">Open WhatsApp Community</a>
       </div>
-      <p class="copy-status" id="hireCopyStatus" aria-live="polite"></p>
+      <p class="copy-status" id="shopCopyStatus" aria-live="polite"></p>
     </div>
   </aside>
 
-  <aside class="panel" id="drawerProcess" role="dialog" aria-modal="true" aria-labelledby="processDrawerTitle" tabindex="-1">
+
+  <aside class="panel" id="drawerSiteAnalysis" role="dialog" aria-modal="true" aria-labelledby="siteAnalysisTitle" tabindex="-1">
     <div class="panel-head">
-      <h2 id="processDrawerTitle">Five-step process</h2>
+      <h2 id="siteAnalysisTitle">Site analysis</h2>
       <button type="button" class="btn close-btn" data-close>Close</button>
     </div>
-    <ol class="service-list">
-      <li><strong>Inquiry</strong> — Tell us your needs.</li>
-      <li><strong>Site Assessment</strong> — We inspect and advise.</li>
-      <li><strong>Proposal / Quote</strong> — We send a custom plan.</li>
-      <li><strong>Installation / Delivery</strong> — We build or deliver the agreed work.</li>
-      <li><strong>Aftercare / Maintenance</strong> — Ongoing maintenance and support.</li>
-    </ol>
+    <div class="site-progress">
+      <p id="siteStepLabel">Step 1 of 4: Book</p>
+      <div class="wizard-track" role="progressbar" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1" aria-labelledby="siteStepLabel">
+        <div class="wizard-fill" id="siteProgressFill"></div>
+      </div>
+    </div>
+    <div class="site-step" id="siteStep1">
+      <h3>Book a visit</h3>
+      <form class="site-form" id="siteBookForm">
+        <label for="siteName">Name</label>
+        <input id="siteName" type="text" autocomplete="name" />
+        <label for="siteArea">General area or suburb</label>
+        <input id="siteArea" type="text" placeholder="Kabulonga, Chalala" />
+        <label for="siteProperty">Property type</label>
+        <select id="siteProperty">
+          <option value="">Select</option>
+          <option>Home</option>
+          <option>Office</option>
+          <option>Hospitality</option>
+          <option>Other</option>
+        </select>
+        <label for="siteDate">Preferred date</label>
+        <input id="siteDate" type="date" />
+      </form>
+    </div>
+    <div class="site-step" id="siteStep2" hidden>
+      <h3>Deposit</h3>
+      <p>A 60% deposit of the site analysis fee is required before the visit.</p>
+      <p id="siteFeeText">Site analysis fee: K500. 60% deposit: K300, balance K200 on the day of the visit</p>
+      <p id="siteDepositText" hidden></p>
+      <fieldset>
+        <legend>Payment mode</legend>
+        <div class="pay-pills">
+          <label><input type="radio" name="sitePay" value="Airtel Money" /> Airtel Money</label>
+          <label><input type="radio" name="sitePay" value="Zamtel Kwacha" /> Zamtel Kwacha</label>
+          <label><input type="radio" name="sitePay" value="Cash" /> Cash</label>
+          <label class="is-hold"><input type="radio" name="sitePay" value="MTN" disabled /> MTN · On hold</label>
+        </div>
+      </fieldset>
+      <p>Airtel Money <strong>0773002136</strong> or Zamtel Kwacha <strong>0957 704 466</strong>.</p>
+      <div class="hire-actions">
+        <button type="button" class="btn" data-copy="0773002136" data-copy-label="Copy number">Copy Airtel number</button>
+        <button type="button" class="btn" data-copy="0957704466" data-copy-label="Copy number">Copy Zamtel number</button>
+        <a class="btn btn-primary" href="tel:*115%23">Dial *115#</a>
+      </div>
+      <p>Send proof of payment in the WhatsApp Community. Plantman Scapes confirms payment before the visit.</p>
+    </div>
+    <div class="site-step" id="siteStep3" hidden>
+      <h3>Pre-visit checklist</h3>
+      <p class="check-meter"><strong id="siteCheckCount">0 of 12 ready</strong></p>
+      <div class="check-list" id="siteCheckList"></div>
+    </div>
+    <div class="site-step" id="siteStep4" hidden>
+      <h3>What we will ask when we arrive</h3>
+      <ul class="service-list">
+        <li>How do we access the site, and where can we park?</li>
+        <li>What is the approximate size, and where are the boundaries?</li>
+        <li>Where is the water source, and how is the pressure?</li>
+        <li>Which areas get sun, and which stay in shade?</li>
+        <li>Where does water collect or drain poorly?</li>
+        <li>Which trees or plants should stay?</li>
+        <li>Are there underground pipes or cables?</li>
+        <li>How would you describe the soil?</li>
+        <li>What budget range and style should we plan around?</li>
+        <li>Are pets or children using the space, and what timeline do you have?</li>
+      </ul>
+    </div>
+    <div class="site-step" id="siteStep5" hidden>
+      <h3>WhatsApp summary</h3>
+      <div class="wa-preview" id="siteNotePreview"></div>
+      <div class="hire-actions">
+        <button type="button" class="btn" id="siteCopyNote">Copy WhatsApp message</button>
+        <a class="btn btn-primary" href="https://chat.whatsapp.com/KlzG7qubkBb25fTcP6VQLL" target="_blank" rel="noopener">Open WhatsApp Community</a>
+      </div>
+      <p class="copy-status" id="siteCopyStatus" aria-live="polite"></p>
+    </div>
+    <div class="wizard-nav">
+      <button type="button" class="btn" id="siteBackBtn">Back</button>
+      <button type="button" class="btn btn-primary" id="siteNextBtn">Continue</button>
+    </div>
   </aside>
+
+  <div class="photo-lightbox" id="photoLightbox" hidden>
+    <button type="button" class="btn close-btn" id="lightboxClose">Close</button>
+    <img id="lightboxImage" alt="" />
+  </div>
 
   <aside class="panel" id="drawerProof" role="dialog" aria-modal="true" aria-labelledby="proofDrawerTitle" tabindex="-1">
     <div class="panel-head">
@@ -1714,7 +1704,7 @@
         </div>
         <fieldset>
           <legend>Payment preference</legend>
-          <div class="wizard-pay">
+          <div class="pay-pills wizard-pay">
             <label><input type="radio" name="wizardPay" value="Mobile Money" /> Mobile Money</label>
             <label><input type="radio" name="wizardPay" value="Cash" /> Cash</label>
           </div>
@@ -1778,14 +1768,6 @@
         </div>
       </div>
     </details>
-    <div class="social-block">
-      <h3>Official social</h3>
-      <div class="social-links">
-        <a class="btn" href="https://www.youtube.com/@PLANTMANTV" target="_blank" rel="noopener noreferrer" aria-label="Plantman on YouTube">YouTube</a>
-        <a class="btn" href="https://www.instagram.com/plantmanscapes/" target="_blank" rel="noopener noreferrer" aria-label="Plantman Scapes on Instagram">Plantman Scapes</a>
-        <a class="btn" href="https://www.instagram.com/plantman_universe_/" target="_blank" rel="noopener noreferrer" aria-label="Plantman Universe on Instagram">Plantman Universe</a>
-      </div>
-    </div>
   </div>
 
   <div class="panel" id="waPreview" role="dialog" aria-modal="true" aria-labelledby="waPreviewTitle" tabindex="-1">
@@ -1838,8 +1820,8 @@
         { keys: ["locat", "where", "kasama", "lusaka", "zambia"], text: "We operate in New Kasama, Lusaka (Zambia). Service availability is confirmed during inquiry." },
         { keys: ["yardcare", "yard care", "mow", "maintenance"], text: "YardCare is offered as Essential, Premium, and Signature. Scope, schedule, and pricing are determined after a site assessment." },
         { keys: ["quote", "price", "cost", "how do i"], text: "Open Contact, join the Plantman WhatsApp Community, and post your enquiry in the General group. You can also email andresakala2000@gmail.com or georgembofwana3@gmail.com. We arrange a site assessment before quoting." },
-        { keys: ["greenhouse", "nursery", "catalogue", "stock", "plant price"], text: "Yes. Open Greenhouse Stock for the current catalogue and listed prices. Confirm availability when you enquire. Princess Bougainvillea is price on enquiry." },
-        { keys: ["hire", "rent"], text: "Yes. Plants for Hire covers hire-ready palms, statement trees, and feature plants. Hire quote on enquiry." },
+        { keys: ["greenhouse", "nursery", "catalogue", "stock", "plant price"], text: "Yes. Open Plant Shop for the current catalogue, listed buy prices, and hire requests. Confirm availability when you enquire. Princess Bougainvillea is price on enquiry." },
+        { keys: ["hire", "rent"], text: "Yes. Open Plant Shop, choose Hire on a plant card, and send the basket through WhatsApp. Hire quote on enquiry." },
         { keys: ["portfolio", "work", "photo", "project", "see your work"], text: "Open the portfolio drawer to see completed hardscaping, paving, lawn transformations, and site works across Lusaka and Zambia, including projects in Hillcrest, Ndola." },
         { keys: ["whatsapp", "contact", "phone", "email"], text: "Open Contact and use the WhatsApp Community link. Join the General group to make your enquiry. Visitors cannot join other groups directly. Once there is business to discuss, the team either moves to a private chat or approves and adds you to the relevant topic group. Email lines are andresakala2000@gmail.com and georgembofwana3@gmail.com." },
         { keys: ["landscap", "hardscape", "softscape", "blueprint", "yard design"], text: "Landscaping covers hardscapes and softscapes. The steps shown are site analysis, aesthetic yard design, and design blueprints, followed by installation." },
@@ -1871,7 +1853,6 @@
           panel.classList.remove("is-open");
           panel.setAttribute("aria-hidden", "true");
         }
-        resetHireIntake();
         const emailDisclosure = document.getElementById("emailDisclosure");
         if (emailDisclosure) emailDisclosure.open = false;
         backdrop.classList.remove("is-open");
@@ -1883,6 +1864,257 @@
         activeId = null;
         opener = null;
         if (returnTo && typeof returnTo.focus === "function") returnTo.focus();
+      }
+
+
+      const SITE_ANALYSIS_FEE_ZMW = 500;
+      const extraPlantPhotos = {
+        "Fishtail Palm": ["./catalogue-photos/fishtail-palm.jpg", "./services/real/nursery-fishtail-palm.jpg"]
+      };
+      const shopBasket = [];
+      let shopNote = "";
+
+      function plantPhotoList(name) {
+        if (extraPlantPhotos[name]) return extraPlantPhotos[name];
+        return plantPhotos[name] ? [plantPhotos[name]] : [];
+      }
+
+      function openLightbox(src, alt) {
+        const box = document.getElementById("photoLightbox");
+        const img = document.getElementById("lightboxImage");
+        if (!box || !img || !src) return;
+        img.src = src;
+        img.alt = alt || "";
+        box.hidden = false;
+        box.classList.add("is-open");
+      }
+      function closeLightbox() {
+        const box = document.getElementById("photoLightbox");
+        if (!box) return;
+        box.classList.remove("is-open");
+        box.hidden = true;
+      }
+
+      function enhanceShopCards() {
+        document.querySelectorAll("#stockGrid .plant-card").forEach((card) => {
+          if (card.getAttribute("data-shop-ready")) return;
+          card.setAttribute("data-shop-ready", "true");
+          const name = card.getAttribute("data-name") || "";
+          const priceEl = card.querySelector(".plant-price");
+          const price = priceEl ? priceEl.textContent.trim() : "Price confirmed on enquiry";
+          if (priceEl && /price on enquiry/i.test(price)) priceEl.textContent = "Price confirmed on enquiry";
+          const img = card.querySelector("img");
+          if (img) {
+            img.addEventListener("click", (event) => {
+              event.stopPropagation();
+              openLightbox(img.getAttribute("src") || plantPhotos[name], name);
+            });
+          }
+          const photos = plantPhotoList(name);
+          if (photos.length > 1) {
+            const extra = document.createElement("div");
+            extra.className = "plant-extra";
+            photos.forEach((src) => {
+              const thumb = document.createElement("img");
+              thumb.setAttribute("data-src", src);
+              thumb.alt = name;
+              thumb.width = 56;
+              thumb.height = 42;
+              thumb.loading = "lazy";
+              thumb.addEventListener("click", (event) => {
+                event.stopPropagation();
+                openLightbox(src, name);
+              });
+              extra.appendChild(thumb);
+            });
+            card.insertBefore(extra, card.querySelector(".plant-copy"));
+          }
+          const copy = card.querySelector(".plant-copy");
+          const mode = document.createElement("div");
+          mode.className = "shop-mode";
+          mode.innerHTML = '<button type="button" class="chip is-active" data-mode="buy">Buy</button><button type="button" class="chip" data-mode="hire">Hire</button>';
+          const qty = document.createElement("input");
+          qty.type = "number";
+          qty.min = "1";
+          qty.value = "1";
+          qty.setAttribute("aria-label", "Quantity for " + name);
+          const add = document.createElement("button");
+          add.type = "button";
+          add.className = "btn btn-primary";
+          add.textContent = "Add to basket";
+          const hireNote = document.createElement("p");
+          hireNote.className = "hire-note";
+          hireNote.hidden = true;
+          hireNote.textContent = "Hire quote on enquiry";
+          mode.querySelectorAll("button").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              mode.querySelectorAll("button").forEach((other) => other.classList.toggle("is-active", other === btn));
+              const hire = btn.getAttribute("data-mode") === "hire";
+              hireNote.hidden = !hire;
+              if (priceEl) priceEl.hidden = hire;
+            });
+          });
+          add.addEventListener("click", () => {
+            const active = mode.querySelector("button.is-active");
+            const selectedMode = active ? active.getAttribute("data-mode") : "buy";
+            shopBasket.push({
+              name: name,
+              mode: selectedMode,
+              qty: Math.max(1, parseInt(qty.value, 10) || 1),
+              price: selectedMode === "hire" ? "Hire quote on enquiry" : (priceEl ? priceEl.textContent.trim() : "Price confirmed on enquiry")
+            });
+            renderShopBasket();
+          });
+          copy.appendChild(mode);
+          copy.appendChild(hireNote);
+          copy.appendChild(qty);
+          copy.appendChild(add);
+        });
+      }
+
+      function renderShopBasket() {
+        const list = document.getElementById("shopBasketList");
+        const hireFields = document.getElementById("shopHireFields");
+        if (!list) return;
+        if (!shopBasket.length) {
+          list.innerHTML = "<p>No plants selected yet.</p>";
+        } else {
+          list.innerHTML = shopBasket.map((item, index) => '<div class="basket-item"><span>' + item.mode.toUpperCase() + " · " + item.name + " × " + item.qty + " · " + item.price + '</span><button type="button" class="btn" data-remove-basket="' + index + '">Remove</button></div>').join("");
+        }
+        if (hireFields) hireFields.hidden = !shopBasket.some((item) => item.mode === "hire");
+        refreshShopNote();
+      }
+
+      function refreshShopNote() {
+        const name = (document.getElementById("shopName") || {}).value || "";
+        const area = (document.getElementById("shopArea") || {}).value || "";
+        const pay = document.querySelector('input[name="shopPay"]:checked');
+        const start = (document.getElementById("shopHireStart") || {}).value || "";
+        const end = (document.getElementById("shopHireEnd") || {}).value || "";
+        const duration = (document.getElementById("shopHireDuration") || {}).value || "";
+        const eventPlace = (document.getElementById("shopEvent") || {}).value || "";
+        const lines = ["Hello Plantman Scapes, I would like to place a Plant Shop request."];
+        lines.push("Name: " + (name.trim() || "Not provided"));
+        lines.push("Area: " + (area.trim() || "Not provided"));
+        shopBasket.forEach((item) => {
+          lines.push((item.mode === "hire" ? "Hire" : "Buy") + ": " + item.name + " x" + item.qty + " (" + item.price + ")");
+        });
+        if (shopBasket.some((item) => item.mode === "hire")) {
+          lines.push("Hire dates: " + (start || "to be confirmed") + " to " + (end || "to be confirmed"));
+          if (duration.trim()) lines.push("Duration: " + duration.trim());
+          lines.push("Event or location: " + (eventPlace.trim() || area.trim() || "to be confirmed"));
+        }
+        lines.push("Payment: " + (pay ? pay.value : "to be confirmed"));
+        shopNote = lines.join("\n");
+        const preview = document.getElementById("shopNotePreview");
+        if (preview) preview.textContent = shopNote;
+      }
+
+      const CHECKLIST = [
+        ["access", "Site access and parking", "Note the gate, driveway, and where a vehicle can stop."],
+        ["size", "Approximate size and boundaries", "A rough length and width is enough for the first visit."],
+        ["water", "Water source and pressure", "Say whether there is a tap, tank, or borehole."],
+        ["sun", "Sun and shade areas", "Mark the brightest and shadiest parts of the yard."],
+        ["drain", "Drainage or flooding spots", "Note where water sits after rain."],
+        ["keep", "Existing trees and plants to keep", "Point out anything that should stay."],
+        ["utilities", "Utilities, underground pipes and cables", "Share any known lines before digging."],
+        ["soil", "Soil condition", "Sandy, clay, rocky, or mixed is useful."],
+        ["budget", "Budget range", "A range helps us plan the visit."],
+        ["style", "Style inspiration photos", "You can send photos later in WhatsApp."],
+        ["pets", "Pets and children", "Tell us who uses the space."],
+        ["timeline", "Timeline", "A preferred start window is enough."]
+      ];
+      let siteStep = 1;
+
+      function loadChecklist() {
+        try { return JSON.parse(localStorage.getItem("plantman-site-analysis-checklist") || "{}"); }
+        catch (err) { return {}; }
+      }
+      function saveChecklist(state) {
+        localStorage.setItem("plantman-site-analysis-checklist", JSON.stringify(state));
+      }
+      function renderChecklist() {
+        const wrap = document.getElementById("siteCheckList");
+        if (!wrap) return;
+        const state = loadChecklist();
+        wrap.innerHTML = "";
+        CHECKLIST.forEach((item) => {
+          const label = document.createElement("label");
+          const input = document.createElement("input");
+          input.type = "checkbox";
+          input.checked = Boolean(state[item[0]]);
+          input.addEventListener("change", () => {
+            const next = loadChecklist();
+            next[item[0]] = input.checked;
+            saveChecklist(next);
+            updateCheckCount();
+          });
+          const text = document.createElement("span");
+          text.innerHTML = "<strong>" + item[1] + "</strong><span class='tip'>" + item[2] + "</span>";
+          label.appendChild(input);
+          label.appendChild(text);
+          wrap.appendChild(label);
+        });
+        updateCheckCount();
+      }
+      function updateCheckCount() {
+        const state = loadChecklist();
+        const done = CHECKLIST.filter((item) => state[item[0]]).length;
+        const el = document.getElementById("siteCheckCount");
+        if (el) el.textContent = done + " of " + CHECKLIST.length + " ready";
+      }
+      function siteFeeSummary() {
+        if (SITE_ANALYSIS_FEE_ZMW == null) return "Fee confirmed by Plantman Scapes";
+        const deposit = Math.round(SITE_ANALYSIS_FEE_ZMW * 0.6);
+        const balance = SITE_ANALYSIS_FEE_ZMW - deposit;
+        return "Site analysis fee: K" + SITE_ANALYSIS_FEE_ZMW + ". 60% deposit: K" + deposit + ", balance K" + balance + " on the day of the visit";
+      }
+      function feeCopy() {
+        const feeEl = document.getElementById("siteFeeText");
+        const depEl = document.getElementById("siteDepositText");
+        if (feeEl) feeEl.textContent = siteFeeSummary();
+        if (depEl) {
+          depEl.hidden = true;
+          depEl.textContent = "";
+        }
+      }
+      function siteNoteText() {
+        const state = loadChecklist();
+        const ready = CHECKLIST.filter((item) => state[item[0]]).map((item) => item[1]);
+        return [
+          "Hello Plantman Scapes, I would like to book a site analysis.",
+          "Name: " + ((document.getElementById("siteName") || {}).value || "Not provided"),
+          "Area: " + ((document.getElementById("siteArea") || {}).value || "Not provided"),
+          "Property type: " + ((document.getElementById("siteProperty") || {}).value || "Not provided"),
+          "Preferred date: " + ((document.getElementById("siteDate") || {}).value || "Not provided"),
+          siteFeeSummary(),
+          "Payment: " + ((document.querySelector('input[name="sitePay"]:checked') || {}).value || "to be confirmed"),
+          "Checklist ready: " + (ready.length ? ready.join(", ") : "none yet"),
+          "I will send proof of payment in the WhatsApp Community. I understand Plantman Scapes confirms payment before the visit."
+        ].join("\n");
+      }
+      function showSiteStep(step) {
+        siteStep = step;
+        for (let i = 1; i <= 5; i += 1) {
+          const el = document.getElementById("siteStep" + i);
+          if (el) el.hidden = i !== step;
+        }
+        const labels = ["", "Step 1 of 4: Book", "Step 2 of 4: Deposit", "Step 3 of 4: Checklist", "Step 4 of 4: On-site questions", "Summary"];
+        const label = document.getElementById("siteStepLabel");
+        if (label) label.textContent = labels[step];
+        const fill = document.getElementById("siteProgressFill");
+        if (fill) fill.style.width = Math.min(step, 4) * 25 + "%";
+        const back = document.getElementById("siteBackBtn");
+        const next = document.getElementById("siteNextBtn");
+        if (back) back.hidden = step === 1;
+        if (next) next.textContent = step >= 4 ? (step === 5 ? "Done" : "See summary") : "Continue";
+        if (next) next.hidden = step === 5;
+        if (step === 2) feeCopy();
+        if (step === 3) renderChecklist();
+        if (step === 5) {
+          const preview = document.getElementById("siteNotePreview");
+          if (preview) preview.textContent = siteNoteText();
+        }
       }
 
       function hydratePlantPhotos(panel) {
@@ -1901,10 +2133,16 @@
       }
 
       function openOverlay(id, trigger) {
+        if (id === "drawerStock" || id === "drawerHire") id = "drawerShop";
         const panel = overlays[id];
         if (!panel) return;
-        if (id === "drawerStock" || id === "drawerHire") hydratePlantPhotos(panel);
-        if (id === "drawerHire") resetHireIntake();
+        if (id === "drawerShop" || id === "drawerStock" || id === "drawerHire") {
+          if (id !== "drawerShop") id = "drawerShop";
+          hydratePlantPhotos(overlays.drawerShop);
+          enhanceShopCards();
+          hydrateDrawerPhotos(overlays.drawerShop);
+        }
+        if (id === "drawerSiteAnalysis") showSiteStep(1);
         if (id === "enquiryWizard" && !wizardLaunching) resetWizard();
         hydrateDrawerPhotos(panel);
         const keepOpener = activeId ? opener : (trigger || document.activeElement);
@@ -2027,88 +2265,47 @@
       });
       backdrop.addEventListener("click", closeOverlay);
 
-      const hireListView = document.getElementById("hireListView");
-      const hireIntakeView = document.getElementById("hireIntakeView");
-      const hireIntakePlant = document.getElementById("hireIntakePlant");
-      const hireLocation = document.getElementById("hireLocation");
-      const hireQuantity = document.getElementById("hireQuantity");
-      const hireNotePreview = document.getElementById("hireNotePreview");
-      const hireCopyNote = document.getElementById("hireCopyNote");
-      let hirePlantName = "";
-      let hireNote = "";
 
-      function resetHireIntake() {
-        hirePlantName = "";
-        hireNote = "";
-        if (hireListView) hireListView.hidden = false;
-        if (hireIntakeView) hireIntakeView.hidden = true;
-        const form = document.getElementById("hireIntakeForm");
-        if (form) form.reset();
-        if (hireNotePreview) hireNotePreview.textContent = "";
-        const status = document.getElementById("hireCopyStatus");
-        if (status) status.textContent = "";
-        const title = document.getElementById("hireTitle");
-        if (title) title.textContent = "Plants for Hire";
-      }
-
-      function hireNoteText() {
-        const location = (hireLocation && hireLocation.value.trim()) || "to be confirmed";
-        const quantity = (hireQuantity && hireQuantity.value.trim()) || "to be confirmed";
-        const pay = document.querySelector('input[name="hirePay"]:checked');
-        const payment = pay ? pay.value : "to be confirmed";
-        return "Hello Plantman Scapes, I would like to hire " + hirePlantName + ".\nLocation: " + location + "\nQuantity: " + quantity + "\nPayment method: " + payment + ".";
-      }
-
-      function refreshHireNote() {
-        hireNote = hireNoteText();
-        if (hireNotePreview) hireNotePreview.textContent = hireNote;
-      }
-
-      function openHireIntake(card) {
-        hirePlantName = card.getAttribute("data-name") || (card.querySelector("h3") && card.querySelector("h3").textContent) || "this plant";
-        if (hireListView) hireListView.hidden = true;
-        if (hireIntakeView) hireIntakeView.hidden = false;
-        if (hireIntakePlant) hireIntakePlant.textContent = hirePlantName;
-        const title = document.getElementById("hireTitle");
-        if (title) title.textContent = "Request hire";
-        refreshHireNote();
-        if (hireLocation) hireLocation.focus();
-        const drawer = document.getElementById("drawerHire");
-        if (drawer) drawer.scrollTop = 0;
-      }
-
-      document.querySelectorAll("#drawerHire .hire-card").forEach((card) => {
-        card.addEventListener("click", () => openHireIntake(card));
-        card.addEventListener("keydown", (event) => {
-          if (event.key === "Enter" || event.key === " ") {
-            event.preventDefault();
-            openHireIntake(card);
-          }
-        });
+      document.getElementById("shopBasketList") && document.getElementById("shopBasketList").addEventListener("click", (event) => {
+        const btn = event.target.closest("[data-remove-basket]");
+        if (!btn) return;
+        shopBasket.splice(Number(btn.getAttribute("data-remove-basket")), 1);
+        renderShopBasket();
       });
-      const hireBackBtn = document.getElementById("hireBackBtn");
-      if (hireBackBtn) hireBackBtn.addEventListener("click", () => {
-        resetHireIntake();
-        const firstCard = document.querySelector("#drawerHire .hire-card");
-        if (firstCard) firstCard.focus();
-      });
-      const hireForm = document.getElementById("hireIntakeForm");
-      if (hireForm) {
-        hireForm.addEventListener("input", refreshHireNote);
-        hireForm.addEventListener("change", refreshHireNote);
-        hireForm.addEventListener("submit", (event) => {
-          event.preventDefault();
-          refreshHireNote();
-        });
+      const shopForm = document.getElementById("shopCheckoutForm");
+      if (shopForm) {
+        shopForm.addEventListener("input", refreshShopNote);
+        shopForm.addEventListener("change", refreshShopNote);
       }
-      if (hireCopyNote) {
-        hireCopyNote.addEventListener("click", () => {
-          refreshHireNote();
-          copyText(hireNote).then((ok) => {
-            if (ok) flashCopied(hireCopyNote, document.getElementById("hireCopyStatus"));
+      const shopCopyNote = document.getElementById("shopCopyNote");
+      if (shopCopyNote) {
+        shopCopyNote.addEventListener("click", () => {
+          refreshShopNote();
+          copyText(shopNote).then((ok) => {
+            if (ok) flashCopied(shopCopyNote, document.getElementById("shopCopyStatus"));
           });
         });
       }
+      document.querySelectorAll(".decor-photo").forEach((img) => {
+        img.addEventListener("click", () => openLightbox(img.getAttribute("src") || img.getAttribute("data-src"), img.alt));
+      });
+      const lightboxClose = document.getElementById("lightboxClose");
+      if (lightboxClose) lightboxClose.addEventListener("click", closeLightbox);
+      const lightbox = document.getElementById("photoLightbox");
+      if (lightbox) lightbox.addEventListener("click", (event) => { if (event.target === lightbox) closeLightbox(); });
+      const siteBackBtn = document.getElementById("siteBackBtn");
+      const siteNextBtn = document.getElementById("siteNextBtn");
+      if (siteBackBtn) siteBackBtn.addEventListener("click", () => showSiteStep(Math.max(1, siteStep - 1)));
+      if (siteNextBtn) siteNextBtn.addEventListener("click", () => showSiteStep(Math.min(5, siteStep + 1)));
+      const siteCopyNote = document.getElementById("siteCopyNote");
+      if (siteCopyNote) {
+        siteCopyNote.addEventListener("click", () => {
+          copyText(siteNoteText()).then((ok) => {
+            if (ok) flashCopied(siteCopyNote, document.getElementById("siteCopyStatus"));
+          });
+        });
+      }
+      renderShopBasket();
 
       const WIZARD_SERVICES = {
         landscapes: "Plantman Landscapes and Grounds Management",
@@ -2385,10 +2582,8 @@
         if (!activeId) return;
         if (event.key === "Escape") {
           event.preventDefault();
-          if (activeId === "drawerHire" && hireIntakeView && !hireIntakeView.hidden) {
-            resetHireIntake();
-            const firstCard = document.querySelector("#drawerHire .hire-card");
-            if (firstCard) firstCard.focus();
+          if (document.getElementById("photoLightbox") && document.getElementById("photoLightbox").classList.contains("is-open")) {
+            closeLightbox();
             return;
           }
           closeOverlay();
