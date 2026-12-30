@@ -1333,8 +1333,8 @@
     <div class="site-step" id="siteStep2" hidden>
       <h3>Deposit</h3>
       <p>A 60% deposit of the site analysis fee is required before the visit.</p>
-      <p id="siteFeeText">Fee confirmed by Plantman Scapes</p>
-      <p id="siteDepositText">Deposit amount confirmed by Plantman Scapes</p>
+      <p id="siteFeeText">Site analysis fee: K500. 60% deposit: K300, balance K200 on the day of the visit</p>
+      <p id="siteDepositText" hidden></p>
       <p>Pay by Airtel Money <strong>0773002136</strong> or Zamtel Kwacha <strong>0957 704 466</strong>, or cash.</p>
       <div class="hire-actions">
         <button type="button" class="btn" data-copy="0773002136" data-copy-label="Copy number">Copy Airtel number</button>
@@ -1861,7 +1861,7 @@
       }
 
 
-      const SITE_ANALYSIS_FEE_ZMW = null;
+      const SITE_ANALYSIS_FEE_ZMW = 500;
       const extraPlantPhotos = {
         "Fishtail Palm": ["./catalogue-photos/fishtail-palm.jpg", "./services/real/nursery-fishtail-palm.jpg"]
       };
@@ -2057,16 +2057,19 @@
         const el = document.getElementById("siteCheckCount");
         if (el) el.textContent = done + " of " + CHECKLIST.length + " ready";
       }
+      function siteFeeSummary() {
+        if (SITE_ANALYSIS_FEE_ZMW == null) return "Fee confirmed by Plantman Scapes";
+        const deposit = Math.round(SITE_ANALYSIS_FEE_ZMW * 0.6);
+        const balance = SITE_ANALYSIS_FEE_ZMW - deposit;
+        return "Site analysis fee: K" + SITE_ANALYSIS_FEE_ZMW + ". 60% deposit: K" + deposit + ", balance K" + balance + " on the day of the visit";
+      }
       function feeCopy() {
         const feeEl = document.getElementById("siteFeeText");
         const depEl = document.getElementById("siteDepositText");
-        if (SITE_ANALYSIS_FEE_ZMW == null) {
-          if (feeEl) feeEl.textContent = "Fee confirmed by Plantman Scapes";
-          if (depEl) depEl.textContent = "Deposit amount confirmed by Plantman Scapes";
-        } else {
-          const deposit = Math.round(SITE_ANALYSIS_FEE_ZMW * 0.6);
-          if (feeEl) feeEl.textContent = "Site analysis fee: K" + SITE_ANALYSIS_FEE_ZMW;
-          if (depEl) depEl.textContent = "60% deposit: K" + deposit;
+        if (feeEl) feeEl.textContent = siteFeeSummary();
+        if (depEl) {
+          depEl.hidden = true;
+          depEl.textContent = "";
         }
       }
       function siteNoteText() {
@@ -2078,7 +2081,7 @@
           "Area: " + ((document.getElementById("siteArea") || {}).value || "Not provided"),
           "Property type: " + ((document.getElementById("siteProperty") || {}).value || "Not provided"),
           "Preferred date: " + ((document.getElementById("siteDate") || {}).value || "Not provided"),
-          SITE_ANALYSIS_FEE_ZMW == null ? "Fee: confirmed by Plantman Scapes" : "Fee: K" + SITE_ANALYSIS_FEE_ZMW + "; 60% deposit: K" + Math.round(SITE_ANALYSIS_FEE_ZMW * 0.6),
+          siteFeeSummary(),
           "Checklist ready: " + (ready.length ? ready.join(", ") : "none yet"),
           "I will send proof of payment in the WhatsApp Community. I understand Plantman Scapes confirms payment before the visit."
         ].join("\n");
