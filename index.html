@@ -1633,8 +1633,9 @@
           </select>
         </div>
         <div>
-          <label for="wizardLocation">Area or location</label>
-          <input id="wizardLocation" name="location" type="text" autocomplete="address-level2" placeholder="Lusaka neighbourhood, venue, or site" />
+          <label for="wizardLocation">Area or suburb, e.g. Kabulonga, Chalala</label>
+          <input id="wizardLocation" name="location" type="text" autocomplete="address-level2" placeholder="Kabulonga, Chalala" aria-describedby="wizardLocationHelp" />
+          <p class="wizard-hint" id="wizardLocationHelp">Share only the general area. Do not put a full address, plot, or street in the WhatsApp group.</p>
         </div>
         <div>
           <label for="wizardProperty">Property type</label>
@@ -1667,19 +1668,11 @@
 
     <div class="wizard-step" id="wizardStep3" hidden>
       <h3 id="wizardStep3Title" tabindex="-1">Contact details</h3>
-      <p class="wizard-hint">Name and phone are required so the team can follow up. Email is optional.</p>
+      <p class="wizard-hint">Name is required. Phone and email stay out of the WhatsApp group message.</p>
       <form class="wizard-form" id="wizardContactForm">
         <div>
           <label for="wizardName">Name</label>
           <input id="wizardName" name="name" type="text" autocomplete="name" required />
-        </div>
-        <div>
-          <label for="wizardPhone">Phone</label>
-          <input id="wizardPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="0977 000 000" />
-        </div>
-        <div>
-          <label for="wizardEmail">Email (optional)</label>
-          <input id="wizardEmail" name="email" type="email" autocomplete="email" />
         </div>
       </form>
     </div>
@@ -1687,6 +1680,7 @@
     <div class="wizard-step" id="wizardStep4" hidden>
       <h3 id="wizardStep4Title" tabindex="-1">Review your enquiry</h3>
       <p class="community-note">Copy the enquiry if you want, then open the Plantman WhatsApp Community. Join the <strong>General</strong> group and paste your enquiry there. Visitors cannot join other groups directly. Once there is business to discuss, the team either moves to a private chat or approves and adds you to the relevant topic group.</p>
+      <p class="community-note">For your privacy, don't add your phone number or address to the group message. Our team will move to a private chat for those details.</p>
       <dl class="wizard-summary" id="wizardSummary"></dl>
       <div class="wa-preview" id="wizardNotePreview"></div>
       <div class="wizard-actions">
@@ -2170,14 +2164,12 @@
         const other = wizardValue("wizardOtherService");
         const rows = [
           ["Services", wizardServicesLabel()],
-          ["Area or location", wizardValue("wizardLocation") || "Not provided"],
+          ["Area or suburb", wizardValue("wizardLocation") || "Not provided"],
           ["Property type", wizardValue("wizardProperty") || "Not provided"],
           ["Rough size or quantity", wizardValue("wizardSize") || "Not provided"],
           ["Preferred timing", wizardValue("wizardTiming") || "Not provided"],
           ["Payment preference", selectedWizardPay() || "Not provided"],
-          ["Name", wizardValue("wizardName") || "Not provided"],
-          ["Phone", wizardValue("wizardPhone") || "Not provided"],
-          ["Email", wizardValue("wizardEmail") || "Not provided"]
+          ["Name", wizardValue("wizardName") || "Not provided"]
         ];
         if (wizardHasService("other")) rows.splice(1, 0, ["Other service", other || "Not provided"]);
         if (wizardHasService("landscapes") && wizardDetail) rows.splice(1, 0, ["Request", wizardDetail]);
@@ -2244,7 +2236,7 @@
         }
         if (wizardStep === 2) {
           if (!wizardValue("wizardLocation")) {
-            setWizardError("Please enter an area or location in Lusaka or elsewhere.");
+            setWizardError("Please enter a general area or suburb, such as Kabulonga or Chalala.");
             const field = document.getElementById("wizardLocation");
             if (field) field.focus();
             return false;
@@ -2258,24 +2250,9 @@
         }
         if (wizardStep === 3) {
           const name = wizardValue("wizardName");
-          const phone = wizardValue("wizardPhone");
-          const email = wizardValue("wizardEmail");
-          const digits = phone.replace(/\D/g, "");
           if (!name) {
             setWizardError("Please enter your name.");
             const field = document.getElementById("wizardName");
-            if (field) field.focus();
-            return false;
-          }
-          if (!phone || digits.length < 9) {
-            setWizardError("Please enter a phone number with at least 9 digits.");
-            const field = document.getElementById("wizardPhone");
-            if (field) field.focus();
-            return false;
-          }
-          if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-            setWizardError("Please enter a valid email address, or leave email blank.");
-            const field = document.getElementById("wizardEmail");
             if (field) field.focus();
             return false;
           }
