@@ -294,11 +294,6 @@
       background: var(--white); color: var(--ink); font: inherit; padding: 0.7rem 1rem;
     }
     .wizard-form fieldset { border: 0; margin: 0; padding: 0; }
-    .wizard-pay { display: flex; flex-wrap: wrap; gap: 0.55rem; }
-    .wizard-pay label {
-      display: inline-flex; align-items: center; gap: 0.4rem; margin: 0; min-height: 48px;
-      padding: 0.5rem 0.95rem; border: 1.5px solid var(--ink); border-radius: 999px; background: var(--white); cursor: pointer;
-    }
     .wizard-error { color: #8a1c1c; font-weight: 700; margin: 0.35rem 0 0; }
     .wizard-summary { display: grid; gap: 0.55rem; margin: 0.4rem 0 1rem; }
     .wizard-summary div { background: var(--white); border: 1px solid var(--line); border-radius: 16px; padding: 0.75rem 0.9rem; }
@@ -352,13 +347,32 @@
     .basket-item:first-child { border-top: 0; }
     .shop-form { display: grid; gap: 0.75rem; margin: 0.7rem 0; }
     .shop-form label, .site-form label { display: block; font-size: 0.86rem; font-weight: 700; margin-bottom: 0.35rem; }
-    .shop-form input, .shop-form select, .site-form input, .site-form select {
+    .shop-form input[type="text"], .shop-form input[type="number"], .shop-form input[type="date"], .shop-form select,
+    .site-form input[type="text"], .site-form input[type="date"], .site-form select {
       width: 100%; min-height: 44px; border-radius: 999px; border: 1.5px solid var(--ink);
       background: var(--white); color: var(--ink); font: inherit; padding: 0.6rem 1rem;
     }
-    .pay-row { display: flex; flex-wrap: wrap; gap: 0.45rem; }
-    .pay-row label { display: inline-flex; align-items: center; gap: 0.35rem; min-height: 44px; padding: 0.4rem 0.8rem; border: 1.5px solid var(--ink); border-radius: 999px; background: var(--white); }
-    .pay-row label.is-hold { opacity: 0.65; }
+    .shop-form fieldset, .site-step fieldset { border: 0; margin: 0.2rem 0 0; padding: 0; }
+    .shop-form legend, .site-step legend { font-size: 0.86rem; font-weight: 700; margin-bottom: 0.4rem; }
+    .pay-pills, .pay-row, .wizard-pay {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem;
+    }
+    .pay-pills label, .pay-row label, .wizard-pay label {
+      display: flex; align-items: center; gap: 0.4rem; width: 100%; min-height: 52px; margin: 0;
+      padding: 0.5rem 0.65rem; border: 1.5px solid var(--ink); border-radius: 999px;
+      background: var(--white); color: var(--ink); font-size: 0.82rem; font-weight: 700;
+      line-height: 1.2; white-space: nowrap; cursor: pointer;
+    }
+    .pay-pills input[type="radio"], .pay-row input[type="radio"], .wizard-pay input[type="radio"] {
+      width: 1rem; height: 1rem; min-height: 0; margin: 0; padding: 0; flex: 0 0 auto;
+      accent-color: var(--ink); border-radius: 50%;
+    }
+    .pay-pills label:has(input:checked), .pay-row label:has(input:checked), .wizard-pay label:has(input:checked) {
+      background: var(--lime); border-color: var(--ink);
+    }
+    .pay-pills label.is-hold, .pay-row label.is-hold, .wizard-pay label.is-hold {
+      opacity: 0.62; cursor: not-allowed; background: var(--bg-sage);
+    }
     .site-progress { margin: 0 0 1rem; }
     .site-progress p { margin: 0 0 0.4rem; font-weight: 700; }
     .check-list { display: grid; gap: 0.55rem; margin: 0.7rem 0; }
@@ -581,6 +595,7 @@
             <a class="btn" href="https://www.youtube.com/@PLANTMANTV" target="_blank" rel="noopener noreferrer" aria-label="Plantman on YouTube">YouTube</a>
             <a class="btn" href="https://www.instagram.com/plantmanscapes/" target="_blank" rel="noopener noreferrer" aria-label="Plantman Scapes on Instagram">Plantman Scapes</a>
             <a class="btn" href="https://www.instagram.com/plantman_universe_/" target="_blank" rel="noopener noreferrer" aria-label="Plantman Universe on Instagram">Plantman Universe</a>
+            <a class="btn" href="https://www.facebook.com/PLANTMANZM" target="_blank" rel="noopener noreferrer" aria-label="Plantman on Facebook">Facebook</a>
           </div>
         </div>
       </div>
@@ -1282,11 +1297,11 @@
         </div>
         <fieldset>
           <legend>Payment mode</legend>
-          <div class="pay-row">
+          <div class="pay-pills">
             <label><input type="radio" name="shopPay" value="Airtel Money" /> Airtel Money</label>
             <label><input type="radio" name="shopPay" value="Zamtel Kwacha" /> Zamtel Kwacha</label>
             <label><input type="radio" name="shopPay" value="Cash" /> Cash</label>
-            <label class="is-hold"><input type="radio" name="shopPay" value="MTN" disabled /> MTN on hold</label>
+            <label class="is-hold"><input type="radio" name="shopPay" value="MTN" disabled /> MTN · On hold</label>
           </div>
         </fieldset>
       </form>
@@ -1335,7 +1350,16 @@
       <p>A 60% deposit of the site analysis fee is required before the visit.</p>
       <p id="siteFeeText">Site analysis fee: K500. 60% deposit: K300, balance K200 on the day of the visit</p>
       <p id="siteDepositText" hidden></p>
-      <p>Pay by Airtel Money <strong>0773002136</strong> or Zamtel Kwacha <strong>0957 704 466</strong>, or cash.</p>
+      <fieldset>
+        <legend>Payment mode</legend>
+        <div class="pay-pills">
+          <label><input type="radio" name="sitePay" value="Airtel Money" /> Airtel Money</label>
+          <label><input type="radio" name="sitePay" value="Zamtel Kwacha" /> Zamtel Kwacha</label>
+          <label><input type="radio" name="sitePay" value="Cash" /> Cash</label>
+          <label class="is-hold"><input type="radio" name="sitePay" value="MTN" disabled /> MTN · On hold</label>
+        </div>
+      </fieldset>
+      <p>Airtel Money <strong>0773002136</strong> or Zamtel Kwacha <strong>0957 704 466</strong>.</p>
       <div class="hire-actions">
         <button type="button" class="btn" data-copy="0773002136" data-copy-label="Copy number">Copy Airtel number</button>
         <button type="button" class="btn" data-copy="0957704466" data-copy-label="Copy number">Copy Zamtel number</button>
@@ -1690,7 +1714,7 @@
         </div>
         <fieldset>
           <legend>Payment preference</legend>
-          <div class="wizard-pay">
+          <div class="pay-pills wizard-pay">
             <label><input type="radio" name="wizardPay" value="Mobile Money" /> Mobile Money</label>
             <label><input type="radio" name="wizardPay" value="Cash" /> Cash</label>
           </div>
@@ -1760,6 +1784,7 @@
         <a class="btn" href="https://www.youtube.com/@PLANTMANTV" target="_blank" rel="noopener noreferrer" aria-label="Plantman on YouTube">YouTube</a>
         <a class="btn" href="https://www.instagram.com/plantmanscapes/" target="_blank" rel="noopener noreferrer" aria-label="Plantman Scapes on Instagram">Plantman Scapes</a>
         <a class="btn" href="https://www.instagram.com/plantman_universe_/" target="_blank" rel="noopener noreferrer" aria-label="Plantman Universe on Instagram">Plantman Universe</a>
+        <a class="btn" href="https://www.facebook.com/PLANTMANZM" target="_blank" rel="noopener noreferrer" aria-label="Plantman on Facebook">Facebook</a>
       </div>
     </div>
   </div>
@@ -2082,6 +2107,7 @@
           "Property type: " + ((document.getElementById("siteProperty") || {}).value || "Not provided"),
           "Preferred date: " + ((document.getElementById("siteDate") || {}).value || "Not provided"),
           siteFeeSummary(),
+          "Payment: " + ((document.querySelector('input[name="sitePay"]:checked') || {}).value || "to be confirmed"),
           "Checklist ready: " + (ready.length ? ready.join(", ") : "none yet"),
           "I will send proof of payment in the WhatsApp Community. I understand Plantman Scapes confirms payment before the visit."
         ].join("\n");
