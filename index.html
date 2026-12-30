@@ -125,6 +125,29 @@
     .teaser-card { cursor: default; background: var(--bg-cream); }
     .service-card h3, .teaser-card h3 { margin: 0; }
     .service-card p, .teaser-card p { margin: 0; color: var(--ink-soft); }
+    .service-tile-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; margin-top: 0.4rem;
+    }
+    .service-tile {
+      position: relative; display: block; width: 100%; min-height: 132px; padding: 0; overflow: hidden;
+      border: 1px solid var(--line); border-radius: 16px; background: var(--ink); color: var(--bg-cream);
+      cursor: pointer; text-align: left;
+    }
+    .service-tile img {
+      display: block; width: 100%; height: 132px; object-fit: cover; background: var(--bg-sage);
+    }
+    .service-tile-name {
+      position: absolute; left: 0; right: 0; bottom: 0; padding: 1.6rem 0.65rem 0.6rem;
+      background: linear-gradient(180deg, rgba(0, 71, 60, 0) 0%, rgba(0, 71, 60, 0.88) 58%);
+      color: var(--bg-cream); font-weight: 700; font-size: 0.82rem; line-height: 1.25;
+    }
+    .service-tile-brand {
+      display: flex; align-items: flex-end; min-height: 132px; background: var(--ink);
+    }
+    .service-tile-brand .service-tile-name {
+      position: static; padding: 0.85rem 0.7rem; background: none; color: var(--lime);
+    }
+    .service-tile:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
     .more-wrap { margin-top: 1.4rem; }
     .process-track { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.85rem; list-style: none; margin: 0; padding: 0; }
     .process-step, .step-card {
@@ -545,18 +568,54 @@
       <button type="button" class="btn close-btn" data-close>Close</button>
     </div>
     <p>Landscaping and biophilic design lead the work. More services stay one tap away.</p>
-    <div class="service-grid">
-      <button type="button" class="service-card" data-open="drawerLandscaping">Landscaping</button>
-      <button type="button" class="service-card" data-open="drawerBiophilic">Biophilic Design</button>
-      <button type="button" class="service-card" data-open="drawerYardCare">Premium YardCare</button>
-      <button type="button" class="service-card" data-open="drawerEvents">Events &amp; Botanical Experiences</button>
-      <button type="button" class="service-card" data-open="drawerDecor">Decor &amp; Botanical Products</button>
-      <button type="button" class="service-card" data-open="drawerHire">Plants for Hire</button>
-      <button type="button" class="service-card" data-open="drawerStock">Greenhouse Stock</button>
-      <button type="button" class="service-card" data-open="drawerPaintAesthetic">Aesthetic painting</button>
-      <button type="button" class="service-card" data-open="drawerPaintBuilding">House and office painting</button>
-      <button type="button" class="service-card" data-open="drawerMural">Mural designs</button>
-      <button type="button" class="service-card" data-open="drawerBouquet">Flower bouquets</button>
+    <div class="service-tile-grid">
+      <button type="button" class="service-tile" data-open="drawerLandscaping" aria-haspopup="dialog" aria-controls="drawerLandscaping">
+        <img data-src="./services/real/landscaping-courtyard-planting.jpg" alt="" width="960" height="540" loading="lazy" />
+        <noscript><img src="./services/real/landscaping-courtyard-planting.jpg" alt="" width="960" height="540" /></noscript>
+        <span class="service-tile-name">Landscaping</span>
+      </button>
+      <button type="button" class="service-tile" data-open="drawerBiophilic" aria-haspopup="dialog" aria-controls="drawerBiophilic">
+        <img data-src="./services/real/biophilic-indoor-succulent-1.jpg" alt="" width="960" height="540" loading="lazy" />
+        <noscript><img src="./services/real/biophilic-indoor-succulent-1.jpg" alt="" width="960" height="540" /></noscript>
+        <span class="service-tile-name">Biophilic Design</span>
+      </button>
+      <button type="button" class="service-tile" data-open="drawerYardCare" aria-haspopup="dialog" aria-controls="drawerYardCare">
+        <img data-src="./services/photos/yardcare-1.jpg" alt="" width="960" height="540" loading="lazy" />
+        <noscript><img src="./services/photos/yardcare-1.jpg" alt="" width="960" height="540" /></noscript>
+        <span class="service-tile-name">Premium YardCare</span>
+      </button>
+      <button type="button" class="service-tile" data-open="drawerEvents" aria-haspopup="dialog" aria-controls="drawerEvents">
+        <img data-src="./services/real/events-floral-car-1.jpg" alt="" width="960" height="540" loading="lazy" />
+        <noscript><img src="./services/real/events-floral-car-1.jpg" alt="" width="960" height="540" /></noscript>
+        <span class="service-tile-name">Events &amp; Botanical Experiences</span>
+      </button>
+      <button type="button" class="service-tile" data-open="drawerDecor" aria-haspopup="dialog" aria-controls="drawerDecor">
+        <img data-src="./services/real/decor-mini-succulent-1.jpg" alt="" width="960" height="540" loading="lazy" />
+        <noscript><img src="./services/real/decor-mini-succulent-1.jpg" alt="" width="960" height="540" /></noscript>
+        <span class="service-tile-name">Decor &amp; Botanical Products</span>
+      </button>
+      <button type="button" class="service-tile service-tile-brand" data-open="drawerHire" aria-haspopup="dialog" aria-controls="drawerHire">
+        <span class="service-tile-name">Plants for Hire</span>
+      </button>
+      <button type="button" class="service-tile" data-open="drawerStock" aria-haspopup="dialog" aria-controls="drawerStock">
+        <img data-src="./services/real/nursery-fishtail-palm.jpg" alt="" width="960" height="540" loading="lazy" />
+        <noscript><img src="./services/real/nursery-fishtail-palm.jpg" alt="" width="960" height="540" /></noscript>
+        <span class="service-tile-name">Greenhouse Stock</span>
+      </button>
+      <button type="button" class="service-tile service-tile-brand" data-open="drawerPaintAesthetic" aria-haspopup="dialog" aria-controls="drawerPaintAesthetic">
+        <span class="service-tile-name">Aesthetic painting</span>
+      </button>
+      <button type="button" class="service-tile service-tile-brand" data-open="drawerPaintBuilding" aria-haspopup="dialog" aria-controls="drawerPaintBuilding">
+        <span class="service-tile-name">House and office painting</span>
+      </button>
+      <button type="button" class="service-tile service-tile-brand" data-open="drawerMural" aria-haspopup="dialog" aria-controls="drawerMural">
+        <span class="service-tile-name">Mural designs</span>
+      </button>
+      <button type="button" class="service-tile" data-open="drawerBouquet" aria-haspopup="dialog" aria-controls="drawerBouquet">
+        <img data-src="./services/real/bouquet-orange-roses-1.jpg" alt="" width="960" height="540" loading="lazy" />
+        <noscript><img src="./services/real/bouquet-orange-roses-1.jpg" alt="" width="960" height="540" /></noscript>
+        <span class="service-tile-name">Flower bouquets</span>
+      </button>
     </div>
   </aside>
 
