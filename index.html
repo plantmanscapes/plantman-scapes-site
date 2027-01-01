@@ -3318,15 +3318,16 @@
             resultBox.appendChild(card);
           });
         }
-        const talk = document.createElement("div");
-        talk.className = "photo-help-actions";
-        talk.appendChild(whatsappButton("Talk to our team on WhatsApp"));
-        resultBox.appendChild(talk);
         if (payload.fallbackRecommended) {
           const reason = payload.fallback && payload.fallback.reason
             ? payload.fallback.reason
             : "This automated check is not confident enough. Please use the free WhatsApp Community photo help so the team can look at your plant.";
           resultBox.appendChild(renderFallback(reason, true));
+        } else {
+          const talk = document.createElement("div");
+          talk.className = "photo-help-actions";
+          talk.appendChild(whatsappButton("Talk to our team on WhatsApp"));
+          resultBox.appendChild(talk);
         }
         bindDynamicEnquire();
       }
