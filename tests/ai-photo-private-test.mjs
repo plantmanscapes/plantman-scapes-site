@@ -227,17 +227,19 @@ async function runViewport(browser, sitePort, apiPort, viewport, fixtures, resul
     await page.locator("#aiPhotoResult").waitFor({ state: "visible" });
     const resultText = await page.locator("#aiPhotoResult").innerText();
     const badge = await page.locator("#aiPhotoResult .ai-badge").innerText();
-    const wa = page.locator('#aiPhotoResult a[href="' + COMMUNITY_URL + '"]');
-    const waCount = await wa.count();
+    const talkCount = await page.locator("#aiPhotoResult a.btn", { hasText: "Talk to our team on WhatsApp" }).count();
+    const talkHref = talkCount === 1
+      ? await page.locator("#aiPhotoResult a.btn", { hasText: "Talk to our team on WhatsApp" }).getAttribute("href")
+      : "";
     const overflow = await noHorizontalOverflow(page);
     const bitsOk = expectedBits.every((bit) => resultText.includes(bit));
-    const ok = badge === "Automated guidance" && bitsOk && waCount > 0 && overflow && consoleErrors.length === 0;
+    const ok = badge === "Automated guidance" && bitsOk && talkCount === 1 && talkHref === COMMUNITY_URL && overflow && consoleErrors.length === 0;
     record(
       results,
       viewport.name,
       `Happy path: ${mode} renders structured guidance + Automated guidance`,
       ok,
-      JSON.stringify({ badge, bitsOk, waCount, overflow, consoleErrors, snippet: resultText.slice(0, 180) })
+      JSON.stringify({ badge, bitsOk, talkCount, talkHref, overflow, consoleErrors, snippet: resultText.slice(0, 180) })
     );
   }
 
@@ -256,17 +258,21 @@ async function runViewport(browser, sitePort, apiPort, viewport, fixtures, resul
     await page.locator("#aiPhotoSubmit").click();
     await page.locator("#aiPhotoResult").waitFor({ state: "visible" });
     const resultText = await page.locator("#aiPhotoResult").innerText();
-    const community = page.locator(`#aiPhotoResult a[href="${COMMUNITY_URL}"]`);
-    const count = await community.count();
+    const talk = page.locator("#aiPhotoResult a.btn", { hasText: "Talk to our team on WhatsApp" });
+    const talkCount = await talk.count();
+    const talkHref = talkCount === 1 ? await talk.getAttribute("href") : "";
+    const helpLink = page.locator("#aiPhotoResult a", { hasText: "Open the free WhatsApp Community photo help" });
+    const helpCount = await helpLink.count();
+    const helpHref = helpCount === 1 ? await helpLink.getAttribute("href") : "";
     const highlighted = await page.locator("#aiPhotoResult .ai-fallback").count();
     const overflow = await noHorizontalOverflow(page);
-    const ok = count > 0 && highlighted > 0 && /WhatsApp/i.test(resultText) && overflow;
+    const ok = talkCount === 1 && talkHref === COMMUNITY_URL && helpCount === 1 && helpHref === COMMUNITY_URL && highlighted > 0 && /WhatsApp/i.test(resultText) && overflow;
     record(
       results,
       viewport.name,
       label,
       ok,
-      JSON.stringify({ count, highlighted, overflow, consoleErrors, snippet: resultText.slice(0, 200) })
+      JSON.stringify({ talkCount, talkHref, helpCount, helpHref, highlighted, overflow, consoleErrors, snippet: resultText.slice(0, 200) })
     );
   }
 
