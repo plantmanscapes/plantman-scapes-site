@@ -43,7 +43,11 @@
     body {
       margin: 0; max-width: 100%; overflow-x: clip;
       font-family: var(--font-sans); background: var(--bg-cream); color: var(--ink);
-      line-height: 1.6; -webkit-font-smoothing: antialiased; padding-bottom: 5.5rem;
+      line-height: 1.6; -webkit-font-smoothing: antialiased;
+      padding-bottom: calc(7.25rem + env(safe-area-inset-bottom, 0px));
+    }
+    html.overlay-open, body.overlay-open, html.menu-open, body.menu-open {
+      overflow: hidden; overscroll-behavior: none;
     }
     img, svg { max-width: 100%; height: auto; }
     h1, h2, h3, h4 {
@@ -198,11 +202,20 @@
     .overlay-backdrop.is-open { opacity: 1; pointer-events: auto; }
     .panel {
       position: fixed; z-index: 100; background: var(--bg-cream); color: var(--ink);
-      top: 0; right: 0; width: min(560px, 100%); height: 100%; overflow: auto;
-      transform: translateX(105%); visibility: hidden; pointer-events: none; padding: 1.25rem 1.25rem 2rem;
+      top: 0; right: 0; width: min(560px, 100%); height: 100dvh; max-height: 100dvh;
+      display: flex; flex-direction: column; overflow: hidden;
+      transform: translateX(105%); visibility: hidden; pointer-events: none; padding: 0;
     }
     .panel.is-open { transform: translateX(0); visibility: visible; pointer-events: auto; }
-    .panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.75rem; margin-bottom: 1rem; }
+    .panel-head {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 0.75rem;
+      flex: 0 0 auto; position: sticky; top: 0; z-index: 2; margin: 0;
+      padding: 1.15rem 1.25rem 0.85rem; background: var(--bg-cream); border-bottom: 1px solid var(--line);
+    }
+    .panel-body {
+      flex: 1 1 auto; min-height: 0; overflow: auto; overscroll-behavior: contain;
+      padding: 1rem 1.25rem calc(1.5rem + env(safe-area-inset-bottom, 0px));
+    }
     .close-btn { flex: 0 0 auto; }
     .panel h2 { font-size: 1.45rem; }
     .service-list { margin: 0 0 1.1rem; padding-left: 1.15rem; }
@@ -261,12 +274,19 @@
       background: var(--lime); color: var(--ink); font-weight: 800;
     }
     .chat-launch {
-      right: 1rem; bottom: 5.1rem; min-height: 48px; min-width: 48px;
+      right: 1rem; bottom: calc(5.1rem + env(safe-area-inset-bottom, 0px)); min-height: 48px; min-width: 48px;
       display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
       padding: 0.7rem 1.05rem; border-radius: 999px; border: 1.5px solid var(--lime);
       background: var(--ink); color: var(--lime); font: inherit; font-weight: 800;
       box-shadow: 0 8px 20px rgba(0, 71, 60, 0.22);
     }
+    .menu-backdrop {
+      position: fixed; inset: 0; background: rgba(0, 71, 60, 0.46); z-index: 75;
+      opacity: 0; pointer-events: none;
+    }
+    .menu-backdrop.is-open { opacity: 0; pointer-events: none; }
+    .wizard-money { margin: 0.8rem 0 1rem; }
+    .wizard-money[hidden] { display: none; }
     .chat-launch svg { width: 1.15rem; height: 1.15rem; flex: 0 0 auto; }
     .chat-launch:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
     body.overlay-open .floating-contact, body.overlay-open .chat-launch { visibility: hidden; pointer-events: none; }
@@ -323,7 +343,7 @@
     .wizard-nav .btn[hidden] { display: none; }
     .wizard-actions { display: flex; flex-wrap: wrap; gap: 0.55rem; margin: 0.4rem 0; }
     .wizard-actions .btn { min-height: 48px; }
-    .chat-log { display: flex; flex-direction: column; gap: 0.65rem; margin: 0.8rem 0; max-height: 46vh; overflow: auto; }
+    .chat-log { display: flex; flex-direction: column; gap: 0.65rem; margin: 0.8rem 0; }
     .bubble { max-width: 92%; padding: 0.75rem 0.9rem; border-radius: 16px; }
     .bubble.bot { background: var(--white); border: 1px solid var(--line); align-self: flex-start; }
     .bubble.user { background: var(--ink); color: var(--bg-cream); align-self: flex-end; }
@@ -411,11 +431,15 @@
     .placeholder-card.decor-large img { width: 100%; height: auto; }
     .noscript-block { display: none; }
     @media (max-width: 1099px) {
+      .header-inner { flex-wrap: wrap; }
       .primary-nav { flex: 0 0 auto; }
       .nav-list {
-        display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--bg-cream);
-        flex-direction: column; align-items: stretch; gap: 0; padding: 0.4rem 1rem 0.8rem; border-bottom: 1px solid var(--line);
+        display: none; position: static; width: 100%;
+        background: var(--bg-cream); flex-direction: column; align-items: stretch; gap: 0;
+        padding: 0.2rem 0 0.4rem; border-top: 1px solid var(--line);
       }
+      .header-inner { align-items: center; }
+      .primary-nav { order: 5; flex: 1 0 100%; }
       .nav-list.is-open { display: flex; }
       .nav-list a, .nav-list button { padding: 0.85rem 0.2rem; border-bottom: 1px solid var(--line); text-align: left; white-space: normal; }
       .menu-toggle { display: inline-flex; }
@@ -431,28 +455,37 @@
       .brand img { width: 40px; height: 48px; }
       .brand-name { font-size: 0.72rem; letter-spacing: 0.05em; }
       .floating-contact { display: none; }
-      .chat-launch { right: 0.85rem; bottom: 0.85rem; }
+      .chat-launch {
+        right: 0.75rem; bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
+        width: 48px; height: 48px; min-height: 48px; min-width: 48px; padding: 0;
+      }
+      .chat-launch span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
+      main .container, .site-footer .container { padding-right: 3.4rem; }
       .hero-cta .btn, .stock-cta .btn { width: 100%; }
       .panel {
-        top: auto; bottom: 0; left: 0; right: 0; width: 100%; height: 100%; max-height: 100dvh;
+        top: auto; bottom: 0; left: 0; right: 0; width: 100%; height: 100dvh; max-height: 100dvh;
         border-radius: 20px 20px 0 0; transform: translateY(105%);
       }
       .panel.is-open { transform: translateY(0); }
     }
-    @media (max-width: 420px) { .brand-copy { display: none; } }
+    @media (max-width: 420px) {
+      .brand-copy { display: none; }
+      .chat-launch span { font-size: 0.78rem; }
+    }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
   </style>
   <noscript>
     <style>
       .overlay-backdrop, .menu-toggle, .js-only, .chat-launch { display: none !important; }
       .panel {
+        display: block !important; overflow: visible !important; height: auto !important; max-height: none !important;
         position: static !important; transform: none !important; opacity: 1 !important; visibility: visible !important;
         pointer-events: auto !important; width: auto !important; height: auto !important; max-height: none !important;
         border: 1px solid rgba(0, 71, 60, 0.16); border-radius: 20px; margin: 1rem auto 1.25rem; max-width: 1120px;
       }
       .close-btn { display: none !important; }
       .noscript-block { display: block; }
-      .nav-list { display: flex !important; }
+      .nav-list { display: flex !important; position: static !important; }
     </style>
   </noscript>
 </head>
@@ -608,6 +641,7 @@
     </div>
   </footer>
 
+  <div class="menu-backdrop" id="menuBackdrop" hidden></div>
   <div class="overlay-backdrop" id="overlayBackdrop" hidden></div>
 
   <aside class="panel" id="drawerServices" role="dialog" aria-modal="true" aria-labelledby="servicesDrawerTitle" tabindex="-1">
@@ -1334,8 +1368,8 @@
       <button type="button" class="btn close-btn" data-close>Close</button>
     </div>
     <div class="site-progress">
-      <p id="siteStepLabel">Step 1 of 4: Book</p>
-      <div class="wizard-track" role="progressbar" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1" aria-labelledby="siteStepLabel">
+      <p id="siteStepLabel">Step 1 of 5: Book</p>
+      <div class="wizard-track" role="progressbar" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1" aria-labelledby="siteStepLabel">
         <div class="wizard-fill" id="siteProgressFill"></div>
       </div>
     </div>
@@ -1525,8 +1559,13 @@
       <button type="button" class="btn close-btn" data-close>Close</button>
     </div>
     <p>This drawer is informational only. It does not take payment.</p>
+    <div id="drawerMoneyGuide"></div>
+    <p class="copy-status" id="moneyCopyStatus" aria-live="polite"></p>
+  </aside>
+
+  <template id="moneyGuideTemplate">
     <div class="money-grid">
-      <div class="money-card" id="money-airtel">
+      <div class="money-card">
         <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#e4002b"/><text x="32" y="38" text-anchor="middle" fill="#fff" font-size="13" font-family="Arial, sans-serif" font-weight="700">Airtel</text></svg>
         <div class="money-copy">
           <strong>Airtel Money</strong>
@@ -1534,14 +1573,14 @@
           <button type="button" class="btn" data-copy="0773002136" data-copy-label="Copy number">Copy number</button>
         </div>
       </div>
-      <div class="money-card" id="money-mtn">
+      <div class="money-card">
         <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#ffcc00"/><text x="32" y="38" text-anchor="middle" fill="#004f9f" font-size="16" font-family="Arial, sans-serif" font-weight="700">MTN</text></svg>
         <div class="money-copy">
           <strong>MTN Mobile Money</strong>
           <span class="money-status">On hold / Coming soon</span>
         </div>
       </div>
-      <div class="money-card" id="money-zamtel">
+      <div class="money-card">
         <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#00a651"/><text x="32" y="38" text-anchor="middle" fill="#fff" font-size="12" font-family="Arial, sans-serif" font-weight="700">Zamtel</text></svg>
         <div class="money-copy">
           <strong>Zamtel Kwacha</strong>
@@ -1560,8 +1599,7 @@
       </ol>
       <p>If the dial button does not open automatically on some phones, such as iPhone, dial *115# directly from your keypad.</p>
     </div>
-    <p class="copy-status" id="moneyCopyStatus" aria-live="polite"></p>
-  </aside>
+  </template>
 
   <aside class="panel" id="chatPanel" role="dialog" aria-modal="true" aria-labelledby="chatTitle" tabindex="-1">
     <div class="panel-head">
@@ -1673,7 +1711,7 @@
 
     <div class="wizard-step" id="wizardStep2" hidden>
       <h3 id="wizardStep2Title" tabindex="-1">Project and site details</h3>
-      <p class="wizard-hint">A few short details help us understand the work in Lusaka. Leave anything unknown as it is.</p>
+      <p class="wizard-hint">Enter your general area or suburb. It is required. Other details are optional.</p>
       <form class="wizard-form" id="wizardDetailsForm">
         <div id="wizardOtherWrap" hidden>
           <label for="wizardOtherService">Which other service?</label>
@@ -1688,8 +1726,8 @@
           </select>
         </div>
         <div>
-          <label for="wizardLocation">Area or suburb, e.g. Kabulonga, Chalala</label>
-          <input id="wizardLocation" name="location" type="text" autocomplete="address-level2" placeholder="Kabulonga, Chalala" aria-describedby="wizardLocationHelp" />
+          <label for="wizardLocation">Area or suburb (required), e.g. Kabulonga, Chalala</label>
+          <input id="wizardLocation" name="location" type="text" autocomplete="address-level2" placeholder="Kabulonga, Chalala" required aria-required="true" aria-describedby="wizardLocationHelp" />
           <p class="wizard-hint" id="wizardLocationHelp">Share only the general area. Do not put a full address, plot, or street in the WhatsApp group.</p>
         </div>
         <div>
@@ -1723,7 +1761,7 @@
 
     <div class="wizard-step" id="wizardStep3" hidden>
       <h3 id="wizardStep3Title" tabindex="-1">Contact details</h3>
-      <p class="wizard-hint">Name is required. Phone and email stay out of the WhatsApp group message.</p>
+      <p class="wizard-hint">Name is required. The group message shares only your name and general area. Do not post your phone number or exact address in the group.</p>
       <form class="wizard-form" id="wizardContactForm">
         <div>
           <label for="wizardName">Name</label>
@@ -1737,6 +1775,7 @@
       <p class="community-note">Copy the enquiry if you want, then open the Plantman WhatsApp Community. Join the <strong>General</strong> group and paste your enquiry there. Visitors cannot join other groups directly. Once there is business to discuss, the team either moves to a private chat or approves and adds you to the relevant topic group.</p>
       <p class="community-note">For your privacy, don't add your phone number or address to the group message. Our team will move to a private chat for those details.</p>
       <dl class="wizard-summary" id="wizardSummary"></dl>
+      <div class="wizard-money" id="wizardMoneyGuide" hidden></div>
       <div class="wa-preview" id="wizardNotePreview"></div>
       <div class="wizard-actions">
         <button type="button" class="btn" id="wizardCopyNote" data-copy-label="Copy enquiry">Copy enquiry</button>
@@ -1819,9 +1858,21 @@
       const plantPhotos = JSON.parse(document.getElementById("plantPhotos").textContent || "{}");
       const overlays = {};
       document.querySelectorAll(".panel").forEach((panel) => {
+        const head = panel.querySelector(":scope > .panel-head");
+        if (head && !panel.querySelector(":scope > .panel-body")) {
+          const body = document.createElement("div");
+          body.className = "panel-body";
+          while (head.nextSibling) body.appendChild(head.nextSibling);
+          panel.appendChild(body);
+        }
         overlays[panel.id] = panel;
         panel.setAttribute("aria-hidden", "true");
       });
+      const moneyGuideTemplate = document.getElementById("moneyGuideTemplate");
+      const drawerMoneyGuide = document.getElementById("drawerMoneyGuide");
+      if (moneyGuideTemplate && drawerMoneyGuide) {
+        drawerMoneyGuide.appendChild(moneyGuideTemplate.content.cloneNode(true));
+      }
 
       let activeId = null;
       let opener = null;
@@ -1872,7 +1923,9 @@
         backdrop.classList.remove("is-open");
         backdrop.hidden = true;
         document.body.style.overflow = "";
+        document.documentElement.style.overflow = "";
         document.body.classList.remove("overlay-open");
+        document.documentElement.classList.remove("overlay-open");
         setPageInert(false);
         const returnTo = opener;
         activeId = null;
@@ -2113,11 +2166,13 @@
           const el = document.getElementById("siteStep" + i);
           if (el) el.hidden = i !== step;
         }
-        const labels = ["", "Step 1 of 4: Book", "Step 2 of 4: Deposit", "Step 3 of 4: Checklist", "Step 4 of 4: On-site questions", "Summary"];
+        const labels = ["", "Step 1 of 5: Book", "Step 2 of 5: Deposit", "Step 3 of 5: Checklist", "Step 4 of 5: On-site questions", "Step 5 of 5: Summary"];
         const label = document.getElementById("siteStepLabel");
         if (label) label.textContent = labels[step];
         const fill = document.getElementById("siteProgressFill");
-        if (fill) fill.style.width = Math.min(step, 4) * 25 + "%";
+        if (fill) fill.style.width = (step * 20) + "%";
+        const siteBar = document.querySelector("#drawerSiteAnalysis .wizard-track");
+        if (siteBar) siteBar.setAttribute("aria-valuenow", String(step));
         const back = document.getElementById("siteBackBtn");
         const next = document.getElementById("siteNextBtn");
         if (back) back.hidden = step === 1;
@@ -2174,7 +2229,10 @@
         backdrop.hidden = false;
         backdrop.classList.add("is-open");
         document.body.style.overflow = "hidden";
+        document.documentElement.style.overflow = "hidden";
         document.body.classList.add("overlay-open");
+        document.documentElement.classList.add("overlay-open");
+        closeMenu();
         setPageInert(true);
         window.requestAnimationFrame(() => {
           const items = focusable(panel);
@@ -2475,6 +2533,13 @@
         }
         if (preview) preview.textContent = wizardNote;
         if (link) link.href = COMMUNITY_URL;
+        const moneyGuide = document.getElementById("wizardMoneyGuide");
+        if (moneyGuide) {
+          const showMoney = selectedWizardPay() === "Mobile Money";
+          moneyGuide.hidden = !showMoney;
+          moneyGuide.innerHTML = "";
+          if (showMoney && moneyGuideTemplate) moneyGuide.appendChild(moneyGuideTemplate.content.cloneNode(true));
+        }
       }
 
       function updateWizardUI() {
@@ -2584,15 +2649,24 @@
           });
         });
       }
-      document.querySelectorAll("[data-copy]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          copyText(btn.getAttribute("data-copy") || "").then((ok) => {
-            if (ok) flashCopied(btn, document.getElementById("moneyCopyStatus"));
-          });
+      document.addEventListener("click", (event) => {
+        const btn = event.target.closest("[data-copy]");
+        if (!btn) return;
+        copyText(btn.getAttribute("data-copy") || "").then((ok) => {
+          if (!ok) return;
+          const status = btn.closest("#enquiryWizard")
+            ? document.getElementById("wizardCopyStatus")
+            : document.getElementById("moneyCopyStatus");
+          flashCopied(btn, status);
         });
       });
 
       document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && primaryNav && primaryNav.classList.contains("is-open") && !activeId) {
+          event.preventDefault();
+          closeMenu();
+          return;
+        }
         if (!activeId) return;
         if (event.key === "Escape") {
           event.preventDefault();
@@ -2622,18 +2696,39 @@
         }
       });
 
+      const menuBackdrop = document.getElementById("menuBackdrop");
+      function closeMenu() {
+        if (!primaryNav) return;
+        primaryNav.classList.remove("is-open");
+        if (menuToggle) menuToggle.setAttribute("aria-expanded", "false");
+        if (menuBackdrop) {
+          menuBackdrop.classList.remove("is-open");
+          menuBackdrop.hidden = true;
+        }
+        document.body.classList.remove("menu-open");
+        document.documentElement.classList.remove("menu-open");
+      }
+      function openMenu() {
+        if (!primaryNav) return;
+        primaryNav.classList.add("is-open");
+        if (menuToggle) menuToggle.setAttribute("aria-expanded", "true");
+        if (menuBackdrop) {
+          menuBackdrop.hidden = false;
+          menuBackdrop.classList.add("is-open");
+        }
+        document.body.classList.add("menu-open");
+        document.documentElement.classList.add("menu-open");
+      }
       if (menuToggle && primaryNav) {
         menuToggle.addEventListener("click", () => {
-          const open = primaryNav.classList.toggle("is-open");
-          menuToggle.setAttribute("aria-expanded", String(open));
+          if (primaryNav.classList.contains("is-open")) closeMenu();
+          else openMenu();
         });
         primaryNav.querySelectorAll("a, button").forEach((item) => {
-          item.addEventListener("click", () => {
-            primaryNav.classList.remove("is-open");
-            menuToggle.setAttribute("aria-expanded", "false");
-          });
+          item.addEventListener("click", closeMenu);
         });
       }
+      if (menuBackdrop) menuBackdrop.addEventListener("click", closeMenu);
 
       if (stockSearch) stockSearch.addEventListener("input", applyStockFilter);
       document.querySelectorAll("[data-filter]").forEach((chip) => {
