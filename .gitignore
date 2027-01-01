@@ -6,3 +6,6 @@
 
 # Local Vercel configuration
 .vercel
+
+# Generated local test fixtures
+/tests/fixtures/

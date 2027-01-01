@@ -374,6 +374,59 @@
     .photo-help-actions { display: flex; flex-wrap: wrap; gap: 0.55rem; margin: 0.4rem 0; }
     .photo-help-actions .btn { min-height: 48px; }
     .photo-help-note { margin: 0.7rem 0 0; font-size: 0.9rem; }
+    .photo-tools { display: block; }
+    #aiPhotoCheck[hidden] { display: none !important; }
+    #chatPanel.ai-preview-on { width: min(980px, 100%); }
+    #chatPanel.ai-preview-on .photo-tools {
+      display: grid; gap: 1rem; margin-top: 1.15rem; align-items: start;
+    }
+    #chatPanel.ai-preview-on .photo-help { margin-top: 0; }
+    .ai-photo-check h3 { margin-bottom: 0.45rem; }
+    .ai-photo-modes { display: grid; gap: 0.5rem; margin: 0.2rem 0 0.9rem; border: 0; padding: 0; }
+    .ai-photo-modes legend { font-size: 0.86rem; font-weight: 700; margin-bottom: 0.35rem; padding: 0; }
+    .ai-photo-modes label {
+      display: flex; align-items: center; gap: 0.55rem; margin: 0; min-height: 48px;
+      padding: 0.55rem 0.9rem; border: 1.5px solid var(--ink); border-radius: 16px;
+      background: var(--bg-cream); cursor: pointer; font-weight: 700;
+    }
+    .ai-photo-modes label:has(input:checked) { background: var(--bg-sage); box-shadow: inset 0 0 0 1.5px var(--ink); }
+    .ai-photo-modes input { width: 1.15rem; height: 1.15rem; accent-color: var(--ink); }
+    .ai-privacy-notice {
+      margin: 0 0 0.75rem; padding: 0.85rem 0.95rem; border-radius: 16px;
+      background: var(--bg-sand); border: 1px solid var(--line); font-size: 0.92rem;
+    }
+    .ai-consent {
+      display: flex; align-items: flex-start; gap: 0.65rem; margin: 0 0 0.9rem;
+      font-weight: 700; cursor: pointer;
+    }
+    .ai-consent input { margin-top: 0.28rem; width: 1.15rem; height: 1.15rem; flex: 0 0 auto; accent-color: var(--ink); }
+    .ai-photo-check .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .ai-result { display: grid; gap: 0.7rem; margin-top: 0.9rem; }
+    .ai-result[hidden], #aiPhotoError[hidden], #aiPhotoStatus[hidden], #aiPhotoPreviewWrap[hidden] { display: none; }
+    .ai-badge {
+      display: inline-flex; align-items: center; min-height: 32px; padding: 0.25rem 0.75rem;
+      border-radius: 999px; background: var(--lime); color: var(--ink); font-weight: 800; font-size: 0.82rem;
+      letter-spacing: 0.02em;
+    }
+    .ai-confidence {
+      display: inline-flex; align-items: center; min-height: 32px; padding: 0.2rem 0.7rem;
+      border-radius: 999px; border: 1.5px solid var(--ink); font-weight: 700; font-size: 0.82rem;
+    }
+    .ai-result-card {
+      background: var(--bg-cream); border: 1px solid var(--line); border-radius: 16px; padding: 0.8rem 0.9rem;
+    }
+    .ai-result-card h4 { margin: 0 0 0.3rem; font-size: 0.95rem; }
+    .ai-result-card p, .ai-result-card ul { margin: 0; }
+    .ai-result-card ul { padding-left: 1.15rem; }
+    .ai-design-idea { display: grid; gap: 0.45rem; }
+    .ai-fallback {
+      padding: 0.9rem; border-radius: 16px; background: var(--bg-sage); border: 1.5px solid var(--ink);
+    }
+    .ai-fallback p { margin: 0 0 0.7rem; }
+    .ai-turnstile { margin: 0.4rem 0 0.7rem; min-height: 0; }
+    @media (min-width: 900px) {
+      #chatPanel.ai-preview-on .photo-tools { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    }
 
     .shop-mode, .shop-actions, .basket-bar, .site-steps, .check-meter { display: flex; flex-wrap: wrap; gap: 0.45rem; }
     .shop-mode button, .shop-actions .btn { min-height: 40px; }
@@ -1620,6 +1673,7 @@
       <input id="chatInput" type="text" placeholder="Ask about a service" autocomplete="off" />
       <button type="submit" class="btn btn-primary">Send</button>
     </form>
+    <div class="photo-tools" id="photoTools">
     <section class="photo-help" id="photoHelp" aria-labelledby="photoHelpTitle">
       <h3 id="photoHelpTitle">Plant photo help</h3>
       <p>Send a plant photo and a short note. The Plantman team replies with advice on the plant's name, soil, watering and problems. This page does not diagnose the plant or give an instant answer.</p>
@@ -1659,6 +1713,44 @@
       <div class="wa-preview" id="photoHelpMessagePreview" hidden></div>
       <p class="photo-help-note">The photo stays on this device unless you share it yourself. Nothing is uploaded or stored by this page.</p>
     </section>
+    <section class="photo-help ai-photo-check" id="aiPhotoCheck" aria-labelledby="aiPhotoTitle" hidden>
+      <h3 id="aiPhotoTitle">AI photo check</h3>
+      <p>Get automated guidance from a plant photo. This is a private preview. The free WhatsApp plant photo help stays available beside this check.</p>
+      <fieldset class="ai-photo-modes">
+        <legend>Choose a check</legend>
+        <label><input type="radio" name="aiPhotoMode" value="identify" checked /> Identify a plant</label>
+        <label><input type="radio" name="aiPhotoMode" value="health" /> Check plant health</label>
+        <label><input type="radio" name="aiPhotoMode" value="design" /> Space design ideas</label>
+      </fieldset>
+      <div class="ai-privacy-notice" id="aiPrivacyNotice">
+        <strong>Privacy notice.</strong>
+        Under Zambia's Data Protection Act, 2021: your photo is resized on this device, location data is removed, and the photo is sent to an AI service outside Zambia for automated guidance only. Plantman Scapes does not store the photo.
+      </div>
+      <label class="ai-consent" for="aiPhotoConsent">
+        <input id="aiPhotoConsent" type="checkbox" />
+        <span>I have read the privacy notice and agree to send this photo for automated guidance.</span>
+      </label>
+      <button type="button" class="btn" id="aiPhotoPick">Choose a photo</button>
+      <input class="photo-help-file" id="aiPhotoFile" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" tabindex="-1" />
+      <p class="wizard-error" id="aiPhotoError" role="alert" hidden></p>
+      <div class="photo-help-preview" id="aiPhotoPreviewWrap" hidden>
+        <img id="aiPhotoPreview" alt="Preview of the photo selected for the AI check" />
+        <button type="button" class="btn" id="aiPhotoRemove">Remove photo</button>
+      </div>
+      <div class="photo-help-form">
+        <div>
+          <label for="aiPhotoNote">Short note (optional)</label>
+          <input id="aiPhotoNote" type="text" autocomplete="off" placeholder="e.g. leaves yellowing after watering" />
+        </div>
+      </div>
+      <div class="ai-turnstile" id="aiTurnstile" hidden></div>
+      <div class="photo-help-actions">
+        <button type="button" class="btn btn-primary" id="aiPhotoSubmit" disabled>Run AI photo check</button>
+      </div>
+      <p class="copy-status" id="aiPhotoStatus" hidden aria-live="polite"></p>
+      <div class="ai-result" id="aiPhotoResult" hidden aria-live="polite"></div>
+    </section>
+    </div>
   </aside>
 
   <div class="panel" id="enquiryWizard" role="dialog" aria-modal="true" aria-labelledby="wizardTitle" tabindex="-1">
@@ -2923,6 +3015,496 @@
         });
       }
       refreshPhotoHelpShareUI();
+    })();
+  </script>
+  <script>
+    (function () {
+      const COMMUNITY_URL = "https://chat.whatsapp.com/KlzG7qubkBb25fTcP6VQLL";
+      const MAX_DIMENSION = 1280;
+      const MAX_BYTES = 1048576;
+      const ALLOWED_TYPES = { "image/jpeg": true, "image/png": true, "image/webp": true };
+      const SERVICE_ENQUIRE = {
+        "landscaping": "Landscaping",
+        "plantman landscapes and grounds management": "Landscaping",
+        "premium yardcare": "Premium YardCare",
+        "biophilic design": "Biophilic Design",
+        "plantman biophilic design": "Biophilic Design",
+        "events and botanical experiences": "Events and Botanical Experiences",
+        "plantman events and botanical experiences": "Events and Botanical Experiences",
+        "decor and botanical products": "Decor and Botanical Products",
+        "plantman decor and botanical products": "Decor and Botanical Products",
+        "plants for hire": "Plants for Hire",
+        "greenhouse stock": "Greenhouse Stock",
+        "greenhouse plant purchase": "Greenhouse Stock"
+      };
+
+      const chatPanel = document.getElementById("chatPanel");
+      const aiSection = document.getElementById("aiPhotoCheck");
+      const consentBox = document.getElementById("aiPhotoConsent");
+      const pickBtn = document.getElementById("aiPhotoPick");
+      const fileInput = document.getElementById("aiPhotoFile");
+      const errorBox = document.getElementById("aiPhotoError");
+      const previewWrap = document.getElementById("aiPhotoPreviewWrap");
+      const previewImg = document.getElementById("aiPhotoPreview");
+      const removeBtn = document.getElementById("aiPhotoRemove");
+      const noteInput = document.getElementById("aiPhotoNote");
+      const submitBtn = document.getElementById("aiPhotoSubmit");
+      const statusBox = document.getElementById("aiPhotoStatus");
+      const resultBox = document.getElementById("aiPhotoResult");
+      const turnstileBox = document.getElementById("aiTurnstile");
+
+      let selectedFile = null;
+      let previewUrl = "";
+      let preparedImage = null;
+      let turnstileWidgetId = null;
+      let turnstileToken = "";
+
+      function readConfig() {
+        const params = new URLSearchParams(window.location.search);
+        const external = window.PLANTMAN_AI_CONFIG && typeof window.PLANTMAN_AI_CONFIG === "object"
+          ? window.PLANTMAN_AI_CONFIG
+          : {};
+        const previewParam = params.get("ai_preview");
+        const apiParam = params.get("ai_api");
+        const enabled = previewParam === "1" || external.enabled === true || external.aiPreview === true;
+        const apiBase = String(apiParam || external.apiBase || external.api || "").replace(/\/+$/, "");
+        const turnstileSiteKey = String(external.turnstileSiteKey || external.siteKey || "").trim();
+        return { enabled: enabled, apiBase: apiBase, turnstileSiteKey: turnstileSiteKey };
+      }
+
+      function isLocalPreview(apiBase) {
+        if (!apiBase) return true;
+        try {
+          const url = new URL(apiBase, window.location.href);
+          return url.hostname === "127.0.0.1" || url.hostname === "localhost";
+        } catch (err) {
+          return false;
+        }
+      }
+
+      function setError(message) {
+        if (!errorBox) return;
+        errorBox.hidden = !message;
+        errorBox.textContent = message || "";
+      }
+
+      function setStatus(message) {
+        if (!statusBox) return;
+        statusBox.hidden = !message;
+        statusBox.textContent = message || "";
+      }
+
+      function selectedMode() {
+        const checked = document.querySelector('input[name="aiPhotoMode"]:checked');
+        return checked ? checked.value : "identify";
+      }
+
+      function refreshSubmitState() {
+        if (!submitBtn) return;
+        const ready = !!(consentBox && consentBox.checked && selectedFile && preparedImage);
+        submitBtn.disabled = !ready;
+      }
+
+      function clearPreview() {
+        if (previewUrl) URL.revokeObjectURL(previewUrl);
+        previewUrl = "";
+        selectedFile = null;
+        preparedImage = null;
+        if (fileInput) fileInput.value = "";
+        if (previewImg) previewImg.removeAttribute("src");
+        if (previewWrap) previewWrap.hidden = true;
+        refreshSubmitState();
+      }
+
+      function canvasToBlob(canvas, type, quality) {
+        return new Promise((resolve) => {
+          canvas.toBlob((blob) => resolve(blob), type, quality);
+        });
+      }
+
+      function blobToBase64(blob) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => {
+            const result = String(reader.result || "");
+            const comma = result.indexOf(",");
+            resolve(comma >= 0 ? result.slice(comma + 1) : result);
+          };
+          reader.onerror = () => reject(new Error("Could not read the resized photo."));
+          reader.readAsDataURL(blob);
+        });
+      }
+
+      function loadImageElement(file) {
+        return new Promise((resolve, reject) => {
+          const url = URL.createObjectURL(file);
+          const img = new Image();
+          img.onload = () => {
+            URL.revokeObjectURL(url);
+            resolve(img);
+          };
+          img.onerror = () => {
+            URL.revokeObjectURL(url);
+            reject(new Error("Could not read that photo."));
+          };
+          img.src = url;
+        });
+      }
+
+      async function preparePhoto(file) {
+        const img = await loadImageElement(file);
+        const srcW = img.naturalWidth || img.width || 1;
+        const srcH = img.naturalHeight || img.height || 1;
+        let scale = Math.min(1, MAX_DIMENSION / Math.max(srcW, srcH));
+        const preferWebp = file.type === "image/webp";
+        const outputType = preferWebp ? "image/webp" : "image/jpeg";
+
+        async function encodeAt(currentScale) {
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.max(1, Math.round(srcW * currentScale));
+          canvas.height = Math.max(1, Math.round(srcH * currentScale));
+          const ctx = canvas.getContext("2d");
+          if (!ctx) throw new Error("This browser cannot resize the photo.");
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          let quality = 0.86;
+          let blob = await canvasToBlob(canvas, outputType, quality);
+          if (!blob && outputType === "image/webp") {
+            blob = await canvasToBlob(canvas, "image/jpeg", quality);
+          }
+          const mimeType = blob && blob.type ? blob.type : "image/jpeg";
+          while (blob && blob.size > MAX_BYTES && quality > 0.45) {
+            quality = Math.round((quality - 0.08) * 100) / 100;
+            blob = await canvasToBlob(canvas, mimeType, quality);
+          }
+          return blob;
+        }
+
+        let blob = await encodeAt(scale);
+        while (blob && blob.size > MAX_BYTES && scale > 0.35) {
+          scale = Math.round(scale * 0.85 * 100) / 100;
+          blob = await encodeAt(scale);
+        }
+        if (!blob) throw new Error("Could not prepare that photo.");
+        if (blob.size > MAX_BYTES) throw new Error("Please choose a smaller photo. The resized image must be 1 MB or less.");
+        const imageBase64 = await blobToBase64(blob);
+        return { blob: blob, mimeType: blob.type || outputType, imageBase64: imageBase64, bytes: blob.size };
+      }
+
+      function whatsappButton(label) {
+        const link = document.createElement("a");
+        link.className = "btn btn-primary";
+        link.href = COMMUNITY_URL;
+        link.target = "_blank";
+        link.rel = "noopener";
+        link.textContent = label || "Talk to our team on WhatsApp";
+        return link;
+      }
+
+      function addCard(parent, title, body) {
+        if (body == null || body === "" || (Array.isArray(body) && !body.length)) return;
+        const card = document.createElement("div");
+        card.className = "ai-result-card";
+        const heading = document.createElement("h4");
+        heading.textContent = title;
+        card.appendChild(heading);
+        if (Array.isArray(body)) {
+          const list = document.createElement("ul");
+          body.forEach((item) => {
+            const li = document.createElement("li");
+            li.textContent = String(item);
+            list.appendChild(li);
+          });
+          card.appendChild(list);
+        } else {
+          const p = document.createElement("p");
+          p.textContent = String(body);
+          card.appendChild(p);
+        }
+        parent.appendChild(card);
+      }
+
+      function enquireName(service) {
+        const key = String(service || "").trim().toLowerCase();
+        return SERVICE_ENQUIRE[key] || "";
+      }
+
+      function renderFallback(message, highlight) {
+        const wrap = document.createElement("div");
+        wrap.className = highlight ? "ai-fallback" : "ai-result-card";
+        const p = document.createElement("p");
+        p.textContent = message;
+        wrap.appendChild(p);
+        wrap.appendChild(whatsappButton("Talk to our team on WhatsApp"));
+        const community = document.createElement("p");
+        community.style.margin = "0.7rem 0 0";
+        const communityLink = document.createElement("a");
+        communityLink.href = COMMUNITY_URL;
+        communityLink.target = "_blank";
+        communityLink.rel = "noopener";
+        communityLink.textContent = "Open the free WhatsApp Community photo help";
+        community.appendChild(communityLink);
+        wrap.appendChild(community);
+        return wrap;
+      }
+
+      function renderSuccess(payload) {
+        resultBox.innerHTML = "";
+        resultBox.hidden = false;
+        const badge = document.createElement("span");
+        badge.className = "ai-badge";
+        badge.textContent = "Automated guidance";
+        resultBox.appendChild(badge);
+        if (payload.automatedGuidanceNotice) {
+          const notice = document.createElement("p");
+          notice.textContent = payload.automatedGuidanceNotice;
+          resultBox.appendChild(notice);
+        }
+        const result = payload.result || {};
+        if (result.plantName) {
+          const nameCard = document.createElement("div");
+          nameCard.className = "ai-result-card";
+          const heading = document.createElement("h4");
+          heading.textContent = result.plantName;
+          nameCard.appendChild(heading);
+          if (result.confidence || result.confidenceScore != null) {
+            const conf = document.createElement("span");
+            conf.className = "ai-confidence";
+            const score = typeof result.confidenceScore === "number"
+              ? " (" + Math.round(result.confidenceScore * 100) + "%)"
+              : "";
+            conf.textContent = (result.confidence || "Confidence") + score;
+            nameCard.appendChild(conf);
+          }
+          resultBox.appendChild(nameCard);
+        }
+        addCard(resultBox, "Soil", result.soil);
+        addCard(resultBox, "Watering", result.watering);
+        addCard(resultBox, "Light", result.light);
+        addCard(resultBox, "Lusaka seasonal note", result.lusakaSeasonalNote);
+        addCard(resultBox, "Likely problems", result.problems);
+        addCard(resultBox, "Practical actions", result.actions);
+        if (Array.isArray(result.designIdeas) && result.designIdeas.length) {
+          result.designIdeas.forEach((idea) => {
+            const card = document.createElement("div");
+            card.className = "ai-result-card ai-design-idea";
+            const heading = document.createElement("h4");
+            heading.textContent = idea.title || "Design idea";
+            card.appendChild(heading);
+            if (idea.description) {
+              const p = document.createElement("p");
+              p.textContent = idea.description;
+              card.appendChild(p);
+            }
+            if (idea.recommendedService) {
+              const service = document.createElement("p");
+              service.textContent = "Suggested service: " + idea.recommendedService;
+              card.appendChild(service);
+            }
+            const mapped = enquireName(idea.recommendedService);
+            if (mapped) {
+              const btn = document.createElement("button");
+              btn.type = "button";
+              btn.className = "btn";
+              btn.setAttribute("data-enquire", mapped);
+              btn.textContent = "Start an enquiry";
+              card.appendChild(btn);
+            } else if (idea.enquiryLink) {
+              const link = document.createElement("a");
+              link.className = "btn";
+              link.href = idea.enquiryLink;
+              link.textContent = "Open enquiry";
+              card.appendChild(link);
+            }
+            resultBox.appendChild(card);
+          });
+        }
+        const talk = document.createElement("div");
+        talk.className = "photo-help-actions";
+        talk.appendChild(whatsappButton("Talk to our team on WhatsApp"));
+        resultBox.appendChild(talk);
+        if (payload.fallbackRecommended) {
+          const reason = payload.fallback && payload.fallback.reason
+            ? payload.fallback.reason
+            : "This automated check is not confident enough. Please use the free WhatsApp Community photo help so the team can look at your plant.";
+          resultBox.appendChild(renderFallback(reason, true));
+        }
+        bindDynamicEnquire();
+      }
+
+      function renderError(message) {
+        resultBox.innerHTML = "";
+        resultBox.hidden = false;
+        const badge = document.createElement("span");
+        badge.className = "ai-badge";
+        badge.textContent = "Automated guidance";
+        resultBox.appendChild(badge);
+        resultBox.appendChild(renderFallback(message, true));
+      }
+
+      function bindDynamicEnquire() {
+        resultBox.querySelectorAll("[data-enquire]").forEach((btn) => {
+          if (btn.getAttribute("data-ai-bound") === "1") return;
+          btn.setAttribute("data-ai-bound", "1");
+          btn.addEventListener("click", () => {
+            const source = document.querySelector('[data-enquire="' + btn.getAttribute("data-enquire") + '"]:not([data-ai-bound])');
+            if (source) source.click();
+            else {
+              const start = document.querySelector('[data-open="enquiryWizard"]');
+              if (start) start.click();
+            }
+          });
+        });
+      }
+
+      function loadTurnstile(siteKey) {
+        if (!siteKey || !turnstileBox) return;
+        turnstileBox.hidden = false;
+        function renderWidget() {
+          if (!window.turnstile || turnstileWidgetId != null) return;
+          turnstileWidgetId = window.turnstile.render(turnstileBox, {
+            sitekey: siteKey,
+            callback: function (token) { turnstileToken = token || ""; },
+            "expired-callback": function () { turnstileToken = ""; },
+            "error-callback": function () { turnstileToken = ""; }
+          });
+        }
+        if (window.turnstile) {
+          renderWidget();
+          return;
+        }
+        const existing = document.querySelector('script[data-plantman-turnstile="1"]');
+        if (existing) {
+          existing.addEventListener("load", renderWidget);
+          return;
+        }
+        const script = document.createElement("script");
+        script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+        script.async = true;
+        script.defer = true;
+        script.setAttribute("data-plantman-turnstile", "1");
+        script.addEventListener("load", renderWidget);
+        document.head.appendChild(script);
+      }
+
+      async function resolveTurnstileToken(config) {
+        if (config.turnstileSiteKey && window.turnstile && turnstileWidgetId != null) {
+          const live = window.turnstile.getResponse(turnstileWidgetId);
+          if (live) return live;
+        }
+        if (turnstileToken) return turnstileToken;
+        if (!config.turnstileSiteKey && isLocalPreview(config.apiBase)) {
+          return "local-preview-test-token";
+        }
+        if (config.turnstileSiteKey) {
+          throw new Error("Please complete the security check, then try again.");
+        }
+        return isLocalPreview(config.apiBase) ? "local-preview-test-token" : "";
+      }
+
+      async function submitCheck() {
+        const config = readConfig();
+        setError("");
+        if (!consentBox || !consentBox.checked) {
+          setError("Please tick the consent box before sending a photo.");
+          return;
+        }
+        if (!selectedFile || !preparedImage) {
+          setError("Please choose a JPEG, PNG, or WebP photo first.");
+          return;
+        }
+        if (!config.apiBase) {
+          renderError("The AI photo check is not connected yet. Please use the free WhatsApp Community photo help.");
+          return;
+        }
+        submitBtn.disabled = true;
+        setStatus("Checking your photo…");
+        resultBox.hidden = true;
+        try {
+          const token = await resolveTurnstileToken(config);
+          const response = await fetch(config.apiBase + "/api/analyze-photo", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              mode: selectedMode(),
+              imageBase64: preparedImage.imageBase64,
+              mimeType: preparedImage.mimeType,
+              note: noteInput ? noteInput.value.trim() : "",
+              turnstileToken: token,
+              consentAccepted: true
+            })
+          });
+          let payload = null;
+          try {
+            payload = await response.json();
+          } catch (err) {
+            payload = null;
+          }
+          if (response.status === 429 || response.status === 503) {
+            const message = payload && payload.message
+              ? payload.message
+              : "The AI photo check is busy or has reached its limit. Please use the free WhatsApp Community photo help.";
+            renderError(message);
+            return;
+          }
+          if (!response.ok || !payload || payload.ok !== true) {
+            const message = payload && payload.message
+              ? payload.message
+              : "The AI photo check could not finish. Please use the free WhatsApp Community photo help.";
+            renderError(message);
+            return;
+          }
+          renderSuccess(payload);
+        } catch (err) {
+          renderError("The AI photo check could not connect. Please use the free WhatsApp Community photo help so you are not stuck.");
+        } finally {
+          setStatus("");
+          refreshSubmitState();
+        }
+      }
+
+      const config = readConfig();
+      if (!config.enabled || !aiSection || !chatPanel) return;
+
+      chatPanel.classList.add("ai-preview-on");
+      aiSection.hidden = false;
+      if (config.turnstileSiteKey) loadTurnstile(config.turnstileSiteKey);
+
+      if (consentBox) consentBox.addEventListener("change", refreshSubmitState);
+      if (pickBtn && fileInput) {
+        pickBtn.addEventListener("click", () => fileInput.click());
+        fileInput.addEventListener("change", () => {
+          const chosen = fileInput.files && fileInput.files[0];
+          if (!chosen) return;
+          const type = (chosen.type || "").toLowerCase();
+          if (!ALLOWED_TYPES[type]) {
+            setError("Please choose a JPEG, PNG, or WebP photo.");
+            fileInput.value = "";
+            return;
+          }
+          setError("");
+          preparePhoto(chosen).then((ready) => {
+            selectedFile = chosen;
+            preparedImage = ready;
+            if (previewUrl) URL.revokeObjectURL(previewUrl);
+            previewUrl = URL.createObjectURL(ready.blob);
+            if (previewImg) previewImg.src = previewUrl;
+            if (previewWrap) previewWrap.hidden = false;
+            refreshSubmitState();
+          }).catch((err) => {
+            clearPreview();
+            setError(err && err.message ? err.message : "Please choose a JPEG, PNG, or WebP photo.");
+          });
+        });
+      }
+      if (removeBtn) {
+        removeBtn.addEventListener("click", () => {
+          clearPreview();
+          setError("");
+          if (pickBtn) pickBtn.focus();
+        });
+      }
+      if (submitBtn) submitBtn.addEventListener("click", submitCheck);
+      refreshSubmitState();
     })();
   </script>
 </body>
